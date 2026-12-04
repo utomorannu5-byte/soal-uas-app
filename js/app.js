@@ -175,10 +175,11 @@ const app = {
   /* Tampilkan dashboard nilai */
   lihatRiwayat() {
     if (!this.siswa) {
-      alert('Silakan masukkan nama dan kelas terlebih dahulu.');
+      alert('Silakan pilih siswa terlebih dahulu.');
       return;
     }
-    document.getElementById('siswaSection').classList.add('hidden');
+    document.getElementById('pilihKelasSection').classList.add('hidden');
+    document.getElementById('pilihSiswaSection').classList.add('hidden');
     document.getElementById('mapelSection').classList.add('hidden');
     document.getElementById('dashboardSection').classList.remove('hidden');
     this.renderDashboard();
