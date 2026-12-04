@@ -4,12 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ujian - SLB Rumah Melati</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1565c0">
+  <style>
+    .hidden { display: none !important; }
+
+    @media print {
+      body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .kuis-container {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #loading,
+      #halamanMode,
+      #halamanSoal,
+      .nav-kuis,
+      .btn-cetak,
+      .btn-main-lagi {
+        display: none !important;
+      }
+      #hasilAkhir {
+        display: block !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      #hasilAkhir > div {
+        background: #fff !important;
+        padding: 20px !important;
+      }
+      #detailHasil {
+        display: block !important;
+      }
+      .bg-green-50,
+      .bg-gray-100,
+      .bg-blue-50 {
+        background: #fff !important;
+      }
+      .shadow-lg,
+      .shadow-md,
+      .shadow-sm {
+        box-shadow: none !important;
+      }
+      #bintang {
+        font-size: 4rem !important;
+      }
+      #skorAkhir {
+        font-size: 3rem !important;
+      }
+      /* Header cetak: info siswa & kuis */
+      #print-header {
+        border-bottom: 2px solid #333;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+        display: block !important;
+      }
+      #print-header table {
+        width: 100%;
+        font-size: 13px;
+      }
+      #print-header th {
+        text-align: left;
+        font-weight: bold;
+        color: #555;
+        width: 30%;
+      }
+      #print-header td {
+        padding: 2px 0;
+      }
+    }
+  </style>
 </head>
-<body>
-  <div class="kuis-container">
+<body class="bg-gray-50 text-gray-900 antialiased">
+  <div class="kuis-container max-w-2xl mx-auto p-4 sm:p-6">
     <!-- Loading -->
     <div id="loading">
       <div>⏳ Memuat soal...</div>
@@ -17,65 +93,77 @@
 
     <!-- Halaman pemilihan mode -->
     <section id="halamanMode" class="hidden">
-      <div class="kuis-header-card">
-        <h2 id="judulMapel">Mata Pelajaran</h2>
-        <p id="deskripsiMapel">Deskripsi mata pelajaran</p>
-      </div>
+      <div class="bg-white rounded-2xl shadow-lg p-6 mb-6 text-center">
+        <h2 id="judulMapel" class="text-xl font-bold text-blue-600 mb-1">Mata Pelajaran</h2>
+        <p id="deskripsiMapel" class="text-gray-600 text-sm mb-6">Deskripsi mata pelajaran</p>
 
-      <div class="mode-layout">
-        <button id="btnVerbal" class="mode-btn-kuis">
-          <span class="ikon">📖</span>
-          <span>Mode Verbal</span>
-          <span style="font-size:0.85rem;color:#555;">Untuk siswa yang bisa membaca</span>
-        </button>
-        <button id="btnNonverbal" class="mode-btn-kuis nonverbal">
-          <span class="ikon">👁️</span>
-          <span>Mode Nonverbal</span>
-          <span style="font-size:0.85rem;color:#555;">Gambar / emoji tanpa teks</span>
-        </button>
-      </div>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button id="btnVerbal" class="flex-1 flex flex-col items-center justify-center gap-2 p-6 bg-blue-50 border-2 border-blue-200 rounded-2xl text-blue-600 font-semibold hover:bg-blue-100 hover:border-blue-300 transition all">
+            <span class="text-4xl">📖</span>
+            <span class="text-base">Mode Verbal</span>
+            <span class="text-xs text-gray-500">Untuk siswa yang bisa membaca</span>
+          </button>
+          <button id="btnNonverbal" class="flex-1 flex flex-col items-center justify-center gap-2 p-6 bg-green-50 border-2 border-green-200 rounded-2xl text-green-600 font-semibold hover:bg-green-100 hover:border-green-300 transition all">
+            <span class="text-4xl">👁️</span>
+            <span class="text-base">Mode Nonverbal</span>
+            <span class="text-xs text-gray-500">Gambar / emoji tanpa teks</span>
+          </button>
+        </div>
 
-      <div style="text-align:center;margin-top:20px;">
-        <button id="btnKembaliMapel" style="padding:10px 20px;border-radius:10px;border:2px solid #999;background:#fff;color:#333;cursor:pointer;font-family:inherit;">
-          ⟵ Kembali ke pilihan mapel
-        </button>
+        <div class="mt-6">
+          <button id="btnKembaliMapel" class="w-full bg-white border-2 border-gray-300 text-gray-700 font-semibold py-2 rounded-lg hover:bg-gray-50 transition">
+            ⟵ Kembali ke pilihan mapel
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- Halaman soal -->
     <section id="halamanSoal" class="hidden">
-      <div class="kartu-soal">
-        <div class="mode-header-kuis">
-          <span class="tag-mode" id="tagMode">Mode Verbal</span>
+      <div class="bg-white rounded-2xl shadow-lg p-6 min-h-[500px]">
+        <div class="flex justify-between items-center bg-green-50 rounded-xl p-3 mb-4">
+          <span id="tagMode" class="text-xs font-bold text-green-700 bg-green-100 px-3 py-1 rounded-full">Mode Verbal</span>
         </div>
 
-        <div class="progress-wrap">
-          <div class="progress-bar" id="progressBar"></div>
+        <div class="bg-gray-100 rounded-xl h-2 overflow-hidden mb-2">
+          <div id="progressBar" class="bg-green-500 h-full w-0 transition-all duration-300"></div>
         </div>
-        <div class="progress-text" id="progressText">Soal 1 dari 1</div>
+        <div id="progressText" class="text-sm text-gray-500 text-center mb-4">Soal 1 dari 1</div>
 
-        <div id="areaSoal" class="soal-area-kuis"></div>
-        <div class="feedback-kuis" id="feedback"></div>
+        <div id="areaSoal" class="min-h-[200px] mb-4"></div>
+        <div id="feedback" class="text-5xl font-bold text-center h-[70px] mb-4"></div>
 
-        <div class="nav-kuis">
-          <button class="btn-lanjut" id="btnLanjut" onclick="kuis.lanjut()" disabled>➡ Lanjut</button>
-          <button class="btn-ulang" id="btnUlang" onclick="kuis.ulangiSoal()">🔄 Coba Lagi</button>
+        <div class="flex gap-3">
+          <button class="btn-lanjut flex-1 bg-green-500 hover:bg-green-600 text-white font-semibold py-3 rounded-lg transition shadow-md" id="btnLanjut" onclick="kuis.lanjut()" disabled>
+            ➡ Lanjut
+          </button>
+          <button class="btn-ulang flex-1 bg-orange-400 hover:bg-orange-500 text-white font-semibold py-3 rounded-lg transition shadow-md" id="btnUlang" onclick="kuis.ulangiSoal()" style="display:none;">
+            🔄 Coba Lagi
+          </button>
         </div>
       </div>
     </section>
 
     <!-- Hasil akhir -->
     <section id="hasilAkhir" class="hidden">
-      <div class="hasil-akhir">
-        <div class="bintang" id="bintang"></div>
-        <div class="nilai-percen" id="nilaiPersen">0%</div>
-        <div class="skor" id="skorAkhir">0 / 0</div>
-        <div class="pesan" id="pesanAkhir"></div>
-        <div class="rincian" id="rincianAkhir"></div>
+      <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 text-center">
+        <div id="print-header"></div>
 
-        <div class="hasil-actions">
-          <button class="btn-cetak" id="btnCetak">🖨️ Cetak Hasil</button>
-          <button class="btn-main-lagi" id="btnMainLagi">🔄 Kembali ke Pilihan Mode</button>
+        <div id="bintang" class="text-6xl mb-3"></div>
+        <div id="nilaiPersen" class="text-3xl font-bold text-gray-500 mb-2">0%</div>
+        <div id="skorAkhir" class="text-5xl font-extrabold text-blue-600 mb-3">0 / 0</div>
+        <div id="pesanAkhir" class="text-lg font-semibold text-gray-800 mb-6"></div>
+        <div id="rincianAkhir" class="text-sm text-gray-600 bg-green-50 rounded-xl p-4 mb-6 inline-block w-full sm:w-auto max-w-[320px]"></div>
+
+        <div id="detailHasil" class="text-left mb-6"></div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button class="btn-cetak flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition shadow-md" id="btnCetak">
+            🖨️ Cetak Hasil
+          </button>
+          <button class="btn-main-lagi flex-1 bg-orange-400 hover:bg-orange-500 text-white font-semibold py-3 rounded-lg transition shadow-md" id="btnMainLagi">
+            🔄 Kembali ke Pilihan Mode
+          </button>
         </div>
       </div>
     </section>

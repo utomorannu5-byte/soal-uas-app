@@ -259,7 +259,37 @@ const kuis = {
     const fb = document.getElementById('feedback');
     const data = this.soal[this.indeks];
 
-    this.jawabanSiswa.push({ tema: data.tema, benar: isBenar });
+    // Siapkan teks pertanyaan
+    let pertanyaanTeks = '';
+    if (this.mode === 'verbal') {
+      pertanyaanTeks = data.pertanyaan;
+    } else {
+      pertanyaanTeks = data.prompt || 'Soal nonverbal';
+    }
+
+    // Siapkan teks jawaban siswa dan jawaban benar
+    let jawabanSiswaTeks = '';
+    let jawabanBenarTeks = '';
+
+    if (this.mode === 'verbal') {
+      // Hapus huruf pilihan (A, B, C, D) dari teks tombol
+      jawabanSiswaTeks = tombol.textContent.replace(/^[A-D]\s*/, '').trim();
+      const correctOpt = data.pilihan.find(p => p.benar);
+      jawabanBenarTeks = correctOpt ? correctOpt.teks.replace(/<[^>]+>/g, '').trim() : '';
+    } else {
+      const subEl = tombol.querySelector('.sub');
+      jawabanSiswaTeks = subEl ? subEl.textContent.trim() : '';
+      const correctOpt = data.pilihan.find(p => p.benar);
+      jawabanBenarTeks = correctOpt ? correctOpt.sub.trim() : '';
+    }
+
+    this.jawabanSiswa.push({
+      tema: data.tema,
+      benar: isBenar,
+      pertanyaan: pertanyaanTeks,
+      jawabanSiswa: jawabanSiswaTeks,
+      jawabanBenar: jawabanBenarTeks
+    });
 
     if (isBenar) {
       tombol.classList.add('benar');
@@ -326,6 +356,18 @@ const kuis = {
     document.getElementById('skorAkhir').textContent = this.benar + ' / ' + total;
     document.getElementById('nilaiPersen').textContent = skor + '%';
 
+    // Isi header cetak (info siswa & kuis)
+    const siswa = JSON.parse(localStorage.getItem('slb_siswa') || '{}');
+    document.getElementById('print-header').innerHTML = `
+      <table>
+        <tr><th>Siswa</th><td>: ${siswa.nama || '-'}</td></tr>
+        <tr><th>Kelas</th><td>: ${siswa.kelas || '-'}</td></tr>
+        <tr><th>Mata Pelajaran</th><td>: ${this.data.mataPelajaran || '-'}</td></tr>
+        <tr><th>Mode</th><td>: ${this.mode === 'verbal' ? 'Verbal' : 'Nonverbal'}</td></tr>
+        <tr><th>Tanggal</th><td>: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</td></tr>
+      </table>
+    `;
+
     // Rincian per tema
     const rincian = {};
     this.jawabanSiswa.forEach(function(j) {
@@ -334,6 +376,7 @@ const kuis = {
       if (j.benar) rincian[j.tema].benar++;
     });
 
+    // Rincian per tema (ringkasan)
     let htmlRincian = 'Mode: <b>' + (this.mode === 'verbal' ? 'Verbal' : 'Nonverbal') + '</b><br>';
     htmlRincian += 'Jumlah soal: <b>' + total + '</b><br>';
     for (const tema in rincian) {
@@ -341,6 +384,23 @@ const kuis = {
     }
     htmlRincian += 'Nilai: <b>' + skor + '</b>';
     document.getElementById('rincianAkhir').innerHTML = htmlRincian;
+
+    // Rincian detail per soal untuk dicetak
+    let htmlDetail = '';
+    this.jawabanSiswa.forEach(function(j, i) {
+      htmlDetail += '\n      <div class="border-b border-gray-200 pb-2 mb-2 last:border-0 last:mb-0">';
+      htmlDetail += '\n        <div class="flex justify-between items-start text-sm mb-1">';
+      htmlDetail += '\n          <span class="font-semibold text-blue-600">Soal ' + (i + 1) + '</span>';
+      htmlDetail += '\n          <span class="' + (j.benar ? 'text-green-600' : 'text-red-600') + ' font-bold">' + (j.benar ? '✔ Benar' : '✘ Salah') + '</span>';
+      htmlDetail += '\n        </div>';
+      htmlDetail += '\n        <div class="text-gray-700 text-sm mb-1"><b>Pertanyaan:</b> ' + j.pertanyaan + '</div>';
+      htmlDetail += '\n        <div class="flex gap-4 text-sm">';
+      htmlDetail += '\n          <div><b class="text-gray-500">Jawaban Siswa:</b><br><span class="text-gray-900">' + j.jawabanSiswa + '</span></div>';
+      htmlDetail += '\n          <div><b class="text-gray-500">Jawaban Benar:</b><br><span class="text-gray-900">' + j.jawabanBenar + '</span></div>';
+      htmlDetail += '\n        </div>';
+      htmlDetail += '\n      </div>';
+    });
+    document.getElementById('detailHasil').innerHTML = htmlDetail;
 
     let bintang = '', pesan = '';
     if (skor === 100) { bintang = '⭐⭐⭐'; pesan = '🎉 Hebat sekali!'; }
