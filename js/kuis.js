@@ -346,77 +346,82 @@ const kuis = {
 
   /* ---------- Hasil akhir ---------- */
   tampilkanHasil() {
+    // Tampilkan section hasil
     document.getElementById('halamanSoal').classList.add('hidden');
     const hasil = document.getElementById('hasilAkhir');
     hasil.classList.remove('hidden');
     hasil.style.display = 'flex';
 
-    const total = this.soal.length;
-    const skor = Math.round((this.benar / total) * 100);
-    document.getElementById('skorAkhir').textContent = this.benar + ' / ' + total;
-    document.getElementById('nilaiPersen').textContent = skor + '%';
-
-    // Isi header cetak (info siswa & kuis)
-    const siswa = JSON.parse(localStorage.getItem('slb_siswa') || '{}');
-    document.getElementById('print-header').innerHTML = `
-      <table>
-        <tr><th>Siswa</th><td>: ${siswa.nama || '-'}</td></tr>
-        <tr><th>Kelas</th><td>: ${siswa.kelas || '-'}</td></tr>
-        <tr><th>Mata Pelajaran</th><td>: ${this.data.mataPelajaran || '-'}</td></tr>
-        <tr><th>Mode</th><td>: ${this.mode === 'verbal' ? 'Verbal' : 'Nonverbal'}</td></tr>
-        <tr><th>Tanggal</th><td>: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</td></tr>
-      </table>
-    `;
-
-    // Rincian per tema
-    const rincian = {};
-    this.jawabanSiswa.forEach(function(j) {
-      if (!rincian[j.tema]) { rincian[j.tema] = { benar: 0, total: 0 }; }
-      rincian[j.tema].total++;
-      if (j.benar) rincian[j.tema].benar++;
-    });
-
-    // Rincian per tema (ringkasan)
-    let htmlRincian = 'Mode: <b>' + (this.mode === 'verbal' ? 'Verbal' : 'Nonverbal') + '</b><br>';
-    htmlRincian += 'Jumlah soal: <b>' + total + '</b><br>';
-    for (const tema in rincian) {
-      htmlRincian += tema + ': <b>' + rincian[tema].benar + ' / ' + rincian[tema].total + '</b><br>';
-    }
-    htmlRincian += 'Nilai: <b>' + skor + '</b>';
-    document.getElementById('rincianAkhir').innerHTML = htmlRincian;
-
-    // Rincian detail per soal untuk dicetak
-    let htmlDetail = '';
-    this.jawabanSiswa.forEach(function(j, i) {
-      htmlDetail += '\n      <div class="border-b border-gray-200 pb-2 mb-2 last:border-0 last:mb-0">';
-      htmlDetail += '\n        <div class="flex justify-between items-start text-sm mb-1">';
-      htmlDetail += '\n          <span class="font-semibold text-blue-600">Soal ' + (i + 1) + '</span>';
-      htmlDetail += '\n          <span class="' + (j.benar ? 'text-green-600' : 'text-red-600') + ' font-bold">' + (j.benar ? '✔ Benar' : '✘ Salah') + '</span>';
-      htmlDetail += '\n        </div>';
-      htmlDetail += '\n        <div class="text-gray-700 text-sm mb-1"><b>Pertanyaan:</b> ' + j.pertanyaan + '</div>';
-      htmlDetail += '\n        <div class="flex gap-4 text-sm">';
-      htmlDetail += '\n          <div><b class="text-gray-500">Jawaban Siswa:</b><br><span class="text-gray-900">' + j.jawabanSiswa + '</span></div>';
-      htmlDetail += '\n          <div><b class="text-gray-500">Jawaban Benar:</b><br><span class="text-gray-900">' + j.jawabanBenar + '</span></div>';
-      htmlDetail += '\n        </div>';
-      htmlDetail += '\n      </div>';
-    });
-    document.getElementById('detailHasil').innerHTML = htmlDetail;
-
-    let bintang = '', pesan = '';
-    if (skor === 100) { bintang = '⭐⭐⭐'; pesan = '🎉 Hebat sekali!'; }
-    else if (skor >= 70) { bintang = '⭐⭐'; pesan = '👍 Bagus, terus berlatih!'; }
-    else if (skor >= 40) { bintang = '⭐'; pesan = '💪 Ayo semangat!'; }
-    else { bintang = '⭐'; pesan = '💪 Ayo coba lagi!'; }
-
-    document.getElementById('bintang').textContent = bintang;
-    document.getElementById('pesanAkhir').textContent = pesan;
-
-    // Simpan hasil ke localStorage
-    this.simpanHasil(skor);
-
-    // Siapkan tombol cetak
+    // Siapkan tombol terlebih dahulu agar tetap aktif meski ada error di bawah
     document.getElementById('btnCetak').onclick = () => this.cetakHasil();
-    document.getElementById('btnMainLagi').onclick = () => this.tampilkanHalamanMode();
+    document.getElementById('btnMainLagi').onclick = () => { window.location.href = 'index.html'; };
+
+    try {
+      const total = this.soal.length;
+      const skor = Math.round((this.benar / total) * 100);
+      document.getElementById('skorAkhir').textContent = this.benar + ' / ' + total;
+      document.getElementById('nilaiPersen').textContent = skor + '%';
+
+      // Isi header cetak (info siswa & kuis)
+      const siswa = JSON.parse(localStorage.getItem('slb_siswa') || '{}');
+      document.getElementById('print-header').innerHTML = `
+        <table>
+          <tr><th>Siswa</th><td>: ${siswa.nama || '-'}</td></tr>
+          <tr><th>Kelas</th><td>: ${siswa.kelas || '-'}</td></tr>
+          <tr><th>Mata Pelajaran</th><td>: ${this.data.mataPelajaran || '-'}</td></tr>
+          <tr><th>Mode</th><td>: ${this.mode === 'verbal' ? 'Verbal' : 'Nonverbal'}</td></tr>
+          <tr><th>Tanggal</th><td>: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</td></tr>
+        </table>
+      `;
+
+      // Rincian per tema
+      const rincian = {};
+      this.jawabanSiswa.forEach(function(j) {
+        if (!rincian[j.tema]) { rincian[j.tema] = { benar: 0, total: 0 }; }
+        rincian[j.tema].total++;
+        if (j.benar) rincian[j.tema].benar++;
+      });
+
+      // Rincian per tema (ringkasan)
+      let htmlRincian = 'Mode: <b>' + (this.mode === 'verbal' ? 'Verbal' : 'Nonverbal') + '</b><br>';
+      htmlRincian += 'Jumlah soal: <b>' + total + '</b><br>';
+      for (const tema in rincian) {
+        htmlRincian += tema + ': <b>' + rincian[tema].benar + ' / ' + rincian[tema].total + '</b><br>';
+      }
+      htmlRincian += 'Nilai: <b>' + skor + '</b>';
+      document.getElementById('rincianAkhir').innerHTML = htmlRincian;
+
+      // Rincian detail per soal untuk dicetak
+      let htmlDetail = '';
+      this.jawabanSiswa.forEach(function(j, i) {
+        htmlDetail += '\n      <div class="border-b border-gray-200 pb-2 mb-2 last:border-0 last:mb-0">';
+        htmlDetail += '\n        <div class="flex justify-between items-start text-sm mb-1">';
+        htmlDetail += '\n          <span class="font-semibold text-blue-600">Soal ' + (i + 1) + '</span>';
+        htmlDetail += '\n          <span class="' + (j.benar ? 'text-green-600' : 'text-red-600') + ' font-bold">' + (j.benar ? '✔ Benar' : '✘ Salah') + '</span>';
+        htmlDetail += '\n        </div>';
+        htmlDetail += '\n        <div class="text-gray-700 text-sm mb-1"><b>Pertanyaan:</b> ' + j.pertanyaan + '</div>';
+        htmlDetail += '\n        <div class="flex gap-4 text-sm">';
+        htmlDetail += '\n          <div><b class="text-gray-500">Jawaban Siswa:</b><br><span class="text-gray-900">' + j.jawabanSiswa + '</span></div>';
+        htmlDetail += '\n          <div><b class="text-gray-500">Jawaban Benar:</b><br><span class="text-gray-900">' + j.jawabanBenar + '</span></div>';
+        htmlDetail += '\n        </div>';
+        htmlDetail += '\n      </div>';
+      });
+      document.getElementById('detailHasil').innerHTML = htmlDetail;
+
+      let bintang = '', pesan = '';
+      if (skor === 100) { bintang = '⭐⭐⭐'; pesan = '🎉 Hebat sekali!'; }
+      else if (skor >= 70) { bintang = '⭐⭐'; pesan = '👍 Bagus, terus berlatih!'; }
+      else if (skor >= 40) { bintang = '⭐'; pesan = '💪 Ayo semangat!'; }
+      else { bintang = '⭐'; pesan = '💪 Ayo coba lagi!'; }
+
+      document.getElementById('bintang').textContent = bintang;
+      document.getElementById('pesanAkhir').textContent = pesan;
+
+      // Simpan hasil ke localStorage
+      this.simpanHasil(skor);
+    } catch (err) {
+      console.error('[Kuis] Error menampilkan hasil:', err);
+    }
   },
 
   /* ---------- Simpan hasil ke localStorage ---------- */

@@ -146,17 +146,20 @@
 
     <!-- Hasil akhir -->
     <section id="hasilAkhir" class="hidden">
-      <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 text-center">
+      <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
         <div id="print-header"></div>
 
-        <div id="bintang" class="text-6xl mb-3"></div>
-        <div id="nilaiPersen" class="text-3xl font-bold text-gray-500 mb-2">0%</div>
-        <div id="skorAkhir" class="text-5xl font-extrabold text-blue-600 mb-3">0 / 0</div>
-        <div id="pesanAkhir" class="text-lg font-semibold text-gray-800 mb-6"></div>
-        <div id="rincianAkhir" class="text-sm text-gray-600 bg-green-50 rounded-xl p-4 mb-6 inline-block w-full sm:w-auto max-w-[320px]"></div>
+        <!-- Alur vertikal tunggal (satu kolom) -->
+        <div class="space-y-6 mb-8 text-center">
+          <div id="bintang" class="text-6xl"></div>
+          <div id="nilaiPersen" class="text-4xl font-bold text-gray-500">0%</div>
+          <div id="skorAkhir" class="text-6xl font-extrabold text-blue-600">0 / 0</div>
+          <div id="pesanAkhir" class="text-xl font-semibold text-gray-800"></div>
+          <div id="rincianAkhir" class="text-sm text-gray-600 bg-green-50 rounded-xl p-4 mx-auto sm:mx-0 max-w-md"></div>
+          <div id="detailHasil" class="text-left"></div>
+        </div>
 
-        <div id="detailHasil" class="text-left mb-6"></div>
-
+        <!-- Tombol aksi -->
         <div class="flex flex-col sm:flex-row gap-3">
           <button class="btn-cetak flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition shadow-md" id="btnCetak">
             🖨️ Cetak Hasil
