@@ -1,0 +1,309 @@
+{
+  "mataPelajaran": "Pendidikan Agama Islam",
+  "deskripsi": "Huruf Hijaiah & Adab Sehari-hari",
+  "warna": "#2e7d32",
+  "soalVerbal": [
+    {
+      "tema": "hijaiyah",
+      "cerita": "Huruf hijaiah pertama adalah <b>Alif</b>. Alif berbentuk tegak lurus seperti tongkat.",
+      "pertanyaan": "Apa huruf hijaiah yang pertama?",
+      "pilihan": [
+        { "teks": "Alif", "benar": true },
+        { "teks": "Ba", "benar": false },
+        { "teks": "Ta", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "cerita": "Huruf <b>Ba</b> berbentuk seperti perahu dengan satu titik di bawahnya.",
+      "pertanyaan": "Huruf apa yang memiliki satu titik di bawah?",
+      "pilihan": [
+        { "teks": "Ba", "benar": true },
+        { "teks": "Ta", "benar": false },
+        { "teks": "Tsa", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "cerita": "Huruf <b>Ta</b> berbentuk seperti perahu dengan <b>dua titik di atas</b>.",
+      "pertanyaan": "Huruf apa yang memiliki dua titik di atas?",
+      "pilihan": [
+        { "teks": "Ba", "benar": false },
+        { "teks": "Ta", "benar": true },
+        { "teks": "Tsa", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "cerita": "Huruf <b>Tsa</b> berbentuk seperti perahu dengan <b>tiga titik di atas</b>.",
+      "pertanyaan": "Huruf apa yang memiliki tiga titik di atas?",
+      "pilihan": [
+        { "teks": "Tsa", "benar": true },
+        { "teks": "Ba", "benar": false },
+        { "teks": "Ta", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "cerita": "Huruf <b>Jim</b> berbentuk seperti kail dengan satu titik di tengahnya.",
+      "pertanyaan": "Huruf apa yang berbentuk seperti kail dan bertitik satu di tengah?",
+      "pilihan": [
+        { "teks": "Ha", "benar": false },
+        { "teks": "Jim", "benar": true },
+        { "teks": "Kho", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "cerita": "Setelah huruf <b>Jim</b>, huruf berikutnya adalah <b>Ha</b>.",
+      "pertanyaan": "Huruf apa yang datang setelah Jim?",
+      "pilihan": [
+        { "teks": "Kho", "benar": false },
+        { "teks": "Ha", "benar": true },
+        { "teks": "Dal", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "cerita": "Huruf <b>Dal</b> berbentuk seperti sabit kecil. Huruf <b>Dzal</b> berbentuk sama tetapi memiliki satu titik di atas.",
+      "pertanyaan": "Huruf apa yang berbentuk seperti Dal tetapi bertitik satu di atas?",
+      "pilihan": [
+        { "teks": "Dal", "benar": false },
+        { "teks": "Dzal", "benar": true },
+        { "teks": "Ra", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "cerita": "Huruf terakhir dalam rentang Alif sampai Za adalah <b>Za</b>. Za berbentuk seperti Ra dengan satu titik di atas.",
+      "pertanyaan": "Apa huruf terakhir dalam rentang Alif sampai Za?",
+      "pilihan": [
+        { "teks": "Ra", "benar": false },
+        { "teks": "Za", "benar": true },
+        { "teks": "Dal", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "cerita": "Sebelum makan, kita membaca <b>Bismillah</b>. Setelah makan, kita membaca <b>Alhamdulillah</b>.",
+      "pertanyaan": "Apa yang dibaca sebelum makan?",
+      "pilihan": [
+        { "teks": "Bismillah", "benar": true },
+        { "teks": "Alhamdulillah", "benar": false },
+        { "teks": "Astaghfirullah", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "cerita": "Saat bertemu guru, kita mengucapkan <b>salam</b> dan mencium tangan guru sebagai tanda hormat.",
+      "pertanyaan": "Apa yang kita ucapkan saat bertemu guru?",
+      "pilihan": [
+        { "teks": "Salam", "benar": true },
+        { "teks": "Teriak", "benar": false },
+        { "teks": "Diam saja", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "cerita": "Sebelum masuk rumah, kita mengucapkan salam dan <b>mengetuk pintu</b> dengan sopan.",
+      "pertanyaan": "Apa yang dilakukan sebelum masuk rumah?",
+      "pilihan": [
+        { "teks": "Mengucapkan salam dan mengetuk pintu", "benar": true },
+        { "teks": "Langsung masuk", "benar": false },
+        { "teks": "Membanting pintu", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "cerita": "Ketika berbicara dengan orang tua, kita harus <b>lembut</b> dan tidak membentak.",
+      "pertanyaan": "Bagaimana sikap kita saat berbicara dengan orang tua?",
+      "pilihan": [
+        { "teks": "Lembut dan sopan", "benar": true },
+        { "teks": "Keras dan membentak", "benar": false },
+        { "teks": "Sambil berteriak", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "cerita": "Sebelum belajar, kita membaca <b>doa</b> agar ilmu bermanfaat.",
+      "pertanyaan": "Apa yang kita lakukan sebelum belajar?",
+      "pilihan": [
+        { "teks": "Membaca doa", "benar": true },
+        { "teks": "Bermain dulu", "benar": false },
+        { "teks": "Tidur", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "cerita": "Saat makan, kita menggunakan <b>tangan kanan</b> dan tidak berbicara sambil mulut penuh.",
+      "pertanyaan": "Tangan apa yang dipakai saat makan?",
+      "pilihan": [
+        { "teks": "Tangan kanan", "benar": true },
+        { "teks": "Tangan kiri", "benar": false },
+        { "teks": "Kedua tangan", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "cerita": "Ketika teman sedang berbicara, kita harus <b>mendengarkan</b> dengan baik dan tidak memotong pembicaraan.",
+      "pertanyaan": "Apa yang dilakukan saat teman berbicara?",
+      "pilihan": [
+        { "teks": "Mendengarkan dengan baik", "benar": true },
+        { "teks": "Memotong pembicaraan", "benar": false },
+        { "teks": "Pergi meninggalkan", "benar": false }
+      ]
+    }
+  ],
+  "soalNonverbal": [
+    {
+      "tema": "hijaiyah",
+      "prompt": "Pilih huruf Alif.",
+      "baris": [ { "emoji": "ا" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "ا", "sub": "Alif", "benar": true },
+        { "isi": "ب", "sub": "Ba", "benar": false },
+        { "isi": "ت", "sub": "Ta", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "prompt": "Pilih huruf Ba (satu titik di bawah).",
+      "baris": [ { "emoji": "ب" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "ب", "sub": "Ba", "benar": true },
+        { "isi": "ت", "sub": "Ta", "benar": false },
+        { "isi": "ث", "sub": "Tsa", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "prompt": "Pilih huruf Ta (dua titik di atas).",
+      "baris": [ { "emoji": "ت" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "ب", "sub": "Ba", "benar": false },
+        { "isi": "ت", "sub": "Ta", "benar": true },
+        { "isi": "ث", "sub": "Tsa", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "prompt": "Pilih huruf Tsa (tiga titik di atas).",
+      "baris": [ { "emoji": "ث" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "ث", "sub": "Tsa", "benar": true },
+        { "isi": "ب", "sub": "Ba", "benar": false },
+        { "isi": "ت", "sub": "Ta", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "prompt": "Pilih huruf Jim.",
+      "baris": [ { "emoji": "ج" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "ح", "sub": "Ha", "benar": false },
+        { "isi": "ج", "sub": "Jim", "benar": true },
+        { "isi": "خ", "sub": "Kho", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "prompt": "Pilih huruf Ha.",
+      "baris": [ { "emoji": "ح" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "خ", "sub": "Kho", "benar": false },
+        { "isi": "ح", "sub": "Ha", "benar": true },
+        { "isi": "ج", "sub": "Jim", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "prompt": "Pilih huruf Dal.",
+      "baris": [ { "emoji": "د" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "د", "sub": "Dal", "benar": true },
+        { "isi": "ذ", "sub": "Dzal", "benar": false },
+        { "isi": "ر", "sub": "Ra", "benar": false }
+      ]
+    },
+    {
+      "tema": "hijaiyah",
+      "prompt": "Pilih huruf Za.",
+      "baris": [ { "emoji": "ز" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "ر", "sub": "Ra", "benar": false },
+        { "isi": "ز", "sub": "Za", "benar": true },
+        { "isi": "د", "sub": "Dal", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "prompt": "Pilih gambar sebelum makan (membaca Bismillah).",
+      "baris": [ { "emoji": "🍽️" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🤲", "sub": "Bismillah", "benar": true },
+        { "isi": "😴", "sub": "Tidur", "benar": false },
+        { "isi": "🏃", "sub": "Lari", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "prompt": "Pilih gambar bertemu guru (mengucap salam).",
+      "baris": [ { "emoji": "👩‍🏫" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🤝", "sub": "Salam", "benar": true },
+        { "isi": "😡", "sub": "Marah", "benar": false },
+        { "isi": "🙈", "sub": "Malu", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "prompt": "Pilih gambar sebelum masuk rumah.",
+      "baris": [ { "emoji": "🏠" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🚪", "sub": "Mengetuk pintu", "benar": true },
+        { "isi": "🏃", "sub": "Langsung masuk", "benar": false },
+        { "isi": "💥", "sub": "Membanting pintu", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "prompt": "Pilih sikap berbicara dengan orang tua.",
+      "baris": [ { "emoji": "👨‍👩‍👧" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "😊", "sub": "Lembut", "benar": true },
+        { "isi": "😡", "sub": "Membentak", "benar": false },
+        { "isi": "😤", "sub": "Keras", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "prompt": "Pilih gambar sebelum belajar.",
+      "baris": [ { "emoji": "📚" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🤲", "sub": "Berdoa", "benar": true },
+        { "isi": "🎮", "sub": "Bermain", "benar": false },
+        { "isi": "😴", "sub": "Tidur", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "prompt": "Pilih tangan yang dipakai saat makan.",
+      "baris": [ { "emoji": "🍚" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🤚", "sub": "Kanan", "benar": true },
+        { "isi": "🖐️", "sub": "Kiri", "benar": false },
+        { "isi": "🙌", "sub": "Keduanya", "benar": false }
+      ]
+    },
+    {
+      "tema": "adab",
+      "prompt": "Pilih sikap saat teman berbicara.",
+      "baris": [ { "emoji": "🗣️" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "👂", "sub": "Mendengarkan", "benar": true },
+        { "isi": "🙅", "sub": "Memotong", "benar": false },
+        { "isi": "🚶", "sub": "Pergi", "benar": false }
+      ]
+    }
+  ]
+}

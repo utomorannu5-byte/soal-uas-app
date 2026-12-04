@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ujian - SLB Rumah Melati</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1565c0">
+</head>
+<body>
+  <div class="kuis-container">
+    <!-- Loading -->
+    <div id="loading">
+      <div>⏳ Memuat soal...</div>
+    </div>
+
+    <!-- Halaman pemilihan mode -->
+    <section id="halamanMode" class="hidden">
+      <div class="kuis-header-card">
+        <h2 id="judulMapel">Mata Pelajaran</h2>
+        <p id="deskripsiMapel">Deskripsi mata pelajaran</p>
+      </div>
+
+      <div class="mode-layout">
+        <button id="btnVerbal" class="mode-btn-kuis">
+          <span class="ikon">📖</span>
+          <span>Mode Verbal</span>
+          <span style="font-size:0.85rem;color:#555;">Untuk siswa yang bisa membaca</span>
+        </button>
+        <button id="btnNonverbal" class="mode-btn-kuis nonverbal">
+          <span class="ikon">👁️</span>
+          <span>Mode Nonverbal</span>
+          <span style="font-size:0.85rem;color:#555;">Gambar / emoji tanpa teks</span>
+        </button>
+      </div>
+
+      <div style="text-align:center;margin-top:20px;">
+        <button id="btnKembaliMapel" style="padding:10px 20px;border-radius:10px;border:2px solid #999;background:#fff;color:#333;cursor:pointer;font-family:inherit;">
+          ⟵ Kembali ke pilihan mapel
+        </button>
+      </div>
+    </section>
+
+    <!-- Halaman soal -->
+    <section id="halamanSoal" class="hidden">
+      <div class="kartu-soal">
+        <div class="mode-header-kuis">
+          <span class="tag-mode" id="tagMode">Mode Verbal</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">Soal 1 dari 1</div>
+
+        <div id="areaSoal" class="soal-area-kuis"></div>
+        <div class="feedback-kuis" id="feedback"></div>
+
+        <div class="nav-kuis">
+          <button class="btn-lanjut" id="btnLanjut" onclick="kuis.lanjut()" disabled>➡ Lanjut</button>
+          <button class="btn-ulang" id="btnUlang" onclick="kuis.ulangiSoal()">🔄 Coba Lagi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hasil akhir -->
+    <section id="hasilAkhir" class="hidden">
+      <div class="hasil-akhir">
+        <div class="bintang" id="bintang"></div>
+        <div class="nilai-percen" id="nilaiPersen">0%</div>
+        <div class="skor" id="skorAkhir">0 / 0</div>
+        <div class="pesan" id="pesanAkhir"></div>
+        <div class="rincian" id="rincianAkhir"></div>
+
+        <div class="hasil-actions">
+          <button class="btn-cetak" id="btnCetak">🖨️ Cetak Hasil</button>
+          <button class="btn-main-lagi" id="btnMainLagi">🔄 Kembali ke Pilihan Mode</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/kuis.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./js/service-worker.js')
+          .then((registration) => {
+            console.log('[SW] Registered:', registration.scope);
+          })
+          .catch((error) => {
+            console.error('[SW] Registration failed:', error);
+          });
+      });
+    }
+  </script>
+</body>
+</html>

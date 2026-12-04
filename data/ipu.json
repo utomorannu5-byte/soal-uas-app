@@ -1,0 +1,309 @@
+{
+  "mataPelajaran": "Ilmu Pengetahuan Umum",
+  "deskripsi": "Profesi & Berbelanja ke Warung",
+  "warna": "#6a1b9a",
+  "soalVerbal": [
+    {
+      "tema": "profesi",
+      "cerita": "Pak Ahmad bekerja di puskesmas. Ia memeriksa pasien yang sakit dan memberi obat. Pak Ahmad memakai jas putih.",
+      "pertanyaan": "Apa profesi Pak Ahmad?",
+      "pilihan": [
+        { "teks": "Dokter", "benar": true },
+        { "teks": "Polisi", "benar": false },
+        { "teks": "Pedagang", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "cerita": "Bu Siti berjualan sayur di pasar. Ia melayani pembeli setiap pagi. Bu Siti mendapat uang dari hasil berjualan.",
+      "pertanyaan": "Apa profesi Bu Siti?",
+      "pilihan": [
+        { "teks": "Guru", "benar": false },
+        { "teks": "Pedagang", "benar": true },
+        { "teks": "Dokter", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "cerita": "Pak Joko memakai seragam biru. Ia mengatur lalu lintas di jalan raya dan menjaga keamanan.",
+      "pertanyaan": "Apa profesi Pak Joko?",
+      "pilihan": [
+        { "teks": "Polisi", "benar": true },
+        { "teks": "Petani", "benar": false },
+        { "teks": "Nelayan", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "cerita": "Bu Rina mengajar di kelas. Ia membimbing siswa membaca dan berhitung. Bu Rina bekerja di sekolah.",
+      "pertanyaan": "Apa profesi Bu Rina?",
+      "pilihan": [
+        { "teks": "Guru", "benar": true },
+        { "teks": "Dokter", "benar": false },
+        { "teks": "Polisi", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "cerita": "Pak Budi bekerja di sawah. Ia menanam padi dan merawat tanaman. Pak Budi memanen padi saat musim panen.",
+      "pertanyaan": "Apa profesi Pak Budi?",
+      "pilihan": [
+        { "teks": "Nelayan", "benar": false },
+        { "teks": "Petani", "benar": true },
+        { "teks": "Pedagang", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "cerita": "Pak Hasan pergi ke laut setiap malam. Ia menangkap ikan dengan jaring. Pagi hari ia menjual ikan di pasar.",
+      "pertanyaan": "Apa profesi Pak Hasan?",
+      "pilihan": [
+        { "teks": "Petani", "benar": false },
+        { "teks": "Nelayan", "benar": true },
+        { "teks": "Guru", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "cerita": "Bu Ani bekerja di rumah sakit. Ia merawat pasien dengan sabar. Bu Ani membantu dokter.",
+      "pertanyaan": "Apa profesi Bu Ani?",
+      "pilihan": [
+        { "teks": "Perawat", "benar": true },
+        { "teks": "Pedagang", "benar": false },
+        { "teks": "Polisi", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "cerita": "Pak Rudi mengantar surat dan paket ke rumah-rumah. Ia memakai seragam oranye dan membawa tas besar.",
+      "pertanyaan": "Apa profesi Pak Rudi?",
+      "pilihan": [
+        { "teks": "Kurir", "benar": true },
+        { "teks": "Dokter", "benar": false },
+        { "teks": "Guru", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "cerita": "Siti pergi ke warung Bu Tini. Ia membeli <b>roti Rp3.000</b> dan <b>susu Rp4.000</b>.",
+      "pertanyaan": "Berapa total yang harus dibayar Siti?",
+      "pilihan": [
+        { "teks": "Rp5.000", "benar": false },
+        { "teks": "Rp6.000", "benar": false },
+        { "teks": "Rp7.000", "benar": true }
+      ]
+    },
+    {
+      "tema": "warung",
+      "cerita": "Budi membeli permen <b>Rp1.000</b> di warung. Ia membayar dengan uang <b>Rp5.000</b>.",
+      "pertanyaan": "Berapa kembalian yang diterima Budi?",
+      "pilihan": [
+        { "teks": "Rp3.000", "benar": false },
+        { "teks": "Rp4.000", "benar": true },
+        { "teks": "Rp5.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "cerita": "Ibu memberi Ani uang <b>Rp10.000</b>. Ani membeli buku <b>Rp6.000</b> di warung.",
+      "pertanyaan": "Berapa sisa uang Ani?",
+      "pilihan": [
+        { "teks": "Rp3.000", "benar": false },
+        { "teks": "Rp4.000", "benar": true },
+        { "teks": "Rp5.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "cerita": "Di warung Bu Tini, harga pensil <b>Rp2.000</b>. Rina ingin membeli <b>2 pensil</b>.",
+      "pertanyaan": "Berapa total harga 2 pensil?",
+      "pilihan": [
+        { "teks": "Rp3.000", "benar": false },
+        { "teks": "Rp4.000", "benar": true },
+        { "teks": "Rp5.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "cerita": "Andi membeli air minum <b>Rp2.000</b> dan roti <b>Rp3.000</b>. Ia membayar dengan uang <b>Rp10.000</b>.",
+      "pertanyaan": "Berapa kembalian Andi?",
+      "pilihan": [
+        { "teks": "Rp5.000", "benar": true },
+        { "teks": "Rp6.000", "benar": false },
+        { "teks": "Rp7.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "cerita": "Di warung ada <b>sabun, sampo, dan pasta gigi</b>. Barang-barang itu termasuk kebutuhan untuk apa?",
+      "pertanyaan": "Barang-barang tersebut digunakan untuk apa?",
+      "pilihan": [
+        { "teks": "Menjaga kebersihan diri", "benar": true },
+        { "teks": "Menjaga keamanan", "benar": false },
+        { "teks": "Menjaga kesehatan gigi saja", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "cerita": "Bu Tini berjualan di warung. Pembeli datang dan bertanya harga barang. Bu Tini menjawab dengan <b>sopan</b>.",
+      "pertanyaan": "Bagaimana sikap Bu Tini kepada pembeli?",
+      "pilihan": [
+        { "teks": "Kasar", "benar": false },
+        { "teks": "Sopan", "benar": true },
+        { "teks": "Marah", "benar": false }
+      ]
+    }
+  ],
+  "soalNonverbal": [
+    {
+      "tema": "profesi",
+      "prompt": "Siapa yang memeriksa pasien sakit?",
+      "baris": [ { "emoji": "🏥" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "👨‍⚕️", "sub": "Dokter", "benar": true },
+        { "isi": "👮", "sub": "Polisi", "benar": false },
+        { "isi": "🧑‍🌾", "sub": "Petani", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "prompt": "Siapa yang berjualan di pasar?",
+      "baris": [ { "emoji": "🛒" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🧑‍🏫", "sub": "Guru", "benar": false },
+        { "isi": "🧑‍💼", "sub": "Pedagang", "benar": true },
+        { "isi": "👨‍⚕️", "sub": "Dokter", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "prompt": "Siapa yang mengatur lalu lintas?",
+      "baris": [ { "emoji": "🚦" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "👮", "sub": "Polisi", "benar": true },
+        { "isi": "🧑‍🌾", "sub": "Petani", "benar": false },
+        { "isi": "🧑‍🍳", "sub": "Koki", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "prompt": "Siapa yang mengajar di sekolah?",
+      "baris": [ { "emoji": "🏫" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🧑‍🏫", "sub": "Guru", "benar": true },
+        { "isi": "👮", "sub": "Polisi", "benar": false },
+        { "isi": "🧑‍⚕️", "sub": "Dokter", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "prompt": "Siapa yang bekerja di sawah?",
+      "baris": [ { "emoji": "🌾" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🧑‍🌾", "sub": "Petani", "benar": true },
+        { "isi": "👮", "sub": "Polisi", "benar": false },
+        { "isi": "🧑‍🏫", "sub": "Guru", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "prompt": "Siapa yang menangkap ikan di laut?",
+      "baris": [ { "emoji": "🎣" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🧑‍🌾", "sub": "Petani", "benar": false },
+        { "isi": "🧑‍🚀", "sub": "Astronaut", "benar": false },
+        { "isi": "🎣", "sub": "Nelayan", "benar": true }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "prompt": "Siapa yang merawat pasien di rumah sakit?",
+      "baris": [ { "emoji": "🏨" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "👩‍⚕️", "sub": "Perawat", "benar": true },
+        { "isi": "👮", "sub": "Polisi", "benar": false },
+        { "isi": "🧑‍🏫", "sub": "Guru", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "prompt": "Siapa yang mengantar surat dan paket?",
+      "baris": [ { "emoji": "📦" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "📮", "sub": "Kurir", "benar": true },
+        { "isi": "👨‍⚕️", "sub": "Dokter", "benar": false },
+        { "isi": "🧑‍🏫", "sub": "Guru", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "prompt": "Roti Rp3.000 + susu Rp4.000 = ?",
+      "baris": [ { "emoji": "🍞" }, { "uang": "Rp3.000" }, { "op": "+" }, { "emoji": "🥛" }, { "uang": "Rp4.000" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp6.000", "benar": false },
+        { "isi": "💵", "sub": "Rp7.000", "benar": true },
+        { "isi": "💵", "sub": "Rp8.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "prompt": "Bayar Rp5.000, harga permen Rp1.000. Kembalian?",
+      "baris": [ { "emoji": "🍬" }, { "uang": "Rp1.000" }, { "emoji": "💰" }, { "uang": "Rp5.000" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp3.000", "benar": false },
+        { "isi": "💵", "sub": "Rp4.000", "benar": true },
+        { "isi": "💵", "sub": "Rp5.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "prompt": "Uang Rp10.000, beli buku Rp6.000. Sisa?",
+      "baris": [ { "emoji": "📕" }, { "uang": "Rp6.000" }, { "emoji": "💵" }, { "uang": "Rp10.000" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp3.000", "benar": false },
+        { "isi": "💵", "sub": "Rp4.000", "benar": true },
+        { "isi": "💵", "sub": "Rp5.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "prompt": "Harga 1 pensil Rp2.000. Beli 2 pensil. Total?",
+      "baris": [ { "emoji": "✏️" }, { "uang": "Rp2.000" }, { "emoji": "✏️" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp3.000", "benar": false },
+        { "isi": "💵", "sub": "Rp4.000", "benar": true },
+        { "isi": "💵", "sub": "Rp5.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "prompt": "Air Rp2.000 + roti Rp3.000. Bayar Rp10.000. Kembalian?",
+      "baris": [ { "emoji": "🥤" }, { "uang": "Rp2.000" }, { "emoji": "🍞" }, { "uang": "Rp3.000" }, { "emoji": "💰" }, { "uang": "Rp10.000" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp5.000", "benar": true },
+        { "isi": "💵", "sub": "Rp6.000", "benar": false },
+        { "isi": "💵", "sub": "Rp7.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "prompt": "Pilih barang untuk menjaga kebersihan diri.",
+      "baris": [ { "emoji": "🧼" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🧼", "sub": "Sabun", "benar": true },
+        { "isi": "🍭", "sub": "Permen", "benar": false },
+        { "isi": "🎈", "sub": "Balon", "benar": false }
+      ]
+    },
+    {
+      "tema": "warung",
+      "prompt": "Pilih sikap yang baik saat membeli di warung.",
+      "baris": [ { "emoji": "🛒" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "😊", "sub": "Sopan", "benar": true },
+        { "isi": "😠", "sub": "Marah", "benar": false },
+        { "isi": "😢", "sub": "Menangis", "benar": false }
+      ]
+    }
+  ]
+}

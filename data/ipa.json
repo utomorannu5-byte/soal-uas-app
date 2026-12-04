@@ -1,0 +1,229 @@
+{
+  "mataPelajaran": "IPA",
+  "deskripsi": "Tumbuhan & Waktu / Hujan",
+  "warna": "#1565c0",
+  "soalVerbal": [
+    {
+      "tema": "tumbuhan",
+      "cerita": "Di halaman sekolah ada pohon mangga. Pohon mangga berkembang biak dengan <b>biji</b>. Biji mangga ditanam, lalu tumbuh menjadi pohon baru.",
+      "pertanyaan": "Pohon mangga berkembang biak dengan apa?",
+      "pilihan": [
+        { "teks": "Biji", "benar": true },
+        { "teks": "Daun", "benar": false },
+        { "teks": "Bunga", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "cerita": "Ibu menanam <b>bawang merah</b> di pot. Bawang merah berkembang biak dengan <b>umbi</b>. Umbi ditanam di tanah, lalu tumbuh tunas.",
+      "pertanyaan": "Bawang merah berkembang biak dengan apa?",
+      "pilihan": [
+        { "teks": "Biji", "benar": false },
+        { "teks": "Umbi", "benar": true },
+        { "teks": "Buah", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "cerita": "Pak Andi menanam <b>singkong</b> di kebun. Singkong berkembang biak dengan <b>batang</b>. Batang singkong dipotong, lalu ditanam di tanah.",
+      "pertanyaan": "Singkong berkembang biak dengan apa?",
+      "pilihan": [
+        { "teks": "Batang", "benar": true },
+        { "teks": "Daun", "benar": false },
+        { "teks": "Akar", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "cerita": "Tanaman <b>pandan</b> dapat berkembang biak dengan <b>tunas</b>. Tunas tumbuh di samping tanaman induk.",
+      "pertanyaan": "Pandan berkembang biak dengan apa?",
+      "pilihan": [
+        { "teks": "Biji", "benar": false },
+        { "teks": "Tunas", "benar": true },
+        { "teks": "Buah", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "cerita": "Siti melihat <b>tanaman kentang</b>. Kentang berkembang biak dengan <b>umbi batang</b>. Umbi ditanam, lalu tumbuh tanaman baru.",
+      "pertanyaan": "Kentang berkembang biak dengan apa?",
+      "pilihan": [
+        { "teks": "Umbi batang", "benar": true },
+        { "teks": "Daun", "benar": false },
+        { "teks": "Bunga", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "cerita": "Pohon <b>pisang</b> berkembang biak dengan <b>tunas</b>. Tunas tumbuh di dekat pohon induk.",
+      "pertanyaan": "Pohon pisang berkembang biak dengan apa?",
+      "pilihan": [
+        { "teks": "Biji", "benar": false },
+        { "teks": "Tunas", "benar": true },
+        { "teks": "Buah", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "cerita": "Pagi hari, matahari <b>terbit</b> di ufuk timur. Anak-anak berangkat sekolah. Udara pagi terasa sejuk.",
+      "pertanyaan": "Apa yang terjadi pada pagi hari?",
+      "pilihan": [
+        { "teks": "Matahari terbit", "benar": true },
+        { "teks": "Matahari terbenam", "benar": false },
+        { "teks": "Bulan muncul", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "cerita": "Siang hari, matahari berada <b>tinggi di langit</b>. Cuaca terasa panas. Anak-anak istirahat di kelas.",
+      "pertanyaan": "Bagaimana cuaca pada siang hari?",
+      "pilihan": [
+        { "teks": "Terasa dingin", "benar": false },
+        { "teks": "Terasa panas", "benar": true },
+        { "teks": "Terasa sejuk", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "cerita": "Sore hari, matahari mulai <b>terbenam</b>. Langit berwarna jingga. Anak-anak pulang sekolah.",
+      "pertanyaan": "Apa yang terjadi pada sore hari?",
+      "pilihan": [
+        { "teks": "Matahari terbit", "benar": false },
+        { "teks": "Matahari terbenam", "benar": true },
+        { "teks": "Hujan turun", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "cerita": "Malam hari, <b>bulan dan bintang</b> muncul di langit. Udara terasa dingin. Anak-anak tidur.",
+      "pertanyaan": "Apa yang muncul pada malam hari?",
+      "pilihan": [
+        { "teks": "Matahari", "benar": false },
+        { "teks": "Bulan dan bintang", "benar": true },
+        { "teks": "Pelangi", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "cerita": "Saat hujan turun, langit menjadi <b>gelap</b>. Air hujan membasahi bumi. Kita perlu membawa <b>payung</b> atau <b>jas hujan</b>.",
+      "pertanyaan": "Apa yang perlu kita bawa saat hujan?",
+      "pilihan": [
+        { "teks": "Kacamata", "benar": false },
+        { "teks": "Payung atau jas hujan", "benar": true },
+        { "teks": "Topi", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "cerita": "Setelah hujan berhenti, kadang muncul <b>pelangi</b> di langit. Pelangi berwarna-warni indah.",
+      "pertanyaan": "Apa yang muncul setelah hujan berhenti?",
+      "pilihan": [
+        { "teks": "Pelangi", "benar": true },
+        { "teks": "Bulan", "benar": false },
+        { "teks": "Bintang", "benar": false }
+      ]
+    }
+  ],
+  "soalNonverbal": [
+    {
+      "tema": "tumbuhan",
+      "prompt": "Pilih gambar tumbuhan yang berkembang biak dengan biji.",
+      "baris": [ { "emoji": "🌱" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🌰", "sub": "Biji", "benar": true },
+        { "isi": "🌿", "sub": "Daun", "benar": false },
+        { "isi": "🌸", "sub": "Bunga", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "prompt": "Pilih gambar umbi (bawang merah).",
+      "baris": [ { "emoji": "🧅" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🌰", "sub": "Biji", "benar": false },
+        { "isi": "🧅", "sub": "Umbi", "benar": true },
+        { "isi": "🍃", "sub": "Daun", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "prompt": "Pilih gambar batang (singkong).",
+      "baris": [ { "emoji": "🌿" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🪵", "sub": "Batang", "benar": true },
+        { "isi": "🌰", "sub": "Biji", "benar": false },
+        { "isi": "🌸", "sub": "Bunga", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "prompt": "Pilih gambar tunas (pisang).",
+      "baris": [ { "emoji": "🍌" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🌱", "sub": "Tunas", "benar": true },
+        { "isi": "🌰", "sub": "Biji", "benar": false },
+        { "isi": "🍃", "sub": "Daun", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "prompt": "Pilih gambar pagi hari (matahari terbit).",
+      "baris": [ { "emoji": "🌅" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🌅", "sub": "Pagi", "benar": true },
+        { "isi": "🌞", "sub": "Siang", "benar": false },
+        { "isi": "🌙", "sub": "Malam", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "prompt": "Pilih gambar siang hari (matahari tinggi).",
+      "baris": [ { "emoji": "☀️" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🌅", "sub": "Pagi", "benar": false },
+        { "isi": "🌞", "sub": "Siang", "benar": true },
+        { "isi": "🌇", "sub": "Sore", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "prompt": "Pilih gambar sore hari (matahari terbenam).",
+      "baris": [ { "emoji": "🌇" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🌞", "sub": "Siang", "benar": false },
+        { "isi": "🌇", "sub": "Sore", "benar": true },
+        { "isi": "🌙", "sub": "Malam", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "prompt": "Pilih gambar malam hari (bulan dan bintang).",
+      "baris": [ { "emoji": "🌙" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🌅", "sub": "Pagi", "benar": false },
+        { "isi": "🌇", "sub": "Sore", "benar": false },
+        { "isi": "🌙", "sub": "Malam", "benar": true }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "prompt": "Pilih gambar saat hujan turun.",
+      "baris": [ { "emoji": "🌧️" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "☀️", "sub": "Panas", "benar": false },
+        { "isi": "🌧️", "sub": "Hujan", "benar": true },
+        { "isi": "🌈", "sub": "Pelangi", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "prompt": "Pilih gambar benda yang dipakai saat hujan.",
+      "baris": [ { "emoji": "🌧️" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "☂️", "sub": "Payung", "benar": true },
+        { "isi": "🕶️", "sub": "Kacamata", "benar": false },
+        { "isi": "🧢", "sub": "Topi", "benar": false }
+      ]
+    }
+  ]
+}

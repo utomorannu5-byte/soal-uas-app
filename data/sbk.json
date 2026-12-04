@@ -1,0 +1,309 @@
+{
+  "mataPelajaran": "SBK",
+  "deskripsi": "Warna, Alat & Bentuk",
+  "warna": "#7b1fa2",
+  "soalVerbal": [
+    {
+      "tema": "warna",
+      "cerita": "Rina mewarnai gambar apel dengan krayon. Warna apel yang benar adalah <b>merah</b>.",
+      "pertanyaan": "Warna apa yang dipakai Rina untuk mewarnai apel?",
+      "pilihan": [
+        { "teks": "Merah", "benar": true },
+        { "teks": "Biru", "benar": false },
+        { "teks": "Hijau", "benar": false }
+      ]
+    },
+    {
+      "tema": "warna",
+      "cerita": "Budi mencampur warna <b>merah</b> dan <b>kuning</b> di palet.",
+      "pertanyaan": "Warna apa yang dihasilkan dari campuran merah dan kuning?",
+      "pilihan": [
+        { "teks": "Hijau", "benar": false },
+        { "teks": "Oranye", "benar": true },
+        { "teks": "Ungu", "benar": false }
+      ]
+    },
+    {
+      "tema": "warna",
+      "cerita": "Siti mencampur warna <b>biru</b> dan <b>kuning</b>.",
+      "pertanyaan": "Warna apa yang dihasilkan dari campuran biru dan kuning?",
+      "pilihan": [
+        { "teks": "Hijau", "benar": true },
+        { "teks": "Merah", "benar": false },
+        { "teks": "Oranye", "benar": false }
+      ]
+    },
+    {
+      "tema": "warna",
+      "cerita": "Di kotak krayon ada warna merah, kuning, dan biru. Ketiga warna itu disebut warna <b>dasar</b>.",
+      "pertanyaan": "Warna dasar disebut juga warna apa?",
+      "pilihan": [
+        { "teks": "Warna primer", "benar": true },
+        { "teks": "Warna gelap", "benar": false },
+        { "teks": "Warna campuran", "benar": false }
+      ]
+    },
+    {
+      "tema": "warna",
+      "cerita": "Andi mewarnai daun dengan warna <b>hijau</b>. Warna hijau adalah warna daun yang segar.",
+      "pertanyaan": "Warna apa yang cocok untuk mewarnai daun?",
+      "pilihan": [
+        { "teks": "Merah", "benar": false },
+        { "teks": "Hijau", "benar": true },
+        { "teks": "Hitam", "benar": false }
+      ]
+    },
+    {
+      "tema": "alat",
+      "cerita": "Rina ingin mewarnai gambar. Ia membutuhkan alat untuk mewarnai.",
+      "pertanyaan": "Alat apa yang dipakai untuk mewarnai?",
+      "pilihan": [
+        { "teks": "Krayon atau pensil warna", "benar": true },
+        { "teks": "Gunting", "benar": false },
+        { "teks": "Lem", "benar": false }
+      ]
+    },
+    {
+      "tema": "alat",
+      "cerita": "Budi ingin memotong kertas. Ia memakai alat pemotong kertas.",
+      "pertanyaan": "Alat apa yang dipakai untuk memotong kertas?",
+      "pilihan": [
+        { "teks": "Gunting", "benar": true },
+        { "teks": "Krayon", "benar": false },
+        { "teks": "Penggaris", "benar": false }
+      ]
+    },
+    {
+      "tema": "alat",
+      "cerita": "Siti ingin menempel gambar di buku. Ia memakai lem.",
+      "pertanyaan": "Alat apa yang dipakai untuk menempel?",
+      "pilihan": [
+        { "teks": "Lem", "benar": true },
+        { "teks": "Gunting", "benar": false },
+        { "teks": "Kuas", "benar": false }
+      ]
+    },
+    {
+      "tema": "alat",
+      "cerita": "Andi melukis dengan cat air. Ia memakai kuas untuk mengoles cat.",
+      "pertanyaan": "Alat apa yang dipakai untuk melukis dengan cat air?",
+      "pilihan": [
+        { "teks": "Kuas", "benar": true },
+        { "teks": "Gunting", "benar": false },
+        { "teks": "Lem", "benar": false }
+      ]
+    },
+    {
+      "tema": "alat",
+      "cerita": "Sebelum menempel, Siti menggaris kertas agar rapi. Ia memakai penggaris.",
+      "pertanyaan": "Alat apa yang dipakai untuk menggaris?",
+      "pilihan": [
+        { "teks": "Penggaris", "benar": true },
+        { "teks": "Krayon", "benar": false },
+        { "teks": "Lem", "benar": false }
+      ]
+    },
+    {
+      "tema": "lipat",
+      "cerita": "Budi ingin melipat kertas. Ia memakai kertas <b>persegi</b> atau <b>persegi panjang</b>.",
+      "pertanyaan": "Bahan apa yang dipakai untuk melipat?",
+      "pilihan": [
+        { "teks": "Kertas", "benar": true },
+        { "teks": "Kayu", "benar": false },
+        { "teks": "Batu", "benar": false }
+      ]
+    },
+    {
+      "tema": "lipat",
+      "cerita": "Siti melipat kertas menjadi dua bagian yang sama besar. Lipatan itu disebut lipatan <b>dua</b>.",
+      "pertanyaan": "Lipatan yang membagi kertas menjadi dua bagian sama besar disebut?",
+      "pilihan": [
+        { "teks": "Lipatan dua", "benar": true },
+        { "teks": "Lipatan tiga", "benar": false },
+        { "teks": "Lipatan empat", "benar": false }
+      ]
+    },
+    {
+      "tema": "lipat",
+      "cerita": "Setelah dilipat, Andi <b>menekan</b> lipatan dengan tangan agar rapi.",
+      "pertanyaan": "Apa yang dilakukan setelah melipat agar rapi?",
+      "pilihan": [
+        { "teks": "Menekan lipatan", "benar": true },
+        { "teks": "Menggunting lipatan", "benar": false },
+        { "teks": "Mewarnai lipatan", "benar": false }
+      ]
+    },
+    {
+      "tema": "lipat",
+      "cerita": "Kertas persegi dilipat miring dari sudut ke sudut. Hasilnya berbentuk <b>segitiga</b>.",
+      "pertanyaan": "Bentuk apa yang dihasilkan dari lipatan miring kertas persegi?",
+      "pilihan": [
+        { "teks": "Segitiga", "benar": true },
+        { "teks": "Lingkaran", "benar": false },
+        { "teks": "Persegi", "benar": false }
+      ]
+    },
+    {
+      "tema": "lipat",
+      "cerita": "Rina membuat kerajinan dari kertas lipat. Ia melipat, lalu menempel hasil lipatan menjadi bentuk <b>perahu</b>.",
+      "pertanyaan": "Apa yang dibuat Rina dari kertas lipat?",
+      "pilihan": [
+        { "teks": "Perahu", "benar": true },
+        { "teks": "Bola", "benar": false },
+        { "teks": "Buku", "benar": false }
+      ]
+    }
+  ],
+  "soalNonverbal": [
+    {
+      "tema": "warna",
+      "prompt": "Pilih warna merah.",
+      "baris": [ { "emoji": "🍎" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🔴", "sub": "Merah", "benar": true },
+        { "isi": "🔵", "sub": "Biru", "benar": false },
+        { "isi": "🟢", "sub": "Hijau", "benar": false }
+      ]
+    },
+    {
+      "tema": "warna",
+      "prompt": "Merah + kuning = warna apa?",
+      "baris": [ { "emoji": "🔴" }, { "op": "+" }, { "emoji": "🟡" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🟠", "sub": "Oranye", "benar": true },
+        { "isi": "🟢", "sub": "Hijau", "benar": false },
+        { "isi": "🟣", "sub": "Ungu", "benar": false }
+      ]
+    },
+    {
+      "tema": "warna",
+      "prompt": "Biru + kuning = warna apa?",
+      "baris": [ { "emoji": "🔵" }, { "op": "+" }, { "emoji": "🟡" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🟢", "sub": "Hijau", "benar": true },
+        { "isi": "🔴", "sub": "Merah", "benar": false },
+        { "isi": "🟠", "sub": "Oranye", "benar": false }
+      ]
+    },
+    {
+      "tema": "warna",
+      "prompt": "Pilih warna untuk mewarnai daun.",
+      "baris": [ { "emoji": "🍃" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🟢", "sub": "Hijau", "benar": true },
+        { "isi": "🔴", "sub": "Merah", "benar": false },
+        { "isi": "⚫", "sub": "Hitam", "benar": false }
+      ]
+    },
+    {
+      "tema": "warna",
+      "prompt": "Pilih warna untuk mewarnai matahari.",
+      "baris": [ { "emoji": "☀️" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🟡", "sub": "Kuning", "benar": true },
+        { "isi": "🔵", "sub": "Biru", "benar": false },
+        { "isi": "⚫", "sub": "Hitam", "benar": false }
+      ]
+    },
+    {
+      "tema": "alat",
+      "prompt": "Pilih alat untuk mewarnai.",
+      "baris": [ { "emoji": "🎨" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🖍️", "sub": "Krayon", "benar": true },
+        { "isi": "✂️", "sub": "Gunting", "benar": false },
+        { "isi": "📏", "sub": "Penggaris", "benar": false }
+      ]
+    },
+    {
+      "tema": "alat",
+      "prompt": "Pilih alat untuk memotong kertas.",
+      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "✂️", "sub": "Gunting", "benar": true },
+        { "isi": "🖍️", "sub": "Krayon", "benar": false },
+        { "isi": "🧴", "sub": "Lem", "benar": false }
+      ]
+    },
+    {
+      "tema": "alat",
+      "prompt": "Pilih alat untuk menempel gambar.",
+      "baris": [ { "emoji": "🖼️" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🧴", "sub": "Lem", "benar": true },
+        { "isi": "✂️", "sub": "Gunting", "benar": false },
+        { "isi": "🖌️", "sub": "Kuas", "benar": false }
+      ]
+    },
+    {
+      "tema": "alat",
+      "prompt": "Pilih alat untuk melukis dengan cat air.",
+      "baris": [ { "emoji": "🎨" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🖌️", "sub": "Kuas", "benar": true },
+        { "isi": "✂️", "sub": "Gunting", "benar": false },
+        { "isi": "📏", "sub": "Penggaris", "benar": false }
+      ]
+    },
+    {
+      "tema": "alat",
+      "prompt": "Pilih alat untuk menggaris.",
+      "baris": [ { "emoji": "📐" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "📏", "sub": "Penggaris", "benar": true },
+        { "isi": "🖍️", "sub": "Krayon", "benar": false },
+        { "isi": "🧴", "sub": "Lem", "benar": false }
+      ]
+    },
+    {
+      "tema": "lipat",
+      "prompt": "Pilih bahan untuk melipat.",
+      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "📄", "sub": "Kertas", "benar": true },
+        { "isi": "🪵", "sub": "Kayu", "benar": false },
+        { "isi": "🪨", "sub": "Batu", "benar": false }
+      ]
+    },
+    {
+      "tema": "lipat",
+      "prompt": "Pilih lipatan dua (kertas dibagi dua sama).",
+      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "📄", "sub": "Lipatan dua", "benar": true },
+        { "isi": "🔺", "sub": "Lipatan tiga", "benar": false },
+        { "isi": "⭐", "sub": "Lipatan bintang", "benar": false }
+      ]
+    },
+    {
+      "tema": "lipat",
+      "prompt": "Apa yang dilakukan setelah melipat agar rapi?",
+      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "✋", "sub": "Menekan lipatan", "benar": true },
+        { "isi": "✂️", "sub": "Menggunting", "benar": false },
+        { "isi": "🖍️", "sub": "Mewarnai", "benar": false }
+      ]
+    },
+    {
+      "tema": "lipat",
+      "prompt": "Kertas persegi dilipat miring. Bentuk apa hasilnya?",
+      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🔺", "sub": "Segitiga", "benar": true },
+        { "isi": "⚪", "sub": "Lingkaran", "benar": false },
+        { "isi": "⬛", "sub": "Persegi", "benar": false }
+      ]
+    },
+    {
+      "tema": "lipat",
+      "prompt": "Pilih hasil lipatan berbentuk perahu.",
+      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "⛵", "sub": "Perahu", "benar": true },
+        { "isi": "⚽", "sub": "Bola", "benar": false },
+        { "isi": "📕", "sub": "Buku", "benar": false }
+      ]
+    }
+  ]
+}

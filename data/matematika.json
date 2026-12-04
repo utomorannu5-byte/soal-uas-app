@@ -1,0 +1,209 @@
+{
+  "mataPelajaran": "Berhitung",
+  "deskripsi": "Hitung Benda & Transaksi",
+  "warna": "#e65100",
+  "soalVerbal": [
+    {
+      "tema": "hitung",
+      "cerita": "Di meja ada <b>3 buku</b>. Ibu menambah <b>2 buku</b> lagi.",
+      "pertanyaan": "Berapa jumlah buku di meja sekarang?",
+      "pilihan": [
+        { "teks": "4 buku", "benar": false },
+        { "teks": "5 buku", "benar": true },
+        { "teks": "6 buku", "benar": false }
+      ]
+    },
+    {
+      "tema": "hitung",
+      "cerita": "Andi punya <b>5 kelereng</b>. Ia memberikan <b>2 kelereng</b> kepada Budi.",
+      "pertanyaan": "Berapa kelereng Andi yang tersisa?",
+      "pilihan": [
+        { "teks": "2 kelereng", "benar": false },
+        { "teks": "3 kelereng", "benar": true },
+        { "teks": "4 kelereng", "benar": false }
+      ]
+    },
+    {
+      "tema": "hitung",
+      "cerita": "Di dalam kotak ada <b>4 pensil</b>. Guru menambahkan <b>3 pensil</b>.",
+      "pertanyaan": "Berapa jumlah pensil di dalam kotak?",
+      "pilihan": [
+        { "teks": "6 pensil", "benar": false },
+        { "teks": "7 pensil", "benar": true },
+        { "teks": "8 pensil", "benar": false }
+      ]
+    },
+    {
+      "tema": "hitung",
+      "cerita": "Siti membeli <b>6 permen</b>. Ia makan <b>2 permen</b>.",
+      "pertanyaan": "Berapa permen Siti yang masih ada?",
+      "pilihan": [
+        { "teks": "3 permen", "benar": false },
+        { "teks": "4 permen", "benar": true },
+        { "teks": "5 permen", "benar": false }
+      ]
+    },
+    {
+      "tema": "hitung",
+      "cerita": "Ada <b>8 bola</b> di lapangan. <b>3 bola</b> diambil anak-anak.",
+      "pertanyaan": "Berapa bola yang masih di lapangan?",
+      "pilihan": [
+        { "teks": "4 bola", "benar": false },
+        { "teks": "5 bola", "benar": true },
+        { "teks": "6 bola", "benar": false }
+      ]
+    },
+    {
+      "tema": "hitung",
+      "cerita": "Rina punya <b>2 buku</b>. Ia membeli lagi <b>5 buku</b>.",
+      "pertanyaan": "Berapa jumlah buku Rina sekarang?",
+      "pilihan": [
+        { "teks": "6 buku", "benar": false },
+        { "teks": "7 buku", "benar": true },
+        { "teks": "8 buku", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Di kantin, Rina membeli roti seharga <b>Rp3.000</b>. Ia membayar dengan uang <b>Rp5.000</b>.",
+      "pertanyaan": "Berapa kembalian yang diterima Rina?",
+      "pilihan": [
+        { "teks": "Rp1.000", "benar": false },
+        { "teks": "Rp2.000", "benar": true },
+        { "teks": "Rp3.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Budi membeli pensil <b>Rp2.000</b> dan buku <b>Rp4.000</b> di toko.",
+      "pertanyaan": "Berapa total uang yang harus dibayar Budi?",
+      "pilihan": [
+        { "teks": "Rp5.000", "benar": false },
+        { "teks": "Rp6.000", "benar": true },
+        { "teks": "Rp7.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Ibu memberi Siti uang <b>Rp10.000</b>. Siti membeli susu <b>Rp4.000</b>.",
+      "pertanyaan": "Berapa sisa uang Siti sekarang?",
+      "pilihan": [
+        { "teks": "Rp5.000", "benar": false },
+        { "teks": "Rp6.000", "benar": true },
+        { "teks": "Rp7.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Di warung, Ani ingin membeli permen <b>Rp1.000</b>. Uang Ani hanya <b>Rp500</b>.",
+      "pertanyaan": "Apa yang sebaiknya dilakukan Ani?",
+      "pilihan": [
+        { "teks": "Meminta uang tambahan kepada ibu", "benar": true },
+        { "teks": "Mengambil permen tanpa membayar", "benar": false },
+        { "teks": "Marah kepada penjual", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Pak Budi menjual bola seharga <b>Rp15.000</b>. Seorang pembeli membayar dengan uang <b>Rp20.000</b>.",
+      "pertanyaan": "Berapa kembalian yang harus diberikan Pak Budi?",
+      "pilihan": [
+        { "teks": "Rp3.000", "benar": false },
+        { "teks": "Rp5.000", "benar": true },
+        { "teks": "Rp7.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Siti membeli 2 buku tulis. Satu buku harganya <b>Rp2.500</b>.",
+      "pertanyaan": "Berapa total harga 2 buku tulis tersebut?",
+      "pilihan": [
+        { "teks": "Rp4.000", "benar": false },
+        { "teks": "Rp5.000", "benar": true },
+        { "teks": "Rp6.000", "benar": false }
+      ]
+    }
+  ],
+  "soalNonverbal": [
+    {
+      "tema": "hitung",
+      "prompt": "2 apel + 1 apel = ?",
+      "baris": [ { "emoji": "🍎🍎" }, { "op": "+" }, { "emoji": "🍎" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🍎🍎", "sub": "2", "benar": false },
+        { "isi": "🍎🍎🍎", "sub": "3", "benar": true },
+        { "isi": "🍎🍎🍎🍎", "sub": "4", "benar": false }
+      ]
+    },
+    {
+      "tema": "hitung",
+      "prompt": "4 bola − 1 bola = ?",
+      "baris": [ { "emoji": "⚽⚽⚽⚽" }, { "op": "−" }, { "emoji": "⚽" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "⚽⚽", "sub": "2", "benar": false },
+        { "isi": "⚽⚽⚽", "sub": "3", "benar": true },
+        { "isi": "⚽⚽⚽⚽", "sub": "4", "benar": false }
+      ]
+    },
+    {
+      "tema": "hitung",
+      "prompt": "3 pensil + 2 pensil = ?",
+      "baris": [ { "emoji": "✏️✏️✏️" }, { "op": "+" }, { "emoji": "✏️✏️" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "✏️✏️✏️✏️", "sub": "4", "benar": false },
+        { "isi": "✏️✏️✏️✏️✏️", "sub": "5", "benar": true },
+        { "isi": "✏️✏️✏️✏️✏️✏️", "sub": "6", "benar": false }
+      ]
+    },
+    {
+      "tema": "hitung",
+      "prompt": "5 permen − 2 permen = ?",
+      "baris": [ { "emoji": "🍬🍬🍬🍬🍬" }, { "op": "−" }, { "emoji": "🍬🍬" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🍬🍬", "sub": "2", "benar": false },
+        { "isi": "🍬🍬🍬", "sub": "3", "benar": true },
+        { "isi": "🍬🍬🍬🍬", "sub": "4", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "prompt": "Rp1.000 + Rp2.000 = ?",
+      "baris": [ { "uang": "Rp1.000" }, { "op": "+" }, { "uang": "Rp2.000" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp2.000", "benar": false },
+        { "isi": "💵", "sub": "Rp3.000", "benar": true },
+        { "isi": "💵", "sub": "Rp4.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "prompt": "Rp5.000 + Rp5.000 = ?",
+      "baris": [ { "uang": "Rp5.000" }, { "op": "+" }, { "uang": "Rp5.000" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp5.000", "benar": false },
+        { "isi": "💵", "sub": "Rp10.000", "benar": true },
+        { "isi": "💵", "sub": "Rp15.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "prompt": "Rp10.000 − Rp3.000 = ?",
+      "baris": [ { "uang": "Rp10.000" }, { "op": "−" }, { "uang": "Rp3.000" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp5.000", "benar": false },
+        { "isi": "💵", "sub": "Rp7.000", "benar": true },
+        { "isi": "💵", "sub": "Rp8.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "prompt": "Beli roti Rp3.000, bayar Rp5.000. Kembalian?",
+      "baris": [ { "emoji": "🍞" }, { "uang": "Rp3.000" }, { "emoji": "💰" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp1.000", "benar": false },
+        { "isi": "💵", "sub": "Rp2.000", "benar": true },
+        { "isi": "💵", "sub": "Rp3.000", "benar": false }
+      ]
+    }
+  ]
+}

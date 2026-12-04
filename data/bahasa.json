@@ -1,0 +1,209 @@
+{
+  "mataPelajaran": "Berbahasa",
+  "deskripsi": "Jam & Waktu, Transaksi Jual Beli",
+  "warna": "#1565c0",
+  "soalVerbal": [
+    {
+      "tema": "jam",
+      "cerita": "Setiap pagi Andi bangun pukul <b>06.00</b>. Ia mandi, sarapan, lalu berangkat sekolah.",
+      "pertanyaan": "Pukul berapa Andi bangun pagi?",
+      "pilihan": [
+        { "teks": "Pukul 05.00", "benar": false },
+        { "teks": "Pukul 06.00", "benar": true },
+        { "teks": "Pukul 07.00", "benar": false }
+      ]
+    },
+    {
+      "tema": "jam",
+      "cerita": "Bel sekolah berbunyi pukul <b>07.00</b>. Semua siswa masuk kelas.",
+      "pertanyaan": "Kapan semua siswa masuk kelas?",
+      "pilihan": [
+        { "teks": "Pukul 07.00", "benar": true },
+        { "teks": "Pukul 08.00", "benar": false },
+        { "teks": "Pukul 09.00", "benar": false }
+      ]
+    },
+    {
+      "tema": "jam",
+      "cerita": "Siti pulang sekolah pukul <b>12.00</b>. Ia lalu makan siang di rumah.",
+      "pertanyaan": "Pukul berapa Siti pulang sekolah?",
+      "pilihan": [
+        { "teks": "Pukul 10.00", "benar": false },
+        { "teks": "Pukul 11.00", "benar": false },
+        { "teks": "Pukul 12.00", "benar": true }
+      ]
+    },
+    {
+      "tema": "jam",
+      "cerita": "Malam hari, Budi tidur pukul <b>21.00</b> agar besok tidak mengantuk.",
+      "pertanyaan": "Pukul berapa Budi tidur malam?",
+      "pilihan": [
+        { "teks": "Pukul 20.00", "benar": false },
+        { "teks": "Pukul 21.00", "benar": true },
+        { "teks": "Pukul 22.00", "benar": false }
+      ]
+    },
+    {
+      "tema": "jam",
+      "cerita": "Ibu memasak makan malam pukul <b>18.00</b>. Keluarga makan bersama pukul <b>19.00</b>.",
+      "pertanyaan": "Pukul berapa keluarga makan malam bersama?",
+      "pilihan": [
+        { "teks": "Pukul 18.00", "benar": false },
+        { "teks": "Pukul 19.00", "benar": true },
+        { "teks": "Pukul 20.00", "benar": false }
+      ]
+    },
+    {
+      "tema": "jam",
+      "cerita": "Andi belajar dari pukul <b>16.00</b> sampai pukul <b>17.00</b>.",
+      "pertanyaan": "Berapa lama Andi belajar?",
+      "pilihan": [
+        { "teks": "1 jam", "benar": true },
+        { "teks": "2 jam", "benar": false },
+        { "teks": "3 jam", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Di kantin sekolah, Rina membeli roti seharga <b>Rp3.000</b>. Ia membayar dengan uang <b>Rp5.000</b>.",
+      "pertanyaan": "Berapa kembalian yang diterima Rina?",
+      "pilihan": [
+        { "teks": "Rp1.000", "benar": false },
+        { "teks": "Rp2.000", "benar": true },
+        { "teks": "Rp3.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Budi membeli pensil <b>Rp2.000</b> dan buku <b>Rp4.000</b> di toko.",
+      "pertanyaan": "Berapa total uang yang harus dibayar Budi?",
+      "pilihan": [
+        { "teks": "Rp5.000", "benar": false },
+        { "teks": "Rp6.000", "benar": true },
+        { "teks": "Rp7.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Ibu memberi Siti uang <b>Rp10.000</b>. Siti membeli susu <b>Rp4.000</b>.",
+      "pertanyaan": "Berapa sisa uang Siti sekarang?",
+      "pilihan": [
+        { "teks": "Rp5.000", "benar": false },
+        { "teks": "Rp6.000", "benar": true },
+        { "teks": "Rp7.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Di warung, Ani ingin membeli permen <b>Rp1.000</b>. Uang Ani hanya <b>Rp500</b>.",
+      "pertanyaan": "Apa yang sebaiknya dilakukan Ani?",
+      "pilihan": [
+        { "teks": "Meminta uang tambahan kepada ibu", "benar": true },
+        { "teks": "Mengambil permen tanpa membayar", "benar": false },
+        { "teks": "Marah kepada penjual", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Pak Budi menjual bola seharga <b>Rp15.000</b>. Seorang pembeli membayar dengan uang <b>Rp20.000</b>.",
+      "pertanyaan": "Berapa kembalian yang harus diberikan Pak Budi?",
+      "pilihan": [
+        { "teks": "Rp3.000", "benar": false },
+        { "teks": "Rp5.000", "benar": true },
+        { "teks": "Rp7.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "Siti membeli 2 buku tulis. Satu buku harganya <b>Rp2.500</b>.",
+      "pertanyaan": "Berapa total harga 2 buku tulis tersebut?",
+      "pilihan": [
+        { "teks": "Rp4.000", "benar": false },
+        { "teks": "Rp5.000", "benar": true },
+        { "teks": "Rp6.000", "benar": false }
+      ]
+    }
+  ],
+  "soalNonverbal": [
+    {
+      "tema": "jam",
+      "prompt": "Pilih jam yang menunjukkan pukul 06.00 (bangun pagi).",
+      "baris": [ { "emoji": "🌅" }, { "emoji": "🛏️" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🕔", "sub": "05.00", "benar": false },
+        { "isi": "🕕", "sub": "06.00", "benar": true },
+        { "isi": "🕖", "sub": "07.00", "benar": false }
+      ]
+    },
+    {
+      "tema": "jam",
+      "prompt": "Pilih jam saat bel sekolah berbunyi (07.00).",
+      "baris": [ { "emoji": "🏫" }, { "emoji": "🔔" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🕖", "sub": "07.00", "benar": true },
+        { "isi": "🕗", "sub": "08.00", "benar": false },
+        { "isi": "🕘", "sub": "09.00", "benar": false }
+      ]
+    },
+    {
+      "tema": "jam",
+      "prompt": "Pilih jam saat pulang sekolah (12.00).",
+      "baris": [ { "emoji": "🎒" }, { "emoji": "🏠" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🕙", "sub": "10.00", "benar": false },
+        { "isi": "🕚", "sub": "11.00", "benar": false },
+        { "isi": "🕛", "sub": "12.00", "benar": true }
+      ]
+    },
+    {
+      "tema": "jam",
+      "prompt": "Pilih jam saat tidur malam (21.00).",
+      "baris": [ { "emoji": "🌙" }, { "emoji": "😴" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🕗", "sub": "20.00", "benar": false },
+        { "isi": "🕘", "sub": "21.00", "benar": true },
+        { "isi": "🕙", "sub": "22.00", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "prompt": "Roti Rp3.000. Bayar Rp5.000. Pilih kembalian yang benar.",
+      "baris": [ { "emoji": "🍞" }, { "uang": "Rp3.000" }, { "emoji": "💰" }, { "uang": "Rp5.000" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp1.000", "benar": false },
+        { "isi": "💵", "sub": "Rp2.000", "benar": true },
+        { "isi": "💵", "sub": "Rp3.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "prompt": "Pensil Rp2.000 + buku Rp4.000. Pilih total harga.",
+      "baris": [ { "emoji": "✏️" }, { "uang": "Rp2.000" }, { "emoji": "📕" }, { "uang": "Rp4.000" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp5.000", "benar": false },
+        { "isi": "💵", "sub": "Rp6.000", "benar": true },
+        { "isi": "💵", "sub": "Rp7.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "prompt": "Uang Rp10.000. Beli susu Rp4.000. Pilih sisa uang.",
+      "baris": [ { "emoji": "🥛" }, { "uang": "Rp4.000" }, { "emoji": "💵" }, { "uang": "Rp10.000" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp5.000", "benar": false },
+        { "isi": "💵", "sub": "Rp6.000", "benar": true },
+        { "isi": "💵", "sub": "Rp7.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "prompt": "Bola Rp15.000. Bayar Rp20.000. Pilih kembalian.",
+      "baris": [ { "emoji": "⚽" }, { "uang": "Rp15.000" }, { "emoji": "💰" }, { "uang": "Rp20.000" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp3.000", "benar": false },
+        { "isi": "💵", "sub": "Rp5.000", "benar": true },
+        { "isi": "💵", "sub": "Rp7.000", "benar": false }
+      ]
+    }
+  ]
+}

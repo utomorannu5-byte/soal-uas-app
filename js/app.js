@@ -1,0 +1,422 @@
+/* =========================================================
+   APLIKASI KUIS UAS — SLB RUMAH MELATI
+   app.js — Logika halaman utama (app shell) + Dashboard Nilai
+   ========================================================= */
+
+const MAPEL_DATA = [
+  {
+    id: 'pai',
+    nama: 'Pendidikan Agama Islam',
+    deskripsi: 'Huruf Hijaiah & Adab Sehari-hari',
+    warna: '#2e7d32',
+    ikon: '🕌',
+    file: 'data/pai.json'
+  },
+  {
+    id: 'bahasa',
+    nama: 'Berbahasa',
+    deskripsi: 'Jam & Waktu, Transaksi Jual Beli',
+    warna: '#1565c0',
+    ikon: '📖',
+    file: 'data/bahasa.json'
+  },
+  {
+    id: 'matematika',
+    nama: 'Berhitung',
+    deskripsi: 'Hitung Benda & Transaksi',
+    warna: '#e65100',
+    ikon: '🔢',
+    file: 'data/matematika.json'
+  },
+  {
+    id: 'ipa',
+    nama: 'IPA',
+    deskripsi: 'Tumbuhan & Waktu / Hujan',
+    warna: '#1565c0',
+    ikon: '🔬',
+    file: 'data/ipa.json'
+  },
+  {
+    id: 'ipu',
+    nama: 'Ilmu Pengetahuan Umum',
+    deskripsi: 'Profesi & Berbelanja ke Warung',
+    warna: '#6a1b9a',
+    ikon: '👨‍⚕️',
+    file: 'data/ipu.json'
+  },
+  {
+    id: 'sbk',
+    nama: 'SBK',
+    deskripsi: 'Warna, Alat & Bentuk',
+    warna: '#7b1fa2',
+    ikon: '🎨',
+    file: 'data/sbk.json'
+  }
+];
+
+const app = {
+  siswa: null,
+  chartInstance: null, // simpan instance Chart.js
+
+  init() {
+    this.renderMapel();
+    this.bindEvents();
+    this.loadSiswa();
+  },
+
+  /* Muat data siswa yang pernah disimpan di localStorage */
+  loadSiswa() {
+    const saved = localStorage.getItem('slb_siswa');
+    if (saved) {
+      try {
+        this.siswa = JSON.parse(saved);
+        document.getElementById('namaSiswa').value = this.siswa.nama || '';
+        document.getElementById('kelasSiswa').value = this.siswa.kelas || '';
+        this.tampilkanMapel();
+      } catch (err) {
+        console.error('Gagal membaca data siswa:', err);
+      }
+    }
+  },
+
+  bindEvents() {
+    document.getElementById('formSiswa').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('namaSiswa').value.trim();
+      const kelas = document.getElementById('kelasSiswa').value.trim();
+
+      if (!nama || !kelas) {
+        alert('Nama dan kelas wajib diisi.');
+        return;
+      }
+
+      this.siswa = {
+        nama,
+        kelas,
+        daftar: new Date().toISOString()
+      };
+
+      localStorage.setItem('slb_siswa', JSON.stringify(this.siswa));
+      this.tampilkanMapel();
+    });
+  },
+
+  /* Menampilkan daftar mata pelajaran di grid */
+  renderMapel() {
+    const grid = document.getElementById('mapelGrid');
+    grid.innerHTML = MAPEL_DATA.map(m => `
+      <a href="kuis.html?mapel=${m.id}" class="mapel-card">
+        <span class="ikon">${m.ikon}</span>
+        <div class="info">
+          <h3>${m.nama} <span class="warna-indikator" style="background:${m.warna}"></span></h3>
+          <p>${m.deskripsi}</p>
+        </div>
+      </a>
+    `).join('');
+  },
+
+  /* Pindah dari halaman input ke halaman pilihan mata pelajaran */
+  tampilkanMapel() {
+    document.getElementById('siswaSection').classList.add('hidden');
+    document.getElementById('mapelSection').classList.remove('hidden');
+    document.getElementById('dashboardSection').classList.add('hidden');
+    document.getElementById('namaSiswaTampil').textContent = `Halo, ${this.siswa.nama}`;
+  },
+
+  /* Kembali ke halaman input */
+  kembaliKeAwal() {
+    document.getElementById('mapelSection').classList.add('hidden');
+    document.getElementById('dashboardSection').classList.add('hidden');
+    document.getElementById('siswaSection').classList.remove('hidden');
+  },
+
+  /* Kembali ke halaman pilihan mapel dari dashboard */
+  kembaliKeMapel() {
+    document.getElementById('dashboardSection').classList.add('hidden');
+    document.getElementById('mapelSection').classList.remove('hidden');
+  },
+
+  /* Ambil daftar nama siswa unik dari riwayat */
+  getSiswaUnik(riwayat) {
+    const namaSet = new Set();
+    riwayat.forEach(r => {
+      if (r.namaSiswa) namaSet.add(r.namaSiswa);
+    });
+    return Array.from(namaSet).sort();
+  },
+
+  /* Tampilkan dashboard nilai */
+  lihatRiwayat() {
+    if (!this.siswa) {
+      alert('Silakan masukkan nama dan kelas terlebih dahulu.');
+      return;
+    }
+    document.getElementById('siswaSection').classList.add('hidden');
+    document.getElementById('mapelSection').classList.add('hidden');
+    document.getElementById('dashboardSection').classList.remove('hidden');
+    this.renderDashboard();
+  },
+
+  /* Render tabel nilai + grafik, difilter sesuai siswa yang dipilih */
+  renderDashboard() {
+    // Info siswa yang sedang login di perangkat ini
+    document.getElementById('dashNama').textContent = this.siswa.nama;
+    document.getElementById('dashKelas').textContent = this.siswa.kelas;
+
+    // Ambil riwayat dari localStorage
+    let riwayat = [];
+    try {
+      riwayat = JSON.parse(localStorage.getItem('slb_riwayat') || '[]');
+    } catch (err) {
+      console.error('Gagal membaca riwayat:', err);
+    }
+
+    // Siapkan daftar siswa unik untuk dropdown filter
+    const siswaUnik = this.getSiswaUnik(riwayat);
+    const selectSiswa = document.getElementById('filterSiswa');
+    selectSiswa.innerHTML = '<option value="">Semua Siswa</option>' +
+      siswaUnik.map(nama => `<option value="${nama}">${nama}</option>`).join('');
+
+    // Tentukan filter: pakai yang disimpan di dropdown, atau siswa aktif jika belum ada pilihan
+    const disimpan = localStorage.getItem('slb_filter_siswa');
+    const filterNama = disimpan || this.siswa.nama;
+    selectSiswa.value = filterNama;
+
+    // Filter riwayat
+    let riwayatTampil = riwayat;
+    if (filterNama) {
+      riwayatTampil = riwayat.filter(r => r.namaSiswa === filterNama);
+    }
+
+    // Tampilkan info siswa yang sedang difilter
+    document.getElementById('infoFilterSiswa').textContent =
+      filterNama ? `Menampilkan nilai untuk: ${filterNama}` : 'Menampilkan semua siswa';
+
+    // Render tabel
+    const tbody = document.getElementById('tabelNilaiBody');
+    const kosong = document.getElementById('kosongTabel');
+
+    if (!riwayatTampil || riwayatTampil.length === 0) {
+      tbody.innerHTML = '';
+      kosong.style.display = 'block';
+      document.getElementById('dashTotal').textContent = '0';
+      document.getElementById('dashRata').textContent = '0';
+    } else {
+      kosong.style.display = 'none';
+      tbody.innerHTML = '';
+
+      let totalSkor = 0;
+      riwayatTampil.forEach((r, i) => {
+        const tr = document.createElement('tr');
+        const tanggal = new Date(r.tanggal).toLocaleDateString('id-ID', {
+          day: 'numeric', month: 'short', year: 'numeric'
+        });
+        const kelasNilai = r.skor >= 70 ? 'nilai-bagus' : r.skor >= 40 ? 'nilai-cukup' : 'nilai-kurang';
+        totalSkor += r.skor;
+
+        tr.innerHTML = `
+          <td>${r.namaMapel || r.mapel}</td>
+          <td>${r.mode === 'verbal' ? 'Verbal' : 'Nonverbal'}</td>
+          <td class="${kelasNilai}">${r.skor}</td>
+          <td>${tanggal}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const rata = Math.round(totalSkor / riwayatTampil.length);
+      document.getElementById('dashTotal').textContent = riwayatTampil.length;
+      document.getElementById('dashRata').textContent = rata;
+    }
+
+    /* ---------- Grafik batang: nilai terbaru per mapel (siswa yang difilter) ---------- */
+    this.renderChart(riwayatTampil);
+  },
+
+  /* Ganti filter siswa di dashboard */
+  gantiFilterSiswa() {
+    const select = document.getElementById('filterSiswa');
+    localStorage.setItem('slb_filter_siswa', select.value);
+    this.renderDashboard();
+  },
+
+  /* Ganti siswa aktif (untuk laptop bersama) */
+  gantiSiswa() {
+    document.getElementById('siswaSection').classList.remove('hidden');
+    document.getElementById('mapelSection').classList.add('hidden');
+    document.getElementById('dashboardSection').classList.add('hidden');
+    // Kosongkan form agar bisa diisi siswa baru
+    document.getElementById('namaSiswa').value = '';
+    document.getElementById('kelasSiswa').value = '';
+    this.siswa = null;
+  },
+
+  /* Render grafik donat: nilai terbaru per mapel (siswa yang difilter) */
+  renderChart(riwayat) {
+    const ctx = document.getElementById('nilaiChart').getContext('2d');
+
+    // Hasilkan nilai terbaru per mapel
+    const latest = {};
+    riwayat.forEach(r => {
+      latest[r.mapel] = r; // timpa, yang terakhir ditangani di akhir array
+    });
+
+    // Urutkan sesuai MAPEL_DATA agar konsisten
+    const labels = [];
+    const values = [];
+    MAPEL_DATA.forEach(m => {
+      if (latest[m.id]) {
+        labels.push(m.nama);
+        values.push(latest[m.id].skor);
+      }
+    });
+
+    // Hancurkan chart lama jika ada
+    if (this.chartInstance) {
+      this.chartInstance.destroy();
+    }
+
+    if (values.length === 0) {
+      // Tampilkan canvas kosong
+      this.chartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: { labels: [], datasets: [] },
+        options: {
+          plugins: { title: { display: true, text: 'Belum ada data nilai' } }
+        }
+      });
+      return;
+    }
+
+    // Warna donat sesuai predikat nilai
+    const bgColors = values.map(v => {
+      if (v >= 70) return '#43a047';
+      if (v >= 40) return '#ffb74d';
+      return '#e53935';
+    });
+
+    this.chartInstance = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Nilai Terbaru',
+          data: values,
+          backgroundColor: bgColors,
+          borderColor: '#ffffff',
+          borderWidth: 3,
+          hoverOffset: 20
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '70%',
+        plugins: {
+          title: {
+            display: true,
+            text: 'Nilai Terbaru per Mata Pelajaran',
+            font: { size: 14 },
+            padding: { top: 10, bottom: 20 }
+          },
+          legend: {
+            display: true,
+            position: 'bottom',
+            labels: {
+              font: { size: 12 },
+              padding: 20
+            }
+          },
+          tooltip: {
+            callbacks: {
+              label: ctx => ctx.label + ': ' + ctx.parsed + ''
+            }
+          }
+        },
+        animation: { duration: 1000 }
+      }
+    });
+  },
+
+  /* Predikat nilai */
+  getPredikat(skor) {
+    if (skor === 100) return 'A+';
+    if (skor >= 85) return 'A';
+    if (skor >= 70) return 'B+';
+    if (skor >= 55) return 'B';
+    if (skor >= 40) return 'C';
+    return 'D';
+  },
+
+  /* ---------- Cetak Mini Rapor ---------- */
+  cetakRapor() {
+    let riwayat = [];
+    try {
+      riwayat = JSON.parse(localStorage.getItem('slb_riwayat') || '[]');
+    } catch (err) {
+      console.error('Gagal membaca riwayat:', err);
+    }
+
+    if (!riwayat || riwayat.length === 0) {
+      alert('Belum ada nilai kuis yang dapat dicetak.');
+      return;
+    }
+
+    // Filter sesuai siswa yang dipilih di dashboard (agar laptop bersama tidak campur)
+    const filterNama = localStorage.getItem('slb_filter_siswa') || this.siswa.nama;
+    let riwayatCetak = riwayat;
+    if (filterNama) {
+      riwayatCetak = riwayat.filter(r => r.namaSiswa === filterNama);
+    }
+
+    if (!riwayatCetak || riwayatCetak.length === 0) {
+      alert('Belum ada nilai untuk siswa yang dipilih.');
+      return;
+    }
+
+    // Isi data siswa ke rapor
+    document.getElementById('rNama').textContent = filterNama;
+    // Cari kelas dari riwayat pertama
+    const kelasDariRiwayat = riwayatCetak.find(r => r.kelas);
+    document.getElementById('rKelas').textContent = kelasDariRiwayat ? kelasDariRiwayat.kelas : '-';
+
+    // Isi data siswa ke rapor
+    document.getElementById('rNama').textContent = this.siswa.nama;
+    document.getElementById('rKelas').textContent = this.siswa.kelas;
+    document.getElementById('rTanggal').textContent = new Date().toLocaleDateString('id-ID', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    });
+
+    // Isi tabel nilai rapor
+    const tbody = document.getElementById('rTabelBody');
+    tbody.innerHTML = '';
+
+    let totalSkor = 0;
+    riwayatCetak.forEach((r, i) => {
+      const tr = document.createElement('tr');
+      const predikat = this.getPredikat(r.skor);
+      totalSkor += r.skor;
+
+      tr.innerHTML = `
+        <td>${i + 1}</td>
+        <td>${r.namaMapel || r.mapel}</td>
+        <td>${r.mode === 'verbal' ? 'Verbal' : 'Nonverbal'}</td>
+        <td>${r.skor}</td>
+        <td>${predikat}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const rata = Math.round(totalSkor / riwayat.length);
+    document.getElementById('rTotal').textContent = riwayat.length;
+    document.getElementById('rRata').textContent = rata;
+    document.getElementById('rPredikat').textContent = this.getPredikat(rata);
+
+    // Cetak
+    window.print();
+  },
+
+  /* Placeholder fitur (sudah diganti oleh lihatRiwayat di atas) */
+};
+
+/* Mulai aplikasi saat halaman dimuat */
+app.init();

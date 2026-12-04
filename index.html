@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Kuis UAS — SLB Rumah Melati</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1565c0">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo">🌼</div>
+      <div class="title">
+        <h1>Aplikasi Kuis UAS</h1>
+        <p>SLB Rumah Melati</p>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Halaman input nama & kelas -->
+      <section class="siswa-section" id="siswaSection">
+        <h2>Selamat Datang</h2>
+        <p>Masukkan nama dan kelas sebelum memulai kuis:</p>
+        <form id="formSiswa">
+          <div class="input-group">
+            <label for="namaSiswa">Nama Siswa</label>
+            <input type="text" id="namaSiswa" placeholder="Contoh: Andi" required autocomplete="name">
+          </div>
+          <div class="input-group">
+            <label for="kelasSiswa">Kelas</label>
+            <input type="text" id="kelasSiswa" placeholder="Contoh: SLB 1" required autocomplete="off">
+          </div>
+          <button type="submit" class="btn-primary btn-simpan">Simpan &amp; Lanjut</button>
+        </form>
+        <div class="quick-actions">
+          <button onclick="app.lihatRiwayat()" class="btn-outline">📊 Lihat Riwayat Nilai</button>
+        </div>
+      </section>
+
+      <!-- Halaman pilihan mata pelajaran -->
+      <section class="mapel-section hidden" id="mapelSection">
+        <div class="header-bar">
+          <h2 id="namaSiswaTampil"></h2>
+          <div class="header-actions">
+            <button onclick="app.kembaliKeAwal()" class="btn-outline">⟵ Kembali</button>
+            <button onclick="app.lihatRiwayat()" class="btn-outline">📊 Dashboard Nilai</button>
+          </div>
+        </div>
+        <p>Pilih mata pelajaran:</p>
+        <div class="mapel-grid" id="mapelGrid">
+          <!-- Kartu mata pelajaran akan diisi oleh JavaScript -->
+        </div>
+      </section>
+
+      <!-- Halaman Dashboard Nilai & Rapor -->
+      <section class="dashboard-section hidden" id="dashboardSection">
+        <div class="header-bar">
+          <h2>Dashboard Nilai</h2>
+          <div class="header-actions">
+            <button onclick="app.kembaliKeMapel()" class="btn-outline">⟵ Kembali</button>
+            <button onclick="app.gantiSiswa()" class="btn-outline">👤 Ganti Siswa</button>
+            <button onclick="app.cetakRapor()" class="btn-primary">🖨️ Cetak Rapor</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <label for="filterSiswa">Filter siswa:</label>
+          <select id="filterSiswa" onchange="app.gantiFilterSiswa()"></select>
+          <p id="infoFilterSiswa" class="filter-info"></p>
+        </div>
+
+        <div class="siswa-info-card">
+          <p><b>Nama:</b> <span id="dashNama">-</span></p>
+          <p><b>Kelas:</b> <span id="dashKelas">-</span></p>
+          <p><b>Total Kuis:</b> <span id="dashTotal">0</span> &nbsp;|&nbsp; <b>Rata-rata:</b> <span id="dashRata">0</span></p>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Grafik -->
+          <div class="chart-card">
+            <h3>📈 Nilai per Mata Pelajaran</h3>
+            <canvas id="nilaiChart" height="300"></canvas>
+            <p class="chart-keterangan">Nilai terbaru per mata pelajaran (skor 0–100)</p>
+          </div>
+
+          <!-- Tabel riwayat -->
+          <div class="tabel-card">
+            <h3>📋 Riwayat Kuis</h3>
+            <table class="tabel-nilai">
+              <thead>
+                <tr>
+                  <th>Mata Pelajaran</th>
+                  <th>Mode</th>
+                  <th>Nilai</th>
+                  <th>Tanggal</th>
+                </tr>
+              </thead>
+              <tbody id="tabelNilaiBody">
+                <!-- Baris diisi oleh JavaScript -->
+              </tbody>
+            </table>
+            <p id="kosongTabel" class="kosong" style="display:none;">Belum ada riwayat kuis.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== LEMBAR RAPOR CETAK (hanya muncul saat print) ===== -->
+    <section id="raporCetak" class="rapor-cetak hidden">
+      <div class="rapor-header">
+        <div class="rapor-logo">🌼</div>
+        <div class="rapor-judul">
+          <div class="rapor-sekolah">YAYASAN PENDIDIKAN RUMAH MELATI</div>
+          <div class="rapor-mapel">MINI RAPOR HASIL KUIS UAS</div>
+          <div class="rapor-sub">SLB Rumah Melati</div>
+        </div>
+      </div>
+
+      <div class="rapor-siswa">
+        <table>
+          <tr><th>Nama Siswa</th><td id="rNama">-</td></tr>
+          <tr><th>Kelas</th><td id="rKelas">-</td></tr>
+          <tr><th>Tanggal Cetak</th><td id="rTanggal">-</td></tr>
+        </table>
+      </div>
+
+      <div class="rapor-tabel">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Mata Pelajaran</th>
+              <th>Mode</th>
+              <th>Skor</th>
+              <th>Predikat</th>
+            </tr>
+          </thead>
+          <tbody id="rTabelBody">
+            <!-- Diisi oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rapor-ringkasan">
+        <p><b>Total Kuis Diikuti:</b> <span id="rTotal">0</span></p>
+        <p><b>Rata-rata Nilai:</b> <span id="rRata">0</span></p>
+        <p><b>Predikat Akhir:</b> <span id="rPredikat">-</span></p>
+      </div>
+
+      <div class="rapor-catatan">
+        <p><b>Catatan:</b> Laporan ini dicetak dari aplikasi kuis UAS SLB Rumah Melati. Nilai mencakup kuis yang telah dikerjakan siswa pada masing-masing mata pelajaran.</p>
+      </div>
+
+      <div class="rapor-ttd">
+        <div class="ttd">
+          <p class="ttd-label">Wali Murid</p>
+          <div class="ttd-line"></div>
+          <p class="ttd-nama">____________________</p>
+        </div>
+        <div class="ttd">
+          <p class="ttd-label">Guru Pengajar</p>
+          <div class="ttd-line"></div>
+          <p class="ttd-nama">____________________</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Yayasan Pendidikan Rumah Melati &copy; 2026</p>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./js/service-worker.js')
+          .then((registration) => {
+            console.log('[SW] Registered:', registration.scope);
+          })
+          .catch((error) => {
+            console.error('[SW] Registration failed:', error);
+          });
+      });
+    }
+  </script>
+</body>
+</html>
