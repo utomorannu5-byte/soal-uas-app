@@ -406,8 +406,8 @@ const app = {
       tbody.appendChild(tr);
     });
 
-    const rata = Math.round(totalSkor / riwayat.length);
-    document.getElementById('rTotal').textContent = riwayat.length;
+    const rata = Math.round(totalSkor / riwayatCetak.length);
+    document.getElementById('rTotal').textContent = riwayatCetak.length;
     document.getElementById('rRata').textContent = rata;
     document.getElementById('rPredikat').textContent = this.getPredikat(rata);
 
