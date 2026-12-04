@@ -57,7 +57,7 @@ const MAPEL_DATA = [
 const app = {
   siswa: null,
   chartInstance: null, // simpan instance Chart.js
-  GAS_URL: 'https://script.google.com/macros/YOUR_SCRIPT_ID/exec',
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbzx6EDgKk0Qy_SqXOT59jFUNlUWxVS8obL6pQa0VGvbZNlgaJwXjGF03P_PVZWkewVa/exec',
 
   init() {
     this.renderMapel();
@@ -198,6 +198,35 @@ const app = {
     // Kosongkan pilihan
     this.siswa = null;
     this.kelasDipilih = null;
+  },
+
+  /* Reset semua data nilai dan siswa */
+  resetData() {
+    const konfirmasi = confirm(
+      'Yakin ingin menghapus semua data nilai dan siswa?\n\nData ini akan hilang permanen dari perangkat ini.\n\nCatatan: Data di Google Spreadsheet tidak akan terhapus.'
+    );
+
+    if (!konfirmasi) {
+      return;
+    }
+
+    // Hapus data dari localStorage
+    localStorage.removeItem('slb_riwayat');
+    localStorage.removeItem('slb_siswa');
+    localStorage.removeItem('slb_filter_siswa');
+
+    // Reset state aplikasi
+    this.siswa = null;
+    this.kelasDipilih = null;
+    this.chartInstance = null;
+
+    // Kembali ke halaman pilih kelas
+    document.getElementById('mapelSection').classList.add('hidden');
+    document.getElementById('dashboardSection').classList.add('hidden');
+    document.getElementById('pilihKelasSection').classList.remove('hidden');
+    document.getElementById('pilihSiswaSection').classList.add('hidden');
+
+    alert('Semua data nilai dan siswa telah dihapus.');
   },
 
   /* Kembali ke halaman pilihan mapel dari dashboard */
