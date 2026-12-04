@@ -391,11 +391,11 @@ const app = {
       totalSkor += r.skor;
 
       tr.innerHTML = `
-        <td>${i + 1}</td>
-        <td>${r.namaMapel || r.mapel}</td>
-        <td>${r.mode === 'verbal' ? 'Verbal' : 'Nonverbal'}</td>
-        <td>${r.skor}</td>
-        <td>${predikat}</td>
+        <td class="border-2 border-black px-3 py-2">${i + 1}</td>
+        <td class="border-2 border-black px-3 py-2">${r.namaMapel || r.mapel}</td>
+        <td class="border-2 border-black px-3 py-2">${r.mode === 'verbal' ? 'Verbal' : 'Nonverbal'}</td>
+        <td class="border-2 border-black px-3 py-2 text-center">${r.skor}</td>
+        <td class="border-2 border-black px-3 py-2 text-center">${predikat}</td>
       `;
       tbody.appendChild(tr);
     });
@@ -405,8 +405,22 @@ const app = {
     document.getElementById('rRata').textContent = rata;
     document.getElementById('rPredikat').textContent = this.getPredikat(rata);
 
+    // Tampilkan hanya halaman rapor, sembunyikan section lain, header & footer saat cetak
+    document.getElementById('siswaSection').classList.add('hidden');
+    document.getElementById('mapelSection').classList.add('hidden');
+    document.getElementById('dashboardSection').classList.add('hidden');
+    document.querySelector('header')?.classList.add('hidden');
+    document.querySelector('footer')?.classList.add('hidden');
+    document.getElementById('raporCetak').classList.remove('hidden');
+
     // Cetak
     window.print();
+
+    // Kembalikan tampilan ke dashboard setelah print dialog ditutup
+    document.getElementById('raporCetak').classList.add('hidden');
+    document.getElementById('dashboardSection').classList.remove('hidden');
+    document.querySelector('header')?.classList.remove('hidden');
+    document.querySelector('footer')?.classList.remove('hidden');
   },
 
   /* Placeholder fitur (sudah diganti oleh lihatRiwayat di atas) */
