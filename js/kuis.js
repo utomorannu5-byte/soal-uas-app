@@ -307,7 +307,10 @@ const kuis = {
   },
 
   ulangiSoal() {
-    this.jawabanSiswa.pop();
+    const last = this.jawabanSiswa.pop();
+    if (last && last.benar) {
+      this.benar--;
+    }
     this.renderSoal();
   },
 
