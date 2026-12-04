@@ -57,11 +57,13 @@ const MAPEL_DATA = [
 const app = {
   siswa: null,
   chartInstance: null, // simpan instance Chart.js
+  GAS_URL: 'https://script.google.com/macros/YOUR_SCRIPT_ID/exec',
 
   init() {
     this.renderMapel();
     this.bindEvents();
     this.loadSiswa();
+    this.fetchFromGAS();
   },
 
   /* Muat data siswa yang pernah disimpan di localStorage */
@@ -74,6 +76,47 @@ const app = {
       } catch (err) {
         console.error('Gagal membaca data siswa:', err);
       }
+    }
+  },
+
+  /* Ambil data nilai dari Google Apps Script (spreadsheet) */
+  async fetchFromGAS() {
+    if (!this.GAS_URL || !this.GAS_URL.includes('script.google.com')) {
+      console.warn('[GAS] GAS_URL belum dikonfigurasi di js/app.js');
+      return;
+    }
+
+    try {
+      const response = await fetch(this.GAS_URL);
+      const result = await response.json();
+
+      if (result.status === 'success' && result.data && result.data.length > 0) {
+        // Konversi data spreadsheet ke format riwayat aplikasi
+        const gasRiwayat = result.data.map(row => ({
+          mapel: row['Mata Pelajaran'] || '-',
+          namaMapel: row['Mata Pelajaran'] || '-',
+          mode: row['Mode'] || '-',
+          benar: parseInt(row['Benar']) || 0,
+          total: parseInt(row['Total']) || 0,
+          skor: parseInt(row['Skor']) || 0,
+          tanggal: row['Tanggal'] || new Date().toISOString(),
+          namaSiswa: row['Nama Siswa'] || '-',
+          kelas: row['Kelas'] || '-'
+        }));
+
+        // Gabungkan dengan data localStorage (hindari duplikat)
+        const existing = JSON.parse(localStorage.getItem('slb_riwayat') || '[]');
+        const existingKeys = existing.map(r => r.tanggal + '|' + r.namaSiswa + '|' + r.namaMapel);
+        const newFromGAS = gasRiwayat.filter(r => !existingKeys.includes(r.tanggal + '|' + r.namaSiswa + '|' + r.namaMapel));
+
+        if (newFromGAS.length > 0) {
+          const merged = [...existing, ...newFromGAS];
+          localStorage.setItem('slb_riwayat', JSON.stringify(merged));
+          console.log(`[GAS] ${newFromGAS.length} data baru dari spreadsheet dimasukkan ke localStorage`);
+        }
+      }
+    } catch (err) {
+      console.error('[GAS] Gagal mengambil data dari spreadsheet:', err);
     }
   },
 

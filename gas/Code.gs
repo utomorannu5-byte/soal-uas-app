@@ -83,12 +83,18 @@ function doPost(e) {
     
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'success', message: 'Data tersimpan' }))
-      .setMimeType(ContentService.MIME_TYPE_JSON);
+      .setMimeType(ContentService.MIME_TYPE_JSON)
+      .setHeaders({
+        'Access-Control-Allow-Origin': '*'
+      });
       
   } catch (err) {
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
-      .setMimeType(ContentService.MIME_TYPE_JSON);
+      .setMimeType(ContentService.MIME_TYPE_JSON)
+      .setHeaders({
+        'Access-Control-Allow-Origin': '*'
+      });
   }
 }
 
@@ -120,11 +126,19 @@ function doGet(e) {
     
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'success', data: result }))
-      .setMimeType(ContentService.MIME_TYPE_JSON);
+      .setMimeType(ContentService.MIME_TYPE_JSON)
+      .setHeaders({
+        'Access-Control-Allow-Origin': '*'
+      });
       
   } catch (err) {
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
-      .setMimeType(ContentService.MIME_TYPE_JSON);
+      .setMimeType(ContentService.MIME_TYPE_JSON)
+      .setHeaders({
+        'Access-Control-Allow-Origin': '*'
+      });
   }
 }
+
+
