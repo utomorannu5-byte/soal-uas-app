@@ -70,8 +70,6 @@ const app = {
     if (saved) {
       try {
         this.siswa = JSON.parse(saved);
-        document.getElementById('namaSiswa').value = this.siswa.nama || '';
-        document.getElementById('kelasSiswa').value = this.siswa.kelas || '';
         this.tampilkanMapel();
       } catch (err) {
         console.error('Gagal membaca data siswa:', err);
@@ -80,25 +78,33 @@ const app = {
   },
 
   bindEvents() {
-    document.getElementById('formSiswa').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nama = document.getElementById('namaSiswa').value.trim();
-      const kelas = document.getElementById('kelasSiswa').value.trim();
+    // Tidak ada form input lagi; tombol kelas & siswa pakai onclick di HTML
+  },
 
-      if (!nama || !kelas) {
-        alert('Nama dan kelas wajib diisi.');
-        return;
-      }
+  /* Pilih kelas (SMP / SMA / LANJUTAN) */
+  pilihKelas(kelas) {
+    this.kelasDipilih = kelas;
+    document.getElementById('kelasTampil').textContent = `Kelas: ${kelas}`;
+    document.getElementById('pilihKelasSection').classList.add('hidden');
+    document.getElementById('pilihSiswaSection').classList.remove('hidden');
+  },
 
-      this.siswa = {
-        nama,
-        kelas,
-        daftar: new Date().toISOString()
-      };
+  /* Kembali ke halaman pilih kelas */
+  kembaliKePilihKelas() {
+    document.getElementById('pilihSiswaSection').classList.add('hidden');
+    document.getElementById('pilihKelasSection').classList.remove('hidden');
+  },
 
-      localStorage.setItem('slb_siswa', JSON.stringify(this.siswa));
-      this.tampilkanMapel();
-    });
+  /* Pilih siswa dari daftar avatar */
+  pilihSiswa(nama) {
+    this.siswa = {
+      nama,
+      kelas: this.kelasDipilih || '-',
+      daftar: new Date().toISOString()
+    };
+
+    localStorage.setItem('slb_siswa', JSON.stringify(this.siswa));
+    this.tampilkanMapel();
   },
 
   /* Menampilkan daftar mata pelajaran di grid */
@@ -115,19 +121,40 @@ const app = {
     `).join('');
   },
 
-  /* Pindah dari halaman input ke halaman pilihan mata pelajaran */
+  /* Pindah dari halaman pilih siswa ke halaman pilihan mata pelajaran */
   tampilkanMapel() {
-    document.getElementById('siswaSection').classList.add('hidden');
+    document.getElementById('pilihKelasSection').classList.add('hidden');
+    document.getElementById('pilihSiswaSection').classList.add('hidden');
     document.getElementById('mapelSection').classList.remove('hidden');
     document.getElementById('dashboardSection').classList.add('hidden');
     document.getElementById('namaSiswaTampil').textContent = `Halo, ${this.siswa.nama}`;
   },
 
-  /* Kembali ke halaman input */
+  /* Kembali ke halaman pilih kelas */
   kembaliKeAwal() {
     document.getElementById('mapelSection').classList.add('hidden');
     document.getElementById('dashboardSection').classList.add('hidden');
-    document.getElementById('siswaSection').classList.remove('hidden');
+    document.getElementById('pilihKelasSection').classList.remove('hidden');
+    document.getElementById('pilihSiswaSection').classList.add('hidden');
+    this.siswa = null;
+    this.kelasDipilih = null;
+  },
+
+  /* Kembali ke halaman pilihan mapel dari dashboard */
+  kembaliKeMapel() {
+    document.getElementById('dashboardSection').classList.add('hidden');
+    document.getElementById('mapelSection').classList.remove('hidden');
+  },
+
+  /* Ganti siswa aktif (untuk laptop bersama) */
+  gantiSiswa() {
+    document.getElementById('pilihKelasSection').classList.remove('hidden');
+    document.getElementById('mapelSection').classList.add('hidden');
+    document.getElementById('dashboardSection').classList.add('hidden');
+    document.getElementById('pilihSiswaSection').classList.add('hidden');
+    // Kosongkan pilihan
+    this.siswa = null;
+    this.kelasDipilih = null;
   },
 
   /* Kembali ke halaman pilihan mapel dari dashboard */
