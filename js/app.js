@@ -375,13 +375,7 @@ const app = {
 
     // Isi data siswa ke rapor
     document.getElementById('rNama').textContent = filterNama;
-    // Cari kelas dari riwayat pertama
-    const kelasDariRiwayat = riwayatCetak.find(r => r.kelas);
-    document.getElementById('rKelas').textContent = kelasDariRiwayat ? kelasDariRiwayat.kelas : '-';
-
-    // Isi data siswa ke rapor
-    document.getElementById('rNama').textContent = this.siswa.nama;
-    document.getElementById('rKelas').textContent = this.siswa.kelas;
+    document.getElementById('rKelas').textContent = this.siswa.kelas || '-';
     document.getElementById('rTanggal').textContent = new Date().toLocaleDateString('id-ID', {
       day: 'numeric', month: 'long', year: 'numeric'
     });
