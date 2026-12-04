@@ -13,6 +13,9 @@ const kuis = {
   sudahJawab: false,
   jawabanSiswa: [], // { tema, benar }
 
+  // Ganti URL ini dengan URL Web App Google Apps Script yang sudah di-deploy
+  GAS_URL: 'https://script.google.com/macros/YOUR_SCRIPT_ID/exec',
+
   /* Ambil parameter ?mapel=id dari URL */
   getMapelId() {
     const params = new URLSearchParams(window.location.search);
@@ -424,7 +427,7 @@ const kuis = {
     }
   },
 
-  /* ---------- Simpan hasil ke localStorage ---------- */
+  /* ---------- Simpan hasil ke localStorage dan Google Apps Script ---------- */
   simpanHasil(skor) {
     const siswa = JSON.parse(localStorage.getItem('slb_siswa') || '{}');
     const hasil = {
@@ -439,9 +442,24 @@ const kuis = {
       kelas: siswa.kelas || '-'
     };
 
+    // Simpan ke localStorage (fallback offline)
     const riwayat = JSON.parse(localStorage.getItem('slb_riwayat') || '[]');
     riwayat.push(hasil);
     localStorage.setItem('slb_riwayat', JSON.stringify(riwayat));
+
+    // Kirim ke Google Apps Script (backend)
+    if (this.GAS_URL && this.GAS_URL.includes('script.google.com')) {
+      fetch(this.GAS_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(hasil)
+      })
+        .then(() => console.log('[GAS] Data terkirim ke backend'))
+        .catch((err) => console.error('[GAS] Gagal mengirim data:', err));
+    }
   },
 
   /* ---------- Cetak hasil ---------- */
