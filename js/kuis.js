@@ -14,7 +14,7 @@ const kuis = {
   jawabanSiswa: [], // { tema, benar }
 
   // Ganti URL ini dengan URL Web App Google Apps Script yang sudah di-deploy
-  GAS_URL: 'https://script.google.com/macros/YOUR_SCRIPT_ID/exec',
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbzx6EDgKk0Qy_SqXOT59jFUNlUWxVS8obL6pQa0VGvbZNlgaJwXjGF03P_PVZWkewVa/exec',
 
   /* Ambil parameter ?mapel=id dari URL */
   getMapelId() {
