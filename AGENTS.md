@@ -24,7 +24,7 @@ python3 -m http.server 5500     # atau: python -m http.server 5500
 |---|---|
 | `index.html` + `js/app.js` | App shell: pilih kelas/siswa, kartu mapel, dashboard nilai, filter siswa, cetak rapor. `app.init()` dipanggil di akhir file. |
 | `kuis.html` + `js/kuis.js` | Engine kuis, dibuka dengan `kuis.html?mapel=<id>`. Mode `verbal`/`nonverbal`, skor, rincian jawaban, cetak hasil. |
-| `data/*.json` | Bank soal, satu file per mapel (`pai`, `bahasa`, `matematika`, `ipa`, `ipu`, `sbk`). |
+| `data/*.json` | Bank soal, satu file per mapel (`pai`, `bahasa`, `matematika`, `ipa`, `ipu`, `sbk`). PAI nonverbal kini memakai field `gambar` pada pilihan (WebP di `assets/pai/`). |
 | `css/style.css` | Masih dipakai untuk elemen kuis, badge tema, kelas `.nilai-*`, dan `@media print`. Tailwind CDN hanya untuk layout. Jangan hapus CSS ini. |
 | `gas/Code.gs` | Backend Google Apps Script (sheet `RiwayatKuis`). Di-deploy terpisah di script.google.com; bukan bagian yang disajikan server lokal. |
 | `manifest.json`, `service-worker.js` | PWA. SW **wajib di root**; jika ditaruh di `js/`, scope-nya hanya `/js/` dan halaman utama tidak terkontrol. |
@@ -44,7 +44,7 @@ Jika dokumentasi dan kode berbeda, percayai kode; `README.md` adalah dokumentasi
 - **Kirim nilai ke GAS memakai `mode: 'no-cors'`**: response tidak bisa dibaca dan error tidak terlihat. Pastikan deployment GAS di-set "Anyone", lalu cek baris baru di spreadsheet.
 - **`localStorage`** key: `slb_siswa`, `slb_riwayat`, `slb_filter_siswa`. `loadSiswa()` otomatis memulihkan siswa terakhir dan langsung masuk layar mapel — ini sering membingungkan saat testing.
 - **Dedupe GAS** memakai kunci `tanggal|namaSiswa|namaMapel`. Mengubah format `tanggal` akan menduplikasi data.
-- **`CACHE_NAME` di `service-worker.js` harus di-bump** setiap kali file shell/data berubah. Service worker bersifat *cache-first* untuk origin yang sama, jadi tanpa bump browser menyajikan versi lama. File baru juga harus ditambahkan ke `SHELL_FILES`/`DATA_FILES`.
+- **`CACHE_NAME` di `service-worker.js` harus di-bump** setiap kali file shell/data/aset berubah. Service worker bersifat *cache-first* untuk origin yang sama, jadi tanpa bump browser menyajikan versi lama. File baru juga harus ditambahkan ke `SHELL_FILES`/`DATA_FILES`/`ASSET_FILES`. Saat ini `v5` (aset PAI gambar).
 - Service worker memakai `ignoreSearch` (agar `kuis.html?mapel=...` tetap terbuka offline), serta `skipWaiting()`/`clients.claim()` agar versi baru langsung aktif. Jangan hapus tanpa menggantinya dengan strategi update lain.
 - **Offline tidak penuh**: `index.html` memuat Tailwind dan Chart.js dari CDN, sedangkan service worker hanya menangani origin sendiri. Tanpa internet, styling dan grafik bisa gagal walau halaman ter-cache.
 - **Skor kuis = `Math.round(totalPoin / total)`**, dengan poin per soal `Math.max(70, 100 - (percobaan - 1) * 5)`. Soal wajib benar sebelum lanjut; jawaban benar baru ditandai setelah salah kedua. `benar` yang dikirim ke GAS adalah jumlah soal benar pada **percobaan pertama**. Ambang predikat warna (70/40) dan `getPredikat()` (85/70/55/40) terpisah — jaga konsistensi jika mengubah kebijakan nilai.

@@ -11,7 +11,7 @@ Aplikasi berbasis **HTML / CSS / JavaScript statis** (tanpa framework berjalan d
 - **Mode Nonverbal**: Kuis dengan emoji/gambar + pilihan jawaban
 - **Sintesis Suara**: Feedback "Benar/Salah" melalui SpeechSynthesis API
 - **Penyimpanan Local**: Riwayat kuis disimpan di `localStorage` browser
-- **PWA / Offline**: Service Worker cache untuk halaman inti; aset CDN (Tailwind & Chart.js) masih membutuhkan internet
+- **PWA / Offline**: Service Worker cache untuk halaman inti + aset gambar; aset CDN (Tailwind & Chart.js) masih membutuhkan internet
 
 ---
 
@@ -44,7 +44,7 @@ soal-uas-app/
 ├── css/
 │   └── style.css       # Styling kuis + @media print
 ├── data/
-│   ├── pai.json        # Soal PAI (verbal + nonverbal)
+│   ├── pai.json        # Soal PAI (verbal + nonverbal gambar hijaiah & gerakan salat)
 │   ├── bahasa.json     # Soal Bahasa (verbal + nonverbal)
 │   ├── matematika.json # Soal Matematika (verbal + nonverbal)
 │   ├── ipa.json        # Soal IPA (verbal + nonverbal)
@@ -99,14 +99,14 @@ npx http-server -p 5500
 | 1 | `js/app.js` | Rata-rata rapor menggunakan `riwayat.length` (semua siswa) alih-alih `riwayatCetak.length` (terfilter) | Digunakan `riwayatCetak.length` untuk perhitungan rata-rata dan total |
 | 2 | `js/kuis.js` | Tombol Lanjut/Coba Lagi membuat siswa bisa melewati soal yang belum benar dan nilai tidak mencerminkan percobaan | Soal wajib benar, lanjut otomatis setelah 2 detik, poin per percobaan 100/95/90/…/70 |
 | 3 | `js/app.js` | Redundansi pengisian `rNama`/`rKelas` di `cetakRapor()` | Dihapus variabel duplikat, tersisa satu sumber kebenaran |
-| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v4`) |
+| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v5`) |
 | 5 | `js/app.js` | `gantiSiswa()` didefinisikan dua kali; versi terakhir mengakses elemen form yang sudah dihapus | Duplikat dihapus, tombol kembali ke pilihan kelas dan membersihkan `localStorage` |
 | 6 | `js/app.js` | Filter "Semua Siswa" tidak berfungsi karena string kosong dianggap falsy | Filter dibaca dengan pengecekan `!== null` |
 | 7 | `js/app.js` | Data impor GAS memakai nama mapel lengkap sehingga tidak muncul di grafik | Saat impor dan render grafik, nama mapel dipetakan ke id `MAPEL_DATA` |
 | 8 | `js/app.js` | Chart lama tidak di-`destroy()` saat reset | Chart dihancurkan sebelum state dikosongkan |
 | 9 | `service-worker.js` | Halaman `kuis.html?mapel=...` tidak cocok dengan cache dan update SW menunggu tab lama | Ditambahkan `ignoreSearch`, `skipWaiting()`, dan `clients.claim()` |
 | 10 | `service-worker.js` | SW didaftarkan dari `js/` sehingga scope hanya `/js/` dan halaman utama tidak pernah offline | Dipindahkan ke root, pendaftaran diperbarui, SW lama `/js/` di-unregister |
-| 11 | `gas/Code.gs` | `ContentService.TextOutput.setHeaders()` tidak ada, sehingga `doGet` error dan data lama spreadsheet tidak tertarik | Semua `setHeaders()` dihapus, MIME memakai `ContentService.MimeType.JSON`, dan `app.js` memberi pesan jelas jika respons GAS bukan JSON |
+| 12 | `data/pai.json` + `assets/pai/` | Soal nonverbal PAI masih pakai emoji/teks, belum ada gambar asli huruf hijaiah & gerakan salat | Dibuat 15 soal nonverbal gambar: 10 huruf hijaiah (alif–ro) + 5 gerakan salat (takbir, qiyam, ruku, sujud, duduk iftirasy), gambar WebP ~3–10 KB, dicache offline via SW |
 
 ---
 
@@ -117,6 +117,24 @@ Proyek ini memperbaharui tampilan dengan **Tailwind CSS melalui CDN** tanpa perl
 - **`index.html`**: Header modern, pemilihan kelas/siswa berbentuk tombol kartu, dashboard dengan grid 2 kolom, dan section cetak rapor yang formal
 - **`kuis.html`**: Mode selection (Verbal/Nonverbal) dengan tombol besar, halaman soal dengan progress bar, dan hasil akhir dengan layout satu kolom vertikal
 - **`js/app.js`**: Kartu mata pelajaran di-generate pakai Tailwind (border hover, indikator warna)
+
+---
+
+## 🖼️ Soal PAI Nonverbal Berbasis Gambar (v5)
+
+Mata pelajaran **Pendidikan Agama Islam** kini punya 15 soal nonverbal berbasis gambar asli:
+
+| Tema | Jumlah | Deskripsi |
+|---|---:|---|
+| **Huruf Hijaiah** | 10 | Alif (ا) sampai Ro (ر), pilihan 4 gambar huruf WebP |
+| **Gerakan Salat** | 5 | Takbir, Qiyam (berdiri), Ruku, Sujud, Duduk Iftirasy (Tasyahhud) |
+
+- Format soal: teks pertanyaan (mis. “Manakah gambar huruf Jim?”) + 4 tombol gambar.
+- Gambar disimpan di `assets/pai/hijaiyah/` dan `assets/pai/salat/` format **WebP** ukuran 400×400 px.
+- Ukuran total aset ~80 KB; dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v5`) untuk akses offline.
+- Sumber gambar: Wikimedia Commons (Public domain & CC BY-SA 3.0), lihat `assets/pai/KREDIT.md`.
+- Engine kuis (`js/kuis.js`) mendeteksi field `gambar` pada pilihan dan merender `<img>`.
+- Soal adab lama dihapus agar total tetap 15 soal.
 
 ---
 
