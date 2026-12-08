@@ -88,7 +88,20 @@ const app = {
 
     try {
       const response = await fetch(this.GAS_URL);
-      const result = await response.json();
+      const text = await response.text();
+
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch (parseErr) {
+        // GAS yang belum di-deploy ulang / aksesnya bukan "Anyone" mengembalikan HTML
+        throw new Error('Respons GAS bukan JSON. Pastikan Code.gs sudah di-deploy ulang dan akses Web App = "Anyone".');
+      }
+
+      if (result.status === 'error') {
+        console.error('[GAS] Backend error:', result.message || result);
+        return;
+      }
 
       if (result.status === 'success' && result.data && result.data.length > 0) {
         // Konversi data spreadsheet ke format riwayat aplikasi

@@ -27,6 +27,10 @@ const HEADER = [
   'Tanggal'
 ];
 
+// Catatan: ContentService.TextOutput tidak punya setHeaders().
+// Jangan tambahkan header CORS manual; web app Google menanganinya otomatis.
+// Setelah mengubah file ini, deploy ulang Web App (Manage deployments > Edit > New version).
+
 /**
  * Inisialisasi sheet jika belum ada header
  */
@@ -83,18 +87,12 @@ function doPost(e) {
     
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'success', message: 'Data tersimpan' }))
-      .setMimeType(ContentService.MIME_TYPE_JSON)
-      .setHeaders({
-        'Access-Control-Allow-Origin': '*'
-      });
+      .setMimeType(ContentService.MimeType.JSON);
       
   } catch (err) {
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
-      .setMimeType(ContentService.MIME_TYPE_JSON)
-      .setHeaders({
-        'Access-Control-Allow-Origin': '*'
-      });
+      .setMimeType(ContentService.MimeType.JSON);
   }
 }
 
@@ -126,18 +124,12 @@ function doGet(e) {
     
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'success', data: result }))
-      .setMimeType(ContentService.MIME_TYPE_JSON)
-      .setHeaders({
-        'Access-Control-Allow-Origin': '*'
-      });
+      .setMimeType(ContentService.MimeType.JSON);
       
   } catch (err) {
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
-      .setMimeType(ContentService.MIME_TYPE_JSON)
-      .setHeaders({
-        'Access-Control-Allow-Origin': '*'
-      });
+      .setMimeType(ContentService.MimeType.JSON);
   }
 }
 

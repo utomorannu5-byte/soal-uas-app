@@ -39,6 +39,8 @@ Jika dokumentasi dan kode berbeda, percayai kode; `README.md` adalah dokumentasi
 ## Jebakan penting
 
 - **`GAS_URL` diduplikasi** di `js/app.js` dan `js/kuis.js`. Setelah deploy ulang Web App, ganti di **kedua** file. Guard `includes('script.google.com')` membuat integrasi nonaktif diam-diam jika URL kosong/salah.
+- **`ContentService.TextOutput` tidak punya `setHeaders()`**. Jangan menambahkan header CORS manual di `gas/Code.gs`; method itu menyebabkan `doGet` mengembalikan halaman error HTML dan data spreadsheet tidak pernah tertarik. CORS web app ditangani Google. Gunakan juga `ContentService.MimeType.JSON` (bukan `MIME_TYPE_JSON`).
+- Setelah mengubah `gas/Code.gs`, lakukan **Deploy > Manage deployments > Edit > New version**. Menyimpan kode saja tidak memperbarui URL `/exec` yang sedang dipakai aplikasi.
 - **Kirim nilai ke GAS memakai `mode: 'no-cors'`**: response tidak bisa dibaca dan error tidak terlihat. Pastikan deployment GAS di-set "Anyone", lalu cek baris baru di spreadsheet.
 - **`localStorage`** key: `slb_siswa`, `slb_riwayat`, `slb_filter_siswa`. `loadSiswa()` otomatis memulihkan siswa terakhir dan langsung masuk layar mapel — ini sering membingungkan saat testing.
 - **Dedupe GAS** memakai kunci `tanggal|namaSiswa|namaMapel`. Mengubah format `tanggal` akan menduplikasi data.

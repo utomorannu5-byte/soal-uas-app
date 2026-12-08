@@ -85,6 +85,8 @@ npx http-server -p 5500
 - Kode backend ada di `gas/Code.gs` dan disimpan pada sheet `RiwayatKuis` di Google Spreadsheet.
 - Deploy sebagai **Web app** dengan akses **Anyone**, lalu salin URL Web App.
 - Tempel URL yang sama ke variabel `GAS_URL` di **`js/app.js` dan `js/kuis.js`** (keduanya diperlukan: GET untuk menarik nilai, POST untuk menyimpan).
+- Setelah mengubah `gas/Code.gs`, lakukan **Deploy > Manage deployments > Edit > New version**. Menyimpan kode saja tidak memperbarui URL `/exec`.
+- Data lama di spreadsheet akan ditarik saat halaman utama dimuat ulang; jika gagal, cek Console browser (respons GAS harus JSON, bukan halaman HTML).
 - Tanpa koneksi ke GAS, hasil kuis tetap disimpan di `localStorage` perangkat.
 
 ---
@@ -103,6 +105,7 @@ npx http-server -p 5500
 | 8 | `js/app.js` | Chart lama tidak di-`destroy()` saat reset | Chart dihancurkan sebelum state dikosongkan |
 | 9 | `service-worker.js` | Halaman `kuis.html?mapel=...` tidak cocok dengan cache dan update SW menunggu tab lama | Ditambahkan `ignoreSearch`, `skipWaiting()`, dan `clients.claim()` |
 | 10 | `service-worker.js` | SW didaftarkan dari `js/` sehingga scope hanya `/js/` dan halaman utama tidak pernah offline | Dipindahkan ke root, pendaftaran diperbarui, SW lama `/js/` di-unregister |
+| 11 | `gas/Code.gs` | `ContentService.TextOutput.setHeaders()` tidak ada, sehingga `doGet` error dan data lama spreadsheet tidak tertarik | Semua `setHeaders()` dihapus, MIME memakai `ContentService.MimeType.JSON`, dan `app.js` memberi pesan jelas jika respons GAS bukan JSON |
 
 ---
 
