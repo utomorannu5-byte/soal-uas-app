@@ -163,7 +163,8 @@ const kuis = {
       alat: '🖍️ Tema: Alat',
       lipat: '📄 Tema: Melipat',
       profesi: '👨‍⚕️ Tema: Profesi',
-      warung: '🛒 Tema: Warung'
+      warung: '🛒 Tema: Warung',
+      salat: '🕌 Tema: Gerakan Salat'
     };
     badge.textContent = labelTema[data.tema] || 'Tema: ' + data.tema;
     area.appendChild(badge);
@@ -217,7 +218,7 @@ const kuis = {
 
     const baris = document.createElement('div');
     baris.className = 'baris-gambar';
-    data.baris.forEach(function(item) {
+    (data.baris || []).forEach(function(item) {
       if (item.emoji) {
         const g = document.createElement('div');
         g.className = 'gambar-soal';
@@ -266,13 +267,24 @@ const kuis = {
     pilih.className = 'pilihan-gambar';
     data.pilihan.forEach(function(p) {
       const btn = document.createElement('button');
-      const ikon = document.createElement('span');
-      ikon.textContent = p.isi;
-      if (data.tema === 'hijaiyah') ikon.style.fontSize = '90px';
+      if (p.gambar) {
+        // Pilihan berupa gambar asli (huruf hijaiah / gerakan salat)
+        const img = document.createElement('img');
+        img.src = p.gambar;
+        img.alt = p.sub ? 'Gambar ' + p.sub : 'Gambar pilihan';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.draggable = false;
+        btn.appendChild(img);
+      } else {
+        const ikon = document.createElement('span');
+        ikon.textContent = p.isi;
+        if (data.tema === 'hijaiyah') ikon.style.fontSize = '90px';
+        btn.appendChild(ikon);
+      }
       const sub = document.createElement('span');
       sub.className = 'sub';
       sub.textContent = p.sub;
-      btn.appendChild(ikon);
       btn.appendChild(sub);
       btn.onclick = function() { kuis.pilihJawaban(btn, p.benar); };
       pilih.appendChild(btn);

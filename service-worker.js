@@ -3,7 +3,7 @@
    Service Worker untuk PWA (offline support)
    ========================================================= */
 
-const CACHE_NAME = 'slb-kuis-v4';
+const CACHE_NAME = 'slb-kuis-v5';
 
 // File shell yang harus di-cache selalu
 const SHELL_FILES = [
@@ -27,7 +27,26 @@ const DATA_FILES = [
   './data/sbk.json'
 ];
 
-const ALL_FILES = [...SHELL_FILES, ...DATA_FILES];
+// Gambar soal PAI (hijaiah & gerakan salat)
+const ASSET_FILES = [
+  './assets/pai/hijaiyah/alif.webp',
+  './assets/pai/hijaiyah/ba.webp',
+  './assets/pai/hijaiyah/ta.webp',
+  './assets/pai/hijaiyah/tsa.webp',
+  './assets/pai/hijaiyah/jim.webp',
+  './assets/pai/hijaiyah/ha.webp',
+  './assets/pai/hijaiyah/kha.webp',
+  './assets/pai/hijaiyah/dal.webp',
+  './assets/pai/hijaiyah/dzal.webp',
+  './assets/pai/hijaiyah/ra.webp',
+  './assets/pai/salat/takbir.webp',
+  './assets/pai/salat/qiyam.webp',
+  './assets/pai/salat/ruku.webp',
+  './assets/pai/salat/sujud.webp',
+  './assets/pai/salat/salam.webp'
+];
+
+const ALL_FILES = [...SHELL_FILES, ...DATA_FILES, ...ASSET_FILES];
 
 // Event: Install — cache semua file
 self.addEventListener('install', (event) => {

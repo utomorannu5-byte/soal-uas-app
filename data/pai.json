@@ -1,6 +1,6 @@
 {
   "mataPelajaran": "Pendidikan Agama Islam",
-  "deskripsi": "Huruf Hijaiah & Adab Sehari-hari",
+  "deskripsi": "Huruf Hijaiah & Gerakan Salat",
   "warna": "#2e7d32",
   "soalVerbal": [
     {
@@ -157,152 +157,167 @@
   "soalNonverbal": [
     {
       "tema": "hijaiyah",
-      "prompt": "Pilih huruf Alif.",
-      "baris": [ { "emoji": "ا" }, { "tanya": true } ],
+      "prompt": "Manakah gambar huruf Jim?",
+      "baris": [],
       "pilihan": [
-        { "isi": "ا", "sub": "Alif", "benar": true },
-        { "isi": "ب", "sub": "Ba", "benar": false },
-        { "isi": "ت", "sub": "Ta", "benar": false }
+        { "gambar": "assets/pai/hijaiyah/ha.webp", "sub": "Ha", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/jim.webp", "sub": "Jim", "benar": true },
+        { "gambar": "assets/pai/hijaiyah/kha.webp", "sub": "Kho", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/ba.webp", "sub": "Ba", "benar": false }
       ]
     },
     {
       "tema": "hijaiyah",
-      "prompt": "Pilih huruf Ba (satu titik di bawah).",
-      "baris": [ { "emoji": "ب" }, { "tanya": true } ],
+      "prompt": "Manakah gambar huruf Dal?",
+      "baris": [],
       "pilihan": [
-        { "isi": "ب", "sub": "Ba", "benar": true },
-        { "isi": "ت", "sub": "Ta", "benar": false },
-        { "isi": "ث", "sub": "Tsa", "benar": false }
+        { "gambar": "assets/pai/hijaiyah/dal.webp", "sub": "Dal", "benar": true },
+        { "gambar": "assets/pai/hijaiyah/ra.webp", "sub": "Ra", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/dzal.webp", "sub": "Dzal", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/ba.webp", "sub": "Ba", "benar": false }
       ]
     },
     {
       "tema": "hijaiyah",
-      "prompt": "Pilih huruf Ta (dua titik di atas).",
-      "baris": [ { "emoji": "ت" }, { "tanya": true } ],
+      "prompt": "Manakah gambar huruf Ba?",
+      "baris": [],
       "pilihan": [
-        { "isi": "ب", "sub": "Ba", "benar": false },
-        { "isi": "ت", "sub": "Ta", "benar": true },
-        { "isi": "ث", "sub": "Tsa", "benar": false }
+        { "gambar": "assets/pai/hijaiyah/jim.webp", "sub": "Jim", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/ta.webp", "sub": "Ta", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/ba.webp", "sub": "Ba", "benar": true },
+        { "gambar": "assets/pai/hijaiyah/tsa.webp", "sub": "Tsa", "benar": false }
       ]
     },
     {
       "tema": "hijaiyah",
-      "prompt": "Pilih huruf Tsa (tiga titik di atas).",
-      "baris": [ { "emoji": "ث" }, { "tanya": true } ],
+      "prompt": "Manakah gambar huruf Ra?",
+      "baris": [],
       "pilihan": [
-        { "isi": "ث", "sub": "Tsa", "benar": true },
-        { "isi": "ب", "sub": "Ba", "benar": false },
-        { "isi": "ت", "sub": "Ta", "benar": false }
+        { "gambar": "assets/pai/hijaiyah/dal.webp", "sub": "Dal", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/dzal.webp", "sub": "Dzal", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/ra.webp", "sub": "Ra", "benar": true },
+        { "gambar": "assets/pai/hijaiyah/ta.webp", "sub": "Ta", "benar": false }
       ]
     },
     {
       "tema": "hijaiyah",
-      "prompt": "Pilih huruf Jim.",
-      "baris": [ { "emoji": "ج" }, { "tanya": true } ],
+      "prompt": "Manakah gambar huruf Tsa?",
+      "baris": [],
       "pilihan": [
-        { "isi": "ح", "sub": "Ha", "benar": false },
-        { "isi": "ج", "sub": "Jim", "benar": true },
-        { "isi": "خ", "sub": "Kho", "benar": false }
+        { "gambar": "assets/pai/hijaiyah/ta.webp", "sub": "Ta", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/tsa.webp", "sub": "Tsa", "benar": true },
+        { "gambar": "assets/pai/hijaiyah/ba.webp", "sub": "Ba", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/jim.webp", "sub": "Jim", "benar": false }
       ]
     },
     {
       "tema": "hijaiyah",
-      "prompt": "Pilih huruf Ha.",
-      "baris": [ { "emoji": "ح" }, { "tanya": true } ],
+      "prompt": "Manakah gambar huruf Ha?",
+      "baris": [],
       "pilihan": [
-        { "isi": "خ", "sub": "Kho", "benar": false },
-        { "isi": "ح", "sub": "Ha", "benar": true },
-        { "isi": "ج", "sub": "Jim", "benar": false }
+        { "gambar": "assets/pai/hijaiyah/kha.webp", "sub": "Kho", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/ha.webp", "sub": "Ha", "benar": true },
+        { "gambar": "assets/pai/hijaiyah/jim.webp", "sub": "Jim", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/dal.webp", "sub": "Dal", "benar": false }
       ]
     },
     {
       "tema": "hijaiyah",
-      "prompt": "Pilih huruf Dal.",
-      "baris": [ { "emoji": "د" }, { "tanya": true } ],
+      "prompt": "Manakah gambar huruf Alif?",
+      "baris": [],
       "pilihan": [
-        { "isi": "د", "sub": "Dal", "benar": true },
-        { "isi": "ذ", "sub": "Dzal", "benar": false },
-        { "isi": "ر", "sub": "Ra", "benar": false }
+        { "gambar": "assets/pai/hijaiyah/ba.webp", "sub": "Ba", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/ta.webp", "sub": "Ta", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/alif.webp", "sub": "Alif", "benar": true },
+        { "gambar": "assets/pai/hijaiyah/dal.webp", "sub": "Dal", "benar": false }
       ]
     },
     {
       "tema": "hijaiyah",
-      "prompt": "Pilih huruf Za.",
-      "baris": [ { "emoji": "ز" }, { "tanya": true } ],
+      "prompt": "Manakah gambar huruf Kho?",
+      "baris": [],
       "pilihan": [
-        { "isi": "ر", "sub": "Ra", "benar": false },
-        { "isi": "ز", "sub": "Za", "benar": true },
-        { "isi": "د", "sub": "Dal", "benar": false }
+        { "gambar": "assets/pai/hijaiyah/ha.webp", "sub": "Ha", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/kha.webp", "sub": "Kho", "benar": true },
+        { "gambar": "assets/pai/hijaiyah/jim.webp", "sub": "Jim", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/dzal.webp", "sub": "Dzal", "benar": false }
       ]
     },
     {
-      "tema": "adab",
-      "prompt": "Pilih gambar sebelum makan (membaca Bismillah).",
-      "baris": [ { "emoji": "🍽️" }, { "tanya": true } ],
+      "tema": "hijaiyah",
+      "prompt": "Manakah gambar huruf Dzal?",
+      "baris": [],
       "pilihan": [
-        { "isi": "🤲", "sub": "Bismillah", "benar": true },
-        { "isi": "😴", "sub": "Tidur", "benar": false },
-        { "isi": "🏃", "sub": "Lari", "benar": false }
+        { "gambar": "assets/pai/hijaiyah/dal.webp", "sub": "Dal", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/ra.webp", "sub": "Ra", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/dzal.webp", "sub": "Dzal", "benar": true },
+        { "gambar": "assets/pai/hijaiyah/tsa.webp", "sub": "Tsa", "benar": false }
       ]
     },
     {
-      "tema": "adab",
-      "prompt": "Pilih gambar bertemu guru (mengucap salam).",
-      "baris": [ { "emoji": "👩‍🏫" }, { "tanya": true } ],
+      "tema": "hijaiyah",
+      "prompt": "Manakah gambar huruf Ta?",
+      "baris": [],
       "pilihan": [
-        { "isi": "🤝", "sub": "Salam", "benar": true },
-        { "isi": "😡", "sub": "Marah", "benar": false },
-        { "isi": "🙈", "sub": "Malu", "benar": false }
+        { "gambar": "assets/pai/hijaiyah/ba.webp", "sub": "Ba", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/ta.webp", "sub": "Ta", "benar": true },
+        { "gambar": "assets/pai/hijaiyah/tsa.webp", "sub": "Tsa", "benar": false },
+        { "gambar": "assets/pai/hijaiyah/ra.webp", "sub": "Ra", "benar": false }
       ]
     },
     {
-      "tema": "adab",
-      "prompt": "Pilih gambar sebelum masuk rumah.",
-      "baris": [ { "emoji": "🏠" }, { "tanya": true } ],
+      "tema": "salat",
+      "prompt": "Manakah gambar gerakan takbir?",
+      "baris": [],
       "pilihan": [
-        { "isi": "🚪", "sub": "Mengetuk pintu", "benar": true },
-        { "isi": "🏃", "sub": "Langsung masuk", "benar": false },
-        { "isi": "💥", "sub": "Membanting pintu", "benar": false }
+        { "gambar": "assets/pai/salat/qiyam.webp", "sub": "Berdiri (Qiyam)", "benar": false },
+        { "gambar": "assets/pai/salat/takbir.webp", "sub": "Takbir", "benar": true },
+        { "gambar": "assets/pai/salat/ruku.webp", "sub": "Ruku", "benar": false },
+        { "gambar": "assets/pai/salat/sujud.webp", "sub": "Sujud", "benar": false }
       ]
     },
     {
-      "tema": "adab",
-      "prompt": "Pilih sikap berbicara dengan orang tua.",
-      "baris": [ { "emoji": "👨‍👩‍👧" }, { "tanya": true } ],
+      "tema": "salat",
+      "prompt": "Manakah gambar gerakan ruku?",
+      "baris": [],
       "pilihan": [
-        { "isi": "😊", "sub": "Lembut", "benar": true },
-        { "isi": "😡", "sub": "Membentak", "benar": false },
-        { "isi": "😤", "sub": "Keras", "benar": false }
+        { "gambar": "assets/pai/salat/sujud.webp", "sub": "Sujud", "benar": false },
+        { "gambar": "assets/pai/salat/ruku.webp", "sub": "Ruku", "benar": true },
+        { "gambar": "assets/pai/salat/qiyam.webp", "sub": "Berdiri (Qiyam)", "benar": false },
+        { "gambar": "assets/pai/salat/duduk.webp", "sub": "Duduk Iftirasy", "benar": false }
       ]
     },
     {
-      "tema": "adab",
-      "prompt": "Pilih gambar sebelum belajar.",
-      "baris": [ { "emoji": "📚" }, { "tanya": true } ],
+      "tema": "salat",
+      "prompt": "Manakah gambar gerakan berdiri dengan tangan bersedekap (qiyam)?",
+      "baris": [],
       "pilihan": [
-        { "isi": "🤲", "sub": "Berdoa", "benar": true },
-        { "isi": "🎮", "sub": "Bermain", "benar": false },
-        { "isi": "😴", "sub": "Tidur", "benar": false }
+        { "gambar": "assets/pai/salat/takbir.webp", "sub": "Takbir", "benar": false },
+        { "gambar": "assets/pai/salat/qiyam.webp", "sub": "Berdiri (Qiyam)", "benar": true },
+        { "gambar": "assets/pai/salat/ruku.webp", "sub": "Ruku", "benar": false },
+        { "gambar": "assets/pai/salat/sujud.webp", "sub": "Sujud", "benar": false }
       ]
     },
     {
-      "tema": "adab",
-      "prompt": "Pilih tangan yang dipakai saat makan.",
-      "baris": [ { "emoji": "🍚" }, { "tanya": true } ],
+      "tema": "salat",
+      "prompt": "Manakah gambar gerakan sujud?",
+      "baris": [],
       "pilihan": [
-        { "isi": "🤚", "sub": "Kanan", "benar": true },
-        { "isi": "🖐️", "sub": "Kiri", "benar": false },
-        { "isi": "🙌", "sub": "Keduanya", "benar": false }
+        { "gambar": "assets/pai/salat/ruku.webp", "sub": "Ruku", "benar": false },
+        { "gambar": "assets/pai/salat/duduk.webp", "sub": "Duduk Iftirasy", "benar": false },
+        { "gambar": "assets/pai/salat/sujud.webp", "sub": "Sujud", "benar": true },
+        { "gambar": "assets/pai/salat/takbir.webp", "sub": "Takbir", "benar": false }
       ]
     },
     {
-      "tema": "adab",
-      "prompt": "Pilih sikap saat teman berbicara.",
-      "baris": [ { "emoji": "🗣️" }, { "tanya": true } ],
+      "tema": "salat",
+      "prompt": "Manakah gambar gerakan duduk iftirasy (tasyahhud)?",
+      "baris": [],
       "pilihan": [
-        { "isi": "👂", "sub": "Mendengarkan", "benar": true },
-        { "isi": "🙅", "sub": "Memotong", "benar": false },
-        { "isi": "🚶", "sub": "Pergi", "benar": false }
+        { "gambar": "assets/pai/salat/duduk.webp", "sub": "Duduk Iftirasy", "benar": true },
+        { "gambar": "assets/pai/salat/sujud.webp", "sub": "Sujud", "benar": false },
+        { "gambar": "assets/pai/salat/qiyam.webp", "sub": "Berdiri (Qiyam)", "benar": false },
+        { "gambar": "assets/pai/salat/ruku.webp", "sub": "Ruku", "benar": false }
       ]
     }
   ]
