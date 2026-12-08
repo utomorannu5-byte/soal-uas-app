@@ -4,172 +4,165 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aplikasi Kuis UAS — SLB Rumah Melati</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1565c0">
+  <meta name="theme-color" content="#2e7d32">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
-    .hidden { display: none !important; }
-  </style>
 </head>
-<body class="bg-gray-50 text-gray-900 antialiased">
-  <div class="app-container max-w-6xl mx-auto p-4 sm:p-6">
-    <header class="mb-8">
-      <div class="flex flex-col items-center">
-        <div class="text-6xl mb-2">🌼</div>
-        <div class="text-center">
-          <h1 class="text-2xl font-bold text-blue-600 mb-1">Aplikasi Kuis UAS</h1>
-          <p class="text-gray-600 text-sm">SLB Rumah Melati</p>
-        </div>
-      </div>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo" aria-hidden="true">🌼</div>
+      <h1>Aplikasi Kuis Ujian Semester</h1>
+      <p>SLB Rumah Melati</p>
     </header>
 
     <main class="app-main">
       <!-- Halaman pilihan kelas -->
-      <section id="pilihKelasSection" class="bg-white rounded-2xl shadow-lg p-6 mb-6">
-        <h2 class="text-xl font-bold text-blue-600 mb-2">Selamat Datang</h2>
-        <p class="text-gray-600 mb-6">Pilih kelas terlebih dahulu:</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <button onclick="app.pilihKelas('SMP')" class="kelas-btn flex-1 bg-white border-2 border-blue-300 text-gray-700 font-semibold py-4 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-2xl">🏫</span>
-            <span class="block font-bold text-lg">SMP</span>
+      <section id="pilihKelasSection" class="section-card">
+        <h2 class="section-title">Selamat Datang</h2>
+        <p class="section-subtitle">Pilih kelas terlebih dahulu:</p>
+        <div class="kelas-grid">
+          <button onclick="app.pilihKelas('SMP')" class="kelas-btn" data-kelas="SMP">
+            <span class="ikon" aria-hidden="true">🏫</span>
+            <span class="label">SMP</span>
           </button>
-          <button onclick="app.pilihKelas('SMA')" class="kelas-btn flex-1 bg-white border-2 border-blue-300 text-gray-700 font-semibold py-4 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-2xl">🏛️</span>
-            <span class="block font-bold text-lg">SMA</span>
+          <button onclick="app.pilihKelas('SMA')" class="kelas-btn" data-kelas="SMA">
+            <span class="ikon" aria-hidden="true">🏛️</span>
+            <span class="label">SMA</span>
           </button>
-          <button onclick="app.pilihKelas('LANJUTAN')" class="kelas-btn flex-1 bg-white border-2 border-blue-300 text-gray-700 font-semibold py-4 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-2xl">📘</span>
-            <span class="block font-bold text-lg">LANJUTAN</span>
+          <button onclick="app.pilihKelas('LANJUTAN')" class="kelas-btn" data-kelas="LANJUTAN">
+            <span class="ikon" aria-hidden="true">📘</span>
+            <span class="label">LANJUTAN</span>
           </button>
         </div>
       </section>
 
       <!-- Halaman pilihan siswa -->
-      <section id="pilihSiswaSection" class="hidden bg-white rounded-2xl shadow-lg p-6 mb-6">
-        <div class="flex justify-between items-center mb-4">
-          <h2 id="kelasTampil" class="text-xl font-bold text-blue-600">Kelas: -</h2>
-          <button onclick="app.kembaliKePilihKelas()" class="text-sm text-blue-600 hover:underline">
-            ⟵ Pilih kelas lain
-          </button>
+      <section id="pilihSiswaSection" class="section-card hidden">
+        <div class="header-bar">
+          <h2 id="kelasTampil" class="header-title">Kelas: -</h2>
+          <button onclick="app.kembaliKePilihKelas()" class="btn btn-ghost btn-sm">⟵ Pilih kelas lain</button>
         </div>
-        <p class="text-gray-600 mb-6">Silakan pilih siswa:</p>
-        <div id="siswaGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          <button onclick="app.pilihSiswa('Fauzan')" class="siswa-btn flex flex-col items-center gap-2 p-4 bg-white border-2 border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-3xl">👦</span>
-            <span class="block font-medium text-sm">Fauzan</span>
+        <p class="section-subtitle">Silakan pilih siswa:</p>
+        <div id="siswaGrid" class="siswa-grid">
+          <button onclick="app.pilihSiswa('Fauzan')" class="siswa-btn">
+            <span class="siswa-avatar">F</span>
+            <span class="siswa-name">Fauzan</span>
           </button>
-          <button onclick="app.pilihSiswa('Gibran')" class="siswa-btn flex flex-col items-center gap-2 p-4 bg-white border-2 border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-3xl">👦</span>
-            <span class="block font-medium text-sm">Gibran</span>
+          <button onclick="app.pilihSiswa('Gibran')" class="siswa-btn">
+            <span class="siswa-avatar">G</span>
+            <span class="siswa-name">Gibran</span>
           </button>
-          <button onclick="app.pilihSiswa('Ibad')" class="siswa-btn flex flex-col items-center gap-2 p-4 bg-white border-2 border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-3xl">👦</span>
-            <span class="block font-medium text-sm">Ibad</span>
+          <button onclick="app.pilihSiswa('Ibad')" class="siswa-btn">
+            <span class="siswa-avatar">I</span>
+            <span class="siswa-name">Ibad</span>
           </button>
-          <button onclick="app.pilihSiswa('Rama')" class="siswa-btn flex flex-col items-center gap-2 p-4 bg-white border-2 border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-3xl">👦</span>
-            <span class="block font-medium text-sm">Rama</span>
+          <button onclick="app.pilihSiswa('Rama')" class="siswa-btn">
+            <span class="siswa-avatar">R</span>
+            <span class="siswa-name">Rama</span>
           </button>
-          <button onclick="app.pilihSiswa('Syafiq')" class="siswa-btn flex flex-col items-center gap-2 p-4 bg-white border-2 border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-3xl">👦</span>
-            <span class="block font-medium text-sm">Syafiq</span>
+          <button onclick="app.pilihSiswa('Syafiq')" class="siswa-btn">
+            <span class="siswa-avatar">S</span>
+            <span class="siswa-name">Syafiq</span>
           </button>
-          <button onclick="app.pilihSiswa('Syahna')" class="siswa-btn flex flex-col items-center gap-2 p-4 bg-white border-2 border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-3xl">👧</span>
-            <span class="block font-medium text-sm">Syahna</span>
+          <button onclick="app.pilihSiswa('Syahna')" class="siswa-btn">
+            <span class="siswa-avatar">S</span>
+            <span class="siswa-name">Syahna</span>
           </button>
-          <button onclick="app.pilihSiswa('Akbar')" class="siswa-btn flex flex-col items-center gap-2 p-4 bg-white border-2 border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-3xl">👦</span>
-            <span class="block font-medium text-sm">Akbar</span>
+          <button onclick="app.pilihSiswa('Akbar')" class="siswa-btn">
+            <span class="siswa-avatar">A</span>
+            <span class="siswa-name">Akbar</span>
           </button>
-          <button onclick="app.pilihSiswa('Marsya')" class="siswa-btn flex flex-col items-center gap-2 p-4 bg-white border-2 border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-3xl">👧</span>
-            <span class="block font-medium text-sm">Marsya</span>
+          <button onclick="app.pilihSiswa('Marsya')" class="siswa-btn">
+            <span class="siswa-avatar">M</span>
+            <span class="siswa-name">Marsya</span>
           </button>
-          <button onclick="app.pilihSiswa('Bilal')" class="siswa-btn flex flex-col items-center gap-2 p-4 bg-white border-2 border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-3xl">👦</span>
-            <span class="block font-medium text-sm">Bilal</span>
+          <button onclick="app.pilihSiswa('Bilal')" class="siswa-btn">
+            <span class="siswa-avatar">B</span>
+            <span class="siswa-name">Bilal</span>
           </button>
-          <button onclick="app.pilihSiswa('Haidar')" class="siswa-btn flex flex-col items-center gap-2 p-4 bg-white border-2 border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-500 transition shadow-sm">
-            <span class="text-3xl">👦</span>
-            <span class="block font-medium text-sm">Haidar</span>
+          <button onclick="app.pilihSiswa('Haidar')" class="siswa-btn">
+            <span class="siswa-avatar">H</span>
+            <span class="siswa-name">Haidar</span>
           </button>
         </div>
       </section>
 
       <!-- Halaman pilihan mata pelajaran -->
       <section id="mapelSection" class="hidden">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-          <h2 id="namaSiswaTampil" class="text-xl font-bold text-gray-800">Halo, </h2>
-          <div class="flex gap-2">
-            <button onclick="app.kembaliKeAwal()" class="bg-white border-2 border-gray-300 text-gray-700 font-semibold px-4 py-2 rounded-lg hover:bg-gray-50 transition">⟵ Kembali</button>
-            <button onclick="app.lihatRiwayat()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg transition">📊 Dashboard Nilai</button>
+        <div class="header-bar">
+          <h2 id="namaSiswaTampil" class="header-title">Halo, </h2>
+          <div class="header-actions">
+            <button onclick="app.kembaliKeAwal()" class="btn btn-outline btn-sm">⟵ Kembali</button>
+            <button onclick="app.lihatRiwayat()" class="btn btn-primary btn-sm">📊 Dashboard Nilai</button>
           </div>
         </div>
-        <p class="text-gray-600 mb-4">Pilih mata pelajaran:</p>
-        <div id="mapelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <p class="section-subtitle">Pilih mata pelajaran:</p>
+        <div id="mapelGrid" class="mapel-grid">
           <!-- Kartu mata pelajaran akan diisi oleh JavaScript -->
         </div>
       </section>
 
       <!-- Halaman Dashboard Nilai & Rapor -->
       <section id="dashboardSection" class="hidden">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-          <div>
-            <h2 class="text-xl font-bold text-blue-600">Dashboard Nilai</h2>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="app.kembaliKeMapel()" class="bg-white border-2 border-gray-300 text-gray-700 font-semibold px-4 py-2 rounded-lg hover:bg-gray-50 transition">⟵ Kembali</button>
-            <button onclick="app.gantiSiswa()" class="bg-white border-2 border-gray-300 text-gray-700 font-semibold px-4 py-2 rounded-lg hover:bg-gray-50 transition">👤 Ganti Siswa</button>
-            <button onclick="app.cetakRapor()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg transition">🖨️ Cetak Rapor</button>
-            <button onclick="app.resetData()" class="bg-red-500 hover:bg-red-600 text-white font-semibold px-4 py-2 rounded-lg transition shadow-sm">🗑️ Reset Data</button>
-          </div>
-        </div>
-
-        <div class="flex flex-col md:flex-row gap-4 mb-6">
-          <label for="filterSiswa" class="text-sm font-medium text-gray-700">Filter siswa:</label>
-          <select id="filterSiswa" onchange="app.gantiFilterSiswa()" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none w-full md:w-auto">
-          </select>
-          <p id="infoFilterSiswa" class="text-sm text-gray-500 italic mt-2 md:mt-0"></p>
-        </div>
-
-        <div class="bg-white rounded-2xl shadow-lg p-4 mb-6">
-          <p class="text-sm"><b class="text-gray-700">Nama:</b> <span id="dashNama" class="text-gray-900">-</span></p>
-          <p class="text-sm"><b class="text-gray-700">Kelas:</b> <span id="dashKelas" class="text-gray-900">-</span></p>
-          <p class="text-sm"><b class="text-gray-700">Total Kuis:</b> <span id="dashTotal" class="text-gray-900">0</span> &nbsp;|&nbsp; <b class="text-gray-700">Rata-rata:</b> <span id="dashRata" class="text-gray-900">0</span></p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Grafik -->
-          <div class="bg-white rounded-2xl shadow-lg p-4 flex flex-col">
-            <h3 class="text-sm font-bold text-blue-600 mb-2">📈 Nilai per Mata Pelajaran</h3>
-            <div class="flex-1 min-h-[300px]">
-              <canvas id="nilaiChart" height="300"></canvas>
+        <div class="dashboard-section">
+          <div class="header-bar">
+            <h2 class="header-title">📊 Dashboard Nilai</h2>
+            <div class="header-actions">
+              <button onclick="app.kembaliKeMapel()" class="btn btn-outline btn-sm">⟵ Kembali</button>
+              <button onclick="app.gantiSiswa()" class="btn btn-outline btn-sm">👤 Ganti Siswa</button>
+              <button onclick="app.cetakRapor()" class="btn btn-primary btn-sm">🖨️ Cetak Rapor</button>
+              <button onclick="app.resetData()" class="btn btn-danger btn-sm">🗑️ Reset Data</button>
             </div>
-            <p class="text-xs text-gray-500 mt-2 text-center">Nilai terbaru per mata pelajaran (skor 0–100)</p>
           </div>
 
-          <!-- Tabel riwayat -->
-          <div class="bg-white rounded-2xl shadow-lg p-4">
-            <h3 class="text-sm font-bold text-blue-600 mb-2">📋 Riwayat Kuis</h3>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-sm">
-                <thead>
-                  <tr>
-                    <th class="px-3 py-2 bg-green-50 text-blue-600 font-semibold">Mata Pelajaran</th>
-                    <th class="px-3 py-2 bg-green-50 text-blue-600 font-semibold">Mode</th>
-                    <th class="px-3 py-2 bg-green-50 text-blue-600 font-semibold">Nilai</th>
-                    <th class="px-3 py-2 bg-green-50 text-blue-600 font-semibold">Tanggal</th>
-                  </tr>
-                </thead>
-                <tbody id="tabelNilaiBody">
-                  <!-- Baris diisi oleh JavaScript -->
-                </tbody>
-              </table>
+          <div class="filter-bar">
+            <label for="filterSiswa">Filter siswa:</label>
+            <select id="filterSiswa" onchange="app.gantiFilterSiswa()"></select>
+            <p id="infoFilterSiswa" class="filter-info"></p>
+          </div>
+
+          <div class="siswa-info-card">
+            <p><b>Nama:</b> <span id="dashNama">-</span></p>
+            <p><b>Kelas:</b> <span id="dashKelas">-</span></p>
+            <p><b>Total Kuis:</b> <span id="dashTotal">0</span>  |  <b>Rata-rata:</b> <span id="dashRata">0</span></p>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Grafik -->
+            <div class="chart-card">
+              <h3>📈 Nilai per Mata Pelajaran</h3>
+              <div class="flex-1 min-h-[280px]">
+                <canvas id="nilaiChart" height="280"></canvas>
+              </div>
+              <p class="chart-keterangan">Nilai terbaru per mata pelajaran (skor 0–100)</p>
             </div>
-            <p id="kosongTabel" class="text-center text-gray-500 italic py-4 hidden">Belum ada riwayat kuis.</p>
+
+            <!-- Tabel riwayat -->
+            <div class="tabel-card">
+              <h3>📋 Riwayat Kuis</h3>
+              <div class="overflow-x-auto">
+                <table class="tabel-nilai">
+                  <thead>
+                    <tr>
+                      <th>Mata Pelajaran</th>
+                      <th>Mode</th>
+                      <th>Nilai</th>
+                      <th>Tanggal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabelNilaiBody">
+                    <!-- Baris diisi oleh JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+              <p id="kosongTabel" class="kosong hidden">Belum ada riwayat kuis.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -177,39 +170,40 @@
 
     <!-- ===== LEMBAR RAPOR CETAK (hanya muncul saat print) ===== -->
     <section id="raporCetak" class="hidden">
-      <div class="max-w-4xl mx-auto p-6 sm:p-8">
-        <div class="text-center border-b-4 border-double border-gray-800 pb-4 mb-6">
-          <div class="text-2xl font-bold text-gray-800">SLB RUMAH MELATI</div>
-          <div class="text-xl font-bold text-blue-600 mt-2">MINI RAPOR HASIL KUIS UAS</div>
-          <div class="text-sm text-gray-500">Kelas Pak Rannu</div>
+      <div class="rapor-cetak">
+        <div class="rapor-header">
+          <div class="rapor-logo" aria-hidden="true">🌼</div>
+          <div class="rapor-sekolah">SLB RUMAH MELATI</div>
+          <div class="rapor-mapel">MINI RAPOR HASIL KUIS UAS</div>
+          <div class="rapor-sub">Kelas Pak Rannu</div>
         </div>
 
-        <div class="border-b border-gray-200 pb-4 mb-6">
-          <table class="w-full text-left">
+        <div class="rapor-siswa">
+          <table>
             <tr>
-              <th class="w-1/3 font-semibold text-gray-700 pb-2">Nama Siswa</th>
-              <td class="pb-2" id="rNama">-</td>
+              <th>Nama Siswa</th>
+              <td id="rNama">-</td>
             </tr>
             <tr>
-              <th class="font-semibold text-gray-700 pb-2">Kelas</th>
-              <td class="pb-2" id="rKelas">-</td>
+              <th>Kelas</th>
+              <td id="rKelas">-</td>
             </tr>
             <tr>
-              <th class="font-semibold text-gray-700 pb-2">Tanggal Cetak</th>
-              <td class="pb-2" id="rTanggal">-</td>
+              <th>Tanggal Cetak</th>
+              <td id="rTanggal">-</td>
             </tr>
           </table>
         </div>
 
-        <div class="mb-6">
-          <table class="w-full text-sm border-collapse border-2 border-black">
+        <div class="rapor-tabel">
+          <table>
             <thead>
               <tr>
-                <th class="border-2 border-black px-3 py-3 bg-gray-200 text-black font-bold text-left">No</th>
-                <th class="border-2 border-black px-3 py-3 bg-gray-200 text-black font-bold text-left">Mata Pelajaran</th>
-                <th class="border-2 border-black px-3 py-3 bg-gray-200 text-black font-bold text-left">Mode</th>
-                <th class="border-2 border-black px-3 py-3 bg-gray-200 text-black font-bold text-center">Skor</th>
-                <th class="border-2 border-black px-3 py-3 bg-gray-200 text-black font-bold text-center">Predikat</th>
+                <th>No</th>
+                <th>Mata Pelajaran</th>
+                <th>Mode</th>
+                <th>Skor</th>
+                <th>Predikat</th>
               </tr>
             </thead>
             <tbody id="rTabelBody">
@@ -218,31 +212,31 @@
           </table>
         </div>
 
-        <div class="bg-green-50 rounded-xl p-4 mb-6">
-          <p class="text-sm"><b class="text-gray-700">Total Kuis Diikuti:</b> <span id="rTotal" class="text-gray-900">0</span></p>
-          <p class="text-sm"><b class="text-gray-700">Rata-rata Nilai:</b> <span id="rRata" class="text-gray-900">0</span></p>
-          <p class="text-sm"><b class="text-gray-700">Predikat Akhir:</b> <span id="rPredikat" class="text-gray-900">-</span></p>
+        <div class="rapor-ringkasan">
+          <p><b>Total Kuis Diikuti:</b> <span id="rTotal">0</span></p>
+          <p><b>Rata-rata Nilai:</b> <span id="rRata">0</span></p>
+          <p><b>Predikat Akhir:</b> <span id="rPredikat">-</span></p>
         </div>
 
-        <p class="text-xs text-gray-500 italic mb-8"><b>Catatan:</b> Laporan ini dicetak dari aplikasi kuis UAS SLB Rumah Melati. Nilai mencakup kuis yang telah dikerjakan siswa pada masing-masing mata pelajaran.</p>
+        <p class="rapor-catatan"><b>Catatan:</b> Laporan ini dicetak dari aplikasi kuis UAS SLB Rumah Melati. Nilai mencakup kuis yang telah dikerjakan siswa pada masing-masing mata pelajaran.</p>
 
-        <div class="flex justify-between mt-8">
-          <div class="w-1/2 text-center">
-            <p class="font-semibold text-gray-700">Wali Murid</p>
-            <div class="border-t border-gray-800 my-2"></div>
-            <p class="text-sm text-gray-500">____________________</p>
+        <div class="rapor-ttd">
+          <div class="ttd">
+            <p class="ttd-label">Wali Murid</p>
+            <div class="ttd-line"></div>
+            <p class="ttd-nama">____________________</p>
           </div>
-          <div class="w-1/2 text-center">
-            <p class="font-semibold text-gray-700">Guru Pengajar</p>
-            <div class="border-t border-gray-800 my-2"></div>
-            <p class="text-sm text-gray-500">____________________</p>
+          <div class="ttd">
+            <p class="ttd-label">Guru Pengajar</p>
+            <div class="ttd-line"></div>
+            <p class="ttd-nama">____________________</p>
           </div>
         </div>
       </div>
     </section>
 
-    <footer class="mt-8 text-center text-gray-500 text-xs py-4">
-      <p>Yayasan Pendidikan Rumah Melati &copy; 2026</p>
+    <footer class="app-footer">
+      <p>SLB Rumah Melati &copy; 2026</p>
     </footer>
   </div>
 

@@ -7,7 +7,7 @@ const MAPEL_DATA = [
   {
     id: 'pai',
     nama: 'Pendidikan Agama Islam',
-    deskripsi: 'Huruf Hijaiah & Adab Sehari-hari',
+    deskripsi: 'Huruf Hijaiah & Gerakan Salat',
     warna: '#2e7d32',
     ikon: '🕌',
     file: 'data/pai.json'
@@ -175,11 +175,11 @@ const app = {
   renderMapel() {
     const grid = document.getElementById('mapelGrid');
     grid.innerHTML = MAPEL_DATA.map(m => `
-      <a href="kuis.html?mapel=${m.id}" class="flex flex-col items-center gap-3 p-4 bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md hover:border-blue-300 transition text-gray-800 text-decoration-none">
-        <span class="text-4xl">${m.ikon}</span>
-        <div class="text-center">
-          <h3 class="font-bold text-sm">${m.nama} <span class="inline-block w-2 h-2 rounded-full" style="background:${m.warna}"></span></h3>
-          <p class="text-xs text-gray-500 mt-1">${m.deskripsi}</p>
+      <a href="kuis.html?mapel=${m.id}" class="mapel-card" style="--mapel-color: ${m.warna}; --mapel-bg: ${m.warna}15;">
+        <span class="ikon" aria-hidden="true">${m.ikon}</span>
+        <div class="info">
+          <h3>${m.nama} <span class="mapel-badge">${m.id.toUpperCase()}</span></h3>
+          <p>${m.deskripsi}</p>
         </div>
       </a>
     `).join('');
