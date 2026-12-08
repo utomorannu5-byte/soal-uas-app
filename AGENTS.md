@@ -47,8 +47,8 @@ Jika dokumentasi dan kode berbeda, percayai kode; `README.md` adalah dokumentasi
 - **`CACHE_NAME` di `service-worker.js` harus di-bump** setiap kali file shell/data berubah. Service worker bersifat *cache-first* untuk origin yang sama, jadi tanpa bump browser menyajikan versi lama. File baru juga harus ditambahkan ke `SHELL_FILES`/`DATA_FILES`.
 - Service worker memakai `ignoreSearch` (agar `kuis.html?mapel=...` tetap terbuka offline), serta `skipWaiting()`/`clients.claim()` agar versi baru langsung aktif. Jangan hapus tanpa menggantinya dengan strategi update lain.
 - **Offline tidak penuh**: `index.html` memuat Tailwind dan Chart.js dari CDN, sedangkan service worker hanya menangani origin sendiri. Tanpa internet, styling dan grafik bisa gagal walau halaman ter-cache.
-- Skor = `Math.round(benar / total * 100)`. Ambang predikat warna (70/40) dan `getPredikat()` (85/70/55/40) terpisah — jaga konsistensi jika mengubah kebijakan nilai.
-- `ulangiSoal()` melakukan `jawabanSiswa.pop()` dan mengurangi `benar`; jangan menambah logika "undo" lain tanpa memperhitungkan ini.
+- **Skor kuis = `Math.round(totalPoin / total)`**, dengan poin per soal `Math.max(70, 100 - (percobaan - 1) * 5)`. Soal wajib benar sebelum lanjut; jawaban benar baru ditandai setelah salah kedua. `benar` yang dikirim ke GAS adalah jumlah soal benar pada **percobaan pertama**. Ambang predikat warna (70/40) dan `getPredikat()` (85/70/55/40) terpisah — jaga konsistensi jika mengubah kebijakan nilai.
+- Navigasi kuis memakai timer (`timerLanjut` 2 detik setelah jawaban benar, `timerAktifkan` 1 detik setelah jawaban salah). Selalu batalkan timer lewat `bersihkanTimer()` saat pindah soal; jangan menambah timer baru tanpa membersihkannya.
 
 ## Format data soal (field dibaca persis, jangan rename)
 

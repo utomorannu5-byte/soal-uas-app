@@ -9,9 +9,15 @@ const kuis = {
   mode: null, // 'verbal' | 'nonverbal'
   soal: [],   // daftar soal yang aktif (verbal atau nonverbal)
   indeks: 0,
-  benar: 0,
+  benar: 0,          // jumlah soal benar pada percobaan pertama
+  percobaan: 1,      // percobaan ke-berapa untuk soal aktif
+  poinSoal: 100,     // poin maksimal soal aktif
+  totalPoin: 0,      // akumulasi poin seluruh soal
   sudahJawab: false,
-  jawabanSiswa: [], // { tema, benar }
+  transisi: false,   // true saat feedback/timer berjalan
+  timerLanjut: null,
+  timerAktifkan: null,
+  jawabanSiswa: [],  // hasil final per soal: { tema, percobaan, poin, ... }
 
   // Ganti URL ini dengan URL Web App Google Apps Script yang sudah di-deploy
   GAS_URL: 'https://script.google.com/macros/s/AKfycbzx6EDgKk0Qy_SqXOT59jFUNlUWxVS8obL6pQa0VGvbZNlgaJwXjGF03P_PVZWkewVa/exec',
@@ -77,13 +83,35 @@ const kuis = {
     };
   },
 
+  /* Poin soal berdasarkan percobaan ke-berapa (minimum 70) */
+  hitungPoin(percobaan) {
+    return Math.max(70, 100 - (percobaan - 1) * 5);
+  },
+
+  /* Batalkan timer yang masih berjalan saat soal berganti */
+  bersihkanTimer() {
+    if (this.timerLanjut) {
+      clearTimeout(this.timerLanjut);
+      this.timerLanjut = null;
+    }
+    if (this.timerAktifkan) {
+      clearTimeout(this.timerAktifkan);
+      this.timerAktifkan = null;
+    }
+  },
+
   /* Mulai kuis dengan mode yang dipilih */
   mulaiKuis(mode) {
     this.mode = mode;
     this.soal = mode === 'verbal' ? this.data.soalVerbal : this.data.soalNonverbal;
     this.indeks = 0;
     this.benar = 0;
+    this.percobaan = 1;
+    this.poinSoal = 100;
+    this.totalPoin = 0;
     this.sudahJawab = false;
+    this.transisi = false;
+    this.bersihkanTimer();
     this.jawabanSiswa = [];
 
     document.getElementById('halamanMode').classList.add('hidden');
@@ -98,15 +126,19 @@ const kuis = {
     const data = this.soal[this.indeks];
     const area = document.getElementById('areaSoal');
     const fb = document.getElementById('feedback');
-    const btnLanjut = document.getElementById('btnLanjut');
-    const btnUlang = document.getElementById('btnUlang');
+    const infoPercobaan = document.getElementById('infoPercobaan');
+    const infoLanjut = document.getElementById('infoLanjut');
 
+    this.bersihkanTimer();
     area.innerHTML = '';
     fb.textContent = '';
-    fb.className = 'feedback';
-    btnLanjut.disabled = true;
-    btnUlang.style.display = 'none';
+    fb.className = 'feedback-kuis';
     this.sudahJawab = false;
+    this.transisi = false;
+    this.percobaan = 1;
+    this.poinSoal = this.hitungPoin(1);
+    infoPercobaan.textContent = 'Percobaan 1 · nilai maksimal ' + this.poinSoal;
+    infoLanjut.textContent = '';
 
     // Header mode & progres
     document.getElementById('tagMode').textContent =
@@ -250,8 +282,9 @@ const kuis = {
 
   /* ---------- Pilih jawaban ---------- */
   pilihJawaban(tombol, isBenar) {
-    if (this.sudahJawab) return;
+    if (this.sudahJawab || this.transisi) return;
     this.sudahJawab = true;
+    this.transisi = true;
 
     const semua = document.querySelectorAll('#areaSoal button');
     semua.forEach(function(b) {
@@ -260,7 +293,12 @@ const kuis = {
     });
 
     const fb = document.getElementById('feedback');
+    const infoPercobaan = document.getElementById('infoPercobaan');
+    const infoLanjut = document.getElementById('infoLanjut');
     const data = this.soal[this.indeks];
+    const percobaan = this.percobaan;
+    const poin = this.hitungPoin(percobaan);
+    this.poinSoal = poin;
 
     // Siapkan teks pertanyaan
     let pertanyaanTeks = '';
@@ -286,65 +324,100 @@ const kuis = {
       jawabanBenarTeks = correctOpt ? correctOpt.sub.trim() : '';
     }
 
-    this.jawabanSiswa.push({
-      tema: data.tema,
-      benar: isBenar,
-      pertanyaan: pertanyaanTeks,
-      jawabanSiswa: jawabanSiswaTeks,
-      jawabanBenar: jawabanBenarTeks
-    });
-
     if (isBenar) {
       tombol.classList.add('benar');
       fb.textContent = '✔';
-      fb.className = 'feedback benar';
-      this.benar++;
+      fb.className = 'feedback-kuis benar';
       this.suara('Benar');
-    } else {
-      tombol.classList.add('salah');
-      fb.textContent = '✘';
-      fb.className = 'feedback salah';
-      this.suara('Salah');
-      // Tandai jawaban benar
-      const btns = document.querySelectorAll('#areaSoal button');
-      data.pilihan.forEach(function(p) {
-        if (!p.benar) return;
-        btns.forEach(function(b) {
-          if (b.classList.contains('benar') || b.classList.contains('salah')) return;
-          if (kuis.mode === 'verbal') {
-            if (b.textContent.includes(p.teks.replace(/<[^>]+>/g, ''))) {
-              b.classList.add('benar');
-            }
-          } else {
-            const sub = b.querySelector('.sub');
-            if (sub && sub.textContent === p.sub) b.classList.add('benar');
-          }
-        });
+
+      this.totalPoin += poin;
+      if (percobaan === 1) this.benar++;
+
+      this.jawabanSiswa.push({
+        tema: data.tema,
+        benar: true,
+        pertanyaan: pertanyaanTeks,
+        jawabanSiswa: jawabanSiswaTeks,
+        jawabanBenar: jawabanBenarTeks,
+        percobaan: percobaan,
+        poin: poin,
+        benarPercobaanPertama: percobaan === 1
       });
-      document.getElementById('btnUlang').style.display = 'inline-block';
+
+      infoPercobaan.textContent = '+' + poin + ' poin';
+      infoLanjut.textContent = 'Lanjut otomatis...';
+      document.getElementById('progressBar').style.width =
+        ((this.indeks + 1) / this.soal.length * 100) + '%';
+
+      // Beri waktu melihat feedback sebelum pindah soal
+      this.timerLanjut = setTimeout(() => this.lanjut(), 2000);
+      return;
     }
 
-    document.getElementById('btnLanjut').disabled = false;
-    document.getElementById('progressBar').style.width =
-      ((this.indeks + 1) / this.soal.length * 100) + '%';
+    // Jawaban salah: soal tetap, beri kesempatan mencoba lagi
+    tombol.classList.add('salah');
+    fb.textContent = '✘';
+    fb.className = 'feedback-kuis salah';
+    this.suara('Salah');
+
+    this.percobaan++;
+    this.poinSoal = this.hitungPoin(this.percobaan);
+    infoPercobaan.textContent =
+      'Percobaan ' + this.percobaan + ' · nilai maksimal ' + this.poinSoal;
+
+    // Setelah salah kedua, tampilkan jawaban benar
+    if (this.percobaan >= 3) {
+      this.tandaiJawabanBenar(data);
+      infoLanjut.textContent = 'Jawaban benar sudah ditandai. Klik jawaban itu.';
+    } else {
+      infoLanjut.textContent = 'Belum tepat. Coba lagi.';
+    }
+
+    // Aktifkan kembali pilihan setelah jeda singkat
+    this.timerAktifkan = setTimeout(() => this.aktifkanPilihan(), 1000);
   },
 
-  /* ---------- Navigasi ---------- */
+  /* Tandai pilihan yang benar (dipakai setelah salah kedua) */
+  tandaiJawabanBenar(data) {
+    const btns = document.querySelectorAll('#areaSoal button');
+    data.pilihan.forEach(function(p) {
+      if (!p.benar) return;
+      btns.forEach(function(b) {
+        if (b.classList.contains('benar') || b.classList.contains('salah')) return;
+        if (kuis.mode === 'verbal') {
+          if (b.textContent.includes(p.teks.replace(/<[^>]+>/g, ''))) {
+            b.classList.add('benar');
+          }
+        } else {
+          const sub = b.querySelector('.sub');
+          if (sub && sub.textContent === p.sub) b.classList.add('benar');
+        }
+      });
+    });
+  },
+
+  /* Aktifkan lagi pilihan setelah jawaban salah */
+  aktifkanPilihan() {
+    const semua = document.querySelectorAll('#areaSoal button');
+    semua.forEach(function(b) {
+      b.disabled = false;
+      b.style.cursor = '';
+      b.classList.remove('salah');
+    });
+    this.sudahJawab = false;
+    this.transisi = false;
+    this.timerAktifkan = null;
+  },
+
+  /* ---------- Navigasi otomatis ---------- */
   lanjut() {
+    this.timerLanjut = null;
     this.indeks++;
     if (this.indeks >= this.soal.length) {
       this.tampilkanHasil();
     } else {
       this.renderSoal();
     }
-  },
-
-  ulangiSoal() {
-    const last = this.jawabanSiswa.pop();
-    if (last && last.benar) {
-      this.benar--;
-    }
-    this.renderSoal();
   },
 
   /* ---------- Hasil akhir ---------- */
@@ -361,8 +434,9 @@ const kuis = {
 
     try {
       const total = this.soal.length;
-      const skor = Math.round((this.benar / total) * 100);
-      document.getElementById('skorAkhir').textContent = this.benar + ' / ' + total;
+      const skor = Math.round(this.totalPoin / total);
+      document.getElementById('skorAkhir').textContent =
+        this.totalPoin + ' / ' + (total * 100);
       document.getElementById('nilaiPersen').textContent = skor + '%';
 
       // Isi header cetak (info siswa & kuis)
@@ -377,21 +451,24 @@ const kuis = {
         </table>
       `;
 
-      // Rincian per tema
+      // Rincian per tema (benar pada percobaan pertama)
       const rincian = {};
       this.jawabanSiswa.forEach(function(j) {
-        if (!rincian[j.tema]) { rincian[j.tema] = { benar: 0, total: 0 }; }
+        if (!rincian[j.tema]) {
+          rincian[j.tema] = { benarPertama: 0, total: 0 };
+        }
         rincian[j.tema].total++;
-        if (j.benar) rincian[j.tema].benar++;
+        if (j.benarPercobaanPertama) rincian[j.tema].benarPertama++;
       });
 
-      // Rincian per tema (ringkasan)
       let htmlRincian = 'Mode: <b>' + (this.mode === 'verbal' ? 'Verbal' : 'Nonverbal') + '</b><br>';
       htmlRincian += 'Jumlah soal: <b>' + total + '</b><br>';
+      htmlRincian += 'Benar percobaan pertama: <b>' + this.benar + ' / ' + total + '</b><br>';
       for (const tema in rincian) {
-        htmlRincian += tema + ': <b>' + rincian[tema].benar + ' / ' + rincian[tema].total + '</b><br>';
+        htmlRincian += tema + ': <b>' + rincian[tema].benarPertama + ' / ' + rincian[tema].total + '</b> benar percobaan pertama<br>';
       }
-      htmlRincian += 'Nilai: <b>' + skor + '</b>';
+      htmlRincian += 'Total poin: <b>' + this.totalPoin + ' / ' + (total * 100) + '</b><br>';
+      htmlRincian += 'Nilai akhir: <b>' + skor + '</b>';
       document.getElementById('rincianAkhir').innerHTML = htmlRincian;
 
       // Rincian detail per soal untuk dicetak
@@ -400,8 +477,9 @@ const kuis = {
         htmlDetail += '\n      <div class="border-b border-gray-200 pb-2 mb-2 last:border-0 last:mb-0">';
         htmlDetail += '\n        <div class="flex justify-between items-start text-sm mb-1">';
         htmlDetail += '\n          <span class="font-semibold text-blue-600">Soal ' + (i + 1) + '</span>';
-        htmlDetail += '\n          <span class="' + (j.benar ? 'text-green-600' : 'text-red-600') + ' font-bold">' + (j.benar ? '✔ Benar' : '✘ Salah') + '</span>';
+        htmlDetail += '\n          <span class="text-green-600 font-bold">✔ Benar</span>';
         htmlDetail += '\n        </div>';
+        htmlDetail += '\n        <div class="text-xs text-gray-500 mb-1">Percobaan ke-<b>' + j.percobaan + '</b> · Poin: <b>' + j.poin + '</b></div>';
         htmlDetail += '\n        <div class="text-gray-700 text-sm mb-1"><b>Pertanyaan:</b> ' + j.pertanyaan + '</div>';
         htmlDetail += '\n        <div class="flex gap-4 text-sm">';
         htmlDetail += '\n          <div><b class="text-gray-500">Jawaban Siswa:</b><br><span class="text-gray-900">' + j.jawabanSiswa + '</span></div>';
@@ -413,9 +491,8 @@ const kuis = {
 
       let bintang = '', pesan = '';
       if (skor === 100) { bintang = '⭐⭐⭐'; pesan = '🎉 Hebat sekali!'; }
-      else if (skor >= 70) { bintang = '⭐⭐'; pesan = '👍 Bagus, terus berlatih!'; }
-      else if (skor >= 40) { bintang = '⭐'; pesan = '💪 Ayo semangat!'; }
-      else { bintang = '⭐'; pesan = '💪 Ayo coba lagi!'; }
+      else if (skor >= 85) { bintang = '⭐⭐'; pesan = '👍 Bagus, terus berlatih!'; }
+      else { bintang = '⭐'; pesan = '💪 Ayo semangat, kamu sudah berusaha!'; }
 
       document.getElementById('bintang').textContent = bintang;
       document.getElementById('pesanAkhir').textContent = pesan;

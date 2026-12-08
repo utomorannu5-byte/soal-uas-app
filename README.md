@@ -20,8 +20,9 @@ Aplikasi berbasis **HTML / CSS / JavaScript statis** (tanpa framework berjalan d
 | Fitur | Deskripsi |
 |-------|-----------|
 | **Pemilihan Mode** | Pilih mode Verbal atau Nonverbal sebelum memulai kuis |
-| **Engine Kuis** | Navigasi soal dengan tombol Lanjut, Coba Lagi, dan lihat hasil |
-| **Rincian per-Soal** | Setiap soal menampilkan pertanyaan, jawaban siswa, dan jawaban benar |
+| **Engine Kuis** | Soal wajib dijawab benar; setelah benar otomatis lanjut ke soal berikutnya (tanpa tombol Lanjut) |
+| **Penilaian Bertahap** | Poin per soal menurun tiap percobaan (100, 95, 90, ... minimum 70) dan ditampilkan setelah menjawab |
+| **Rincian per-Soal** | Setiap soal menampilkan pertanyaan, jawaban siswa, jawaban benar, percobaan ke-berapa, dan poin yang didapat |
 | **Dashboard Nilai** | Lihat riwayat kuis, grafik donat nilai terbaru, dan rata-rata nilai per mata pelajaran |
 | **Cetak Rapor** | Cetak rapor lengkap dengan info siswa, tabel nilai, dan tanda tangan |
 | **Service Worker** | Cache file statis untuk akses offline lebih cepat |
@@ -96,9 +97,9 @@ npx http-server -p 5500
 | # | File | Masalah | Solusi |
 |---|------|---------|--------|
 | 1 | `js/app.js` | Rata-rata rapor menggunakan `riwayat.length` (semua siswa) alih-alih `riwayatCetak.length` (terfilter) | Digunakan `riwayatCetak.length` untuk perhitungan rata-rata dan total |
-| 2 | `js/kuis.js` | `ulangiSoal()` tidak mengurangi `this.benar` jika jawaban yang di-undo benar | Ditambahkan `if (last && last.benar) this.benar--;` |
+| 2 | `js/kuis.js` | Tombol Lanjut/Coba Lagi membuat siswa bisa melewati soal yang belum benar dan nilai tidak mencerminkan percobaan | Soal wajib benar, lanjut otomatis setelah 2 detik, poin per percobaan 100/95/90/…/70 |
 | 3 | `js/app.js` | Redundansi pengisian `rNama`/`rKelas` di `cetakRapor()` | Dihapus variabel duplikat, tersisa satu sumber kebenaran |
-| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v3`) |
+| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v4`) |
 | 5 | `js/app.js` | `gantiSiswa()` didefinisikan dua kali; versi terakhir mengakses elemen form yang sudah dihapus | Duplikat dihapus, tombol kembali ke pilihan kelas dan membersihkan `localStorage` |
 | 6 | `js/app.js` | Filter "Semua Siswa" tidak berfungsi karena string kosong dianggap falsy | Filter dibaca dengan pengecekan `!== null` |
 | 7 | `js/app.js` | Data impor GAS memakai nama mapel lengkap sehingga tidak muncul di grafik | Saat impor dan render grafik, nama mapel dipetakan ke id `MAPEL_DATA` |
@@ -121,10 +122,32 @@ Proyek ini memperbaharui tampilan dengan **Tailwind CSS melalui CDN** tanpa perl
 
 ## ✨ Fitur Baru (Detail Jawaban per-Soal)
 
-- Setiap jawaban siswa dicatat dengan: `pertanyaan`, `jawabanSiswa`, `jawabanBenar`, dan `status ✔/✘`
+- Setiap jawaban siswa dicatat dengan: `pertanyaan`, `jawabanSiswa`, `jawabanBenar`, `percobaan`, dan `poin`
+- Siswa mencoba sampai benar; jawaban benar baru ditandai setelah salah kedua
+- Setelah jawaban benar, soal berikutnya terbuka otomatis dalam 2 detik
 - Halaman hasil menampilkan **daftar setiap soal** lengkap informasi di atas
 - Header cetak menampilkan: Nama, Kelas, Mata Pelajaran, Mode, Tanggal
 - `@media print` di `kuis.html` menyembunyikan tombol interaktif dan menampilkan hanya hasil + detail saat dicetak
+
+---
+
+## 🧮 Sistem Penilaian
+
+Siswa tidak bisa pindah soal sebelum menjawab benar. Poin tiap soal bergantung pada percobaan ke berapa jawaban benar diberikan:
+
+| Percobaan benar | Poin soal |
+|---|---:|
+| Pertama | 100 |
+| Kedua | 95 |
+| Ketiga | 90 |
+| Keempat | 85 |
+| Kelima | 80 |
+| Keenam | 75 |
+| Ketujuh dan seterusnya | 70 |
+
+- Nilai akhir = `total poin / jumlah soal` (skala 0–100), sehingga nilai minimum 70.
+- Jawaban benar baru ditandai setelah siswa salah **dua kali** agar masih ada kesempatan mencoba sendiri.
+- Data yang dikirim ke spreadsheet tetap memakai kolom lama: `skor` = nilai akhir, `benar` = jumlah soal benar pada percobaan pertama, `total` = jumlah soal.
 
 ---
 
