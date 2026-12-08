@@ -1,0 +1,72 @@
+# AGENTS.md
+
+Panduan kerja untuk agent di repo **Aplikasi Kuis UAS SLB Rumah Melati**.
+Semua UI, komentar, dan commit message memakai **bahasa Indonesia** — pertahankan itu.
+
+## Menjalankan & memverifikasi
+
+Repo ini statis: **tidak ada `package.json`, build, lint, typecheck, atau test suite**.
+Jangan mengarang perintah `npm`/`pnpm`.
+
+```bash
+python3 -m http.server 5500     # atau: python -m http.server 5500
+# buka http://localhost:5500
+```
+
+- Wajib lewat HTTP. Membuka `index.html` via `file://` membuat `fetch()` data JSON dan Service Worker gagal.
+- Verifikasi selalu manual di browser (Console + tab Network). Alur minimum: pilih kelas → pilih siswa → buka mapel → jawab kuis → cek Dashboard Nilai → Cetak Rapor.
+- Cek sintaks cepat: `node --check js/app.js` (ulangi untuk `js/kuis.js` dan `service-worker.js`).
+- Untuk menguji dari awal, hapus key `localStorage` (lihat di bawah) atau klik **Reset Data** di dashboard.
+
+## Peta arsitektur
+
+| Bagian | Peran |
+|---|---|
+| `index.html` + `js/app.js` | App shell: pilih kelas/siswa, kartu mapel, dashboard nilai, filter siswa, cetak rapor. `app.init()` dipanggil di akhir file. |
+| `kuis.html` + `js/kuis.js` | Engine kuis, dibuka dengan `kuis.html?mapel=<id>`. Mode `verbal`/`nonverbal`, skor, rincian jawaban, cetak hasil. |
+| `data/*.json` | Bank soal, satu file per mapel (`pai`, `bahasa`, `matematika`, `ipa`, `ipu`, `sbk`). |
+| `css/style.css` | Masih dipakai untuk elemen kuis, badge tema, kelas `.nilai-*`, dan `@media print`. Tailwind CDN hanya untuk layout. Jangan hapus CSS ini. |
+| `gas/Code.gs` | Backend Google Apps Script (sheet `RiwayatKuis`). Di-deploy terpisah di script.google.com; bukan bagian yang disajikan server lokal. |
+| `manifest.json`, `service-worker.js` | PWA. SW **wajib di root**; jika ditaruh di `js/`, scope-nya hanya `/js/` dan halaman utama tidak terkontrol. |
+
+**Satu mapel terdaftar di tiga tempat** dan harus tetap sinkron saat menambah/mengganti mapel:
+1. `MAPEL_DATA` di `js/app.js` (urutan = urutan kartu & grafik)
+2. `fileMap` di `js/kuis.js`
+3. `DATA_FILES` di `service-worker.js`
+
+Jika dokumentasi dan kode berbeda, percayai kode; `README.md` adalah dokumentasi pengguna, bukan sumber kebenaran.
+
+## Jebakan penting
+
+- **`GAS_URL` diduplikasi** di `js/app.js` dan `js/kuis.js`. Setelah deploy ulang Web App, ganti di **kedua** file. Guard `includes('script.google.com')` membuat integrasi nonaktif diam-diam jika URL kosong/salah.
+- **Kirim nilai ke GAS memakai `mode: 'no-cors'`**: response tidak bisa dibaca dan error tidak terlihat. Pastikan deployment GAS di-set "Anyone", lalu cek baris baru di spreadsheet.
+- **`localStorage`** key: `slb_siswa`, `slb_riwayat`, `slb_filter_siswa`. `loadSiswa()` otomatis memulihkan siswa terakhir dan langsung masuk layar mapel — ini sering membingungkan saat testing.
+- **Dedupe GAS** memakai kunci `tanggal|namaSiswa|namaMapel`. Mengubah format `tanggal` akan menduplikasi data.
+- **`CACHE_NAME` di `service-worker.js` harus di-bump** setiap kali file shell/data berubah. Service worker bersifat *cache-first* untuk origin yang sama, jadi tanpa bump browser menyajikan versi lama. File baru juga harus ditambahkan ke `SHELL_FILES`/`DATA_FILES`.
+- Service worker memakai `ignoreSearch` (agar `kuis.html?mapel=...` tetap terbuka offline), serta `skipWaiting()`/`clients.claim()` agar versi baru langsung aktif. Jangan hapus tanpa menggantinya dengan strategi update lain.
+- **Offline tidak penuh**: `index.html` memuat Tailwind dan Chart.js dari CDN, sedangkan service worker hanya menangani origin sendiri. Tanpa internet, styling dan grafik bisa gagal walau halaman ter-cache.
+- Skor = `Math.round(benar / total * 100)`. Ambang predikat warna (70/40) dan `getPredikat()` (85/70/55/40) terpisah — jaga konsistensi jika mengubah kebijakan nilai.
+- `ulangiSoal()` melakukan `jawabanSiswa.pop()` dan mengurangi `benar`; jangan menambah logika "undo" lain tanpa memperhitungkan ini.
+
+## Format data soal (field dibaca persis, jangan rename)
+
+Verbal: `{ "tema", "cerita" (boleh HTML), "pertanyaan", "pilihan": [{ "teks", "benar" }] }`
+Nonverbal: `{ "tema", "prompt", "baris": [{ "emoji" } | { "uang" } | { "op" } | { "tanya" }], "pilihan": [{ "isi", "sub", "benar" }] }`
+
+Menambah `tema` baru juga perlu entri di `labelTema` dan pemetaan class di `renderNonverbal()` (`js/kuis.js`); tanpa itu badge tampil generik dan styling gambar tidak aktif.
+
+## Kontrak data dashboard (sudah diperbaiki — jangan diregresi)
+
+- Filter siswa memakai **string kosong untuk "Semua Siswa"**. Jangan menulis `localStorage.getItem(...) || siswa.nama`; gunakan pengecekan `!== null` seperti di `renderDashboard()`.
+- Riwayat lokal memakai **id mapel** (`pai`), data impor GAS bisa memakai **nama lengkap**. Pemetaan GAS dan `renderChart()` harus menerima keduanya (`m.id === r.mapel || m.nama === r.mapel`).
+- `resetData()` dan `renderChart()` wajib `destroy()` chart lama sebelum membuat chart baru.
+- Jangan mendefinisikan ulang method `app` (mis. `gantiSiswa`) di tempat lain; definisi terakhir menimpa yang pertama. `gantiSiswa()` harus kembali ke `#pilihKelasSection` dan menghapus `slb_siswa`/`slb_filter_siswa`.
+
+## Konvensi perubahan
+
+- Pertahankan gaya **tanpa build step**: HTML/CSS/JS langsung + CDN.
+- Semua path aset relatif (`data/...`, `css/...`) karena aplikasi diasumsikan disajikan dari root domain.
+- Jangan memindahkan logika ke framework atau menambah dependency build tanpa diminta.
+- Data JSON harus valid (tanpa trailing comma). `innerHTML` memang dipakai untuk `cerita`/`pertanyaan`; jangan masukkan konten dari input pengguna ke sana.
+- Sebelum commit, pastikan setiap `getElementById()` punya id pasangan di HTML terkait (`app.js` ↔ `index.html`, `kuis.js` ↔ `kuis.html`); referensi ke id yang sudah dihapus adalah sumber error runtime yang paling sering terjadi di repo ini.
+- Setelah mengubah file yang di-cache, bump `CACHE_NAME`, lalu lakukan hard reload / unregister service worker saat menguji.

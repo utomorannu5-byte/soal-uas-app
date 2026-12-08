@@ -92,17 +92,23 @@ const app = {
 
       if (result.status === 'success' && result.data && result.data.length > 0) {
         // Konversi data spreadsheet ke format riwayat aplikasi
-        const gasRiwayat = result.data.map(row => ({
-          mapel: row['Mata Pelajaran'] || '-',
-          namaMapel: row['Mata Pelajaran'] || '-',
-          mode: row['Mode'] || '-',
-          benar: parseInt(row['Benar']) || 0,
-          total: parseInt(row['Total']) || 0,
-          skor: parseInt(row['Skor']) || 0,
-          tanggal: row['Tanggal'] || new Date().toISOString(),
-          namaSiswa: row['Nama Siswa'] || '-',
-          kelas: row['Kelas'] || '-'
-        }));
+        const gasRiwayat = result.data.map(row => {
+          const namaMapel = row['Mata Pelajaran'] || '-';
+          // Simpan id mapel agar cocok dengan MAPEL_DATA (dipakai grafik dashboard)
+          const mapel = MAPEL_DATA.find(m => m.nama === namaMapel);
+
+          return {
+            mapel: mapel ? mapel.id : namaMapel,
+            namaMapel: namaMapel,
+            mode: row['Mode'] || '-',
+            benar: parseInt(row['Benar']) || 0,
+            total: parseInt(row['Total']) || 0,
+            skor: parseInt(row['Skor']) || 0,
+            tanggal: row['Tanggal'] || new Date().toISOString(),
+            namaSiswa: row['Nama Siswa'] || '-',
+            kelas: row['Kelas'] || '-'
+          };
+        });
 
         // Gabungkan dengan data localStorage (hindari duplikat)
         const existing = JSON.parse(localStorage.getItem('slb_riwayat') || '[]');
@@ -146,6 +152,8 @@ const app = {
       daftar: new Date().toISOString()
     };
 
+    // Hapus filter lama agar dashboard langsung menampilkan siswa yang baru dipilih
+    localStorage.removeItem('slb_filter_siswa');
     localStorage.setItem('slb_siswa', JSON.stringify(this.siswa));
     this.tampilkanMapel();
   },
@@ -179,6 +187,8 @@ const app = {
     document.getElementById('dashboardSection').classList.add('hidden');
     document.getElementById('pilihKelasSection').classList.remove('hidden');
     document.getElementById('pilihSiswaSection').classList.add('hidden');
+    localStorage.removeItem('slb_siswa');
+    localStorage.removeItem('slb_filter_siswa');
     this.siswa = null;
     this.kelasDipilih = null;
   },
@@ -195,7 +205,9 @@ const app = {
     document.getElementById('mapelSection').classList.add('hidden');
     document.getElementById('dashboardSection').classList.add('hidden');
     document.getElementById('pilihSiswaSection').classList.add('hidden');
-    // Kosongkan pilihan
+    // Kosongkan pilihan agar reload tidak memulihkan siswa sebelumnya
+    localStorage.removeItem('slb_siswa');
+    localStorage.removeItem('slb_filter_siswa');
     this.siswa = null;
     this.kelasDipilih = null;
   },
@@ -218,7 +230,10 @@ const app = {
     // Reset state aplikasi
     this.siswa = null;
     this.kelasDipilih = null;
-    this.chartInstance = null;
+    if (this.chartInstance) {
+      this.chartInstance.destroy();
+      this.chartInstance = null;
+    }
 
     // Kembali ke halaman pilih kelas
     document.getElementById('mapelSection').classList.add('hidden');
@@ -227,12 +242,6 @@ const app = {
     document.getElementById('pilihSiswaSection').classList.add('hidden');
 
     alert('Semua data nilai dan siswa telah dihapus.');
-  },
-
-  /* Kembali ke halaman pilihan mapel dari dashboard */
-  kembaliKeMapel() {
-    document.getElementById('dashboardSection').classList.add('hidden');
-    document.getElementById('mapelSection').classList.remove('hidden');
   },
 
   /* Ambil daftar nama siswa unik dari riwayat */
@@ -277,9 +286,10 @@ const app = {
     selectSiswa.innerHTML = '<option value="">Semua Siswa</option>' +
       siswaUnik.map(nama => `<option value="${nama}">${nama}</option>`).join('');
 
-    // Tentukan filter: pakai yang disimpan di dropdown, atau siswa aktif jika belum ada pilihan
+    // Tentukan filter: pakai yang disimpan di dropdown, atau siswa aktif jika belum pernah memilih.
+    // String kosong berarti "Semua Siswa", jadi jangan pakai `||`.
     const disimpan = localStorage.getItem('slb_filter_siswa');
-    const filterNama = disimpan || this.siswa.nama;
+    const filterNama = disimpan !== null ? disimpan : this.siswa.nama;
     selectSiswa.value = filterNama;
 
     // Filter riwayat
@@ -339,25 +349,22 @@ const app = {
     this.renderDashboard();
   },
 
-  /* Ganti siswa aktif (untuk laptop bersama) */
-  gantiSiswa() {
-    document.getElementById('siswaSection').classList.remove('hidden');
-    document.getElementById('mapelSection').classList.add('hidden');
-    document.getElementById('dashboardSection').classList.add('hidden');
-    // Kosongkan form agar bisa diisi siswa baru
-    document.getElementById('namaSiswa').value = '';
-    document.getElementById('kelasSiswa').value = '';
-    this.siswa = null;
-  },
-
   /* Render grafik donat: nilai terbaru per mapel (siswa yang difilter) */
   renderChart(riwayat) {
+    // Chart.js dimuat dari CDN; jangan sampai dashboard error saat offline
+    if (typeof Chart === 'undefined') {
+      console.warn('[Dashboard] Chart.js tidak tersedia (offline/CDN gagal dimuat).');
+      return;
+    }
+
     const ctx = document.getElementById('nilaiChart').getContext('2d');
 
-    // Hasilkan nilai terbaru per mapel
+    // Hasilkan nilai terbaru per mapel.
+    // Data lama/impor GAS bisa berisi nama mapel lengkap, bukan id.
     const latest = {};
     riwayat.forEach(r => {
-      latest[r.mapel] = r; // timpa, yang terakhir ditangani di akhir array
+      const mapel = MAPEL_DATA.find(m => m.id === r.mapel || m.nama === r.mapel);
+      if (mapel) latest[mapel.id] = r; // timpa, yang terakhir ditangani di akhir array
     });
 
     // Urutkan sesuai MAPEL_DATA agar konsisten
@@ -473,9 +480,10 @@ const app = {
       return;
     }
 
-    // Isi data siswa ke rapor
+    // Isi data siswa ke rapor (kelas ikut data riwayat jika siswa difilter berbeda)
     document.getElementById('rNama').textContent = filterNama;
-    document.getElementById('rKelas').textContent = this.siswa.kelas || '-';
+    document.getElementById('rKelas').textContent =
+      (riwayatCetak[0] && riwayatCetak[0].kelas) || this.siswa.kelas || '-';
     document.getElementById('rTanggal').textContent = new Date().toLocaleDateString('id-ID', {
       day: 'numeric', month: 'long', year: 'numeric'
     });
@@ -506,7 +514,8 @@ const app = {
     document.getElementById('rPredikat').textContent = this.getPredikat(rata);
 
     // Tampilkan hanya halaman rapor, sembunyikan section lain, header & footer saat cetak
-    document.getElementById('siswaSection').classList.add('hidden');
+    document.getElementById('pilihKelasSection').classList.add('hidden');
+    document.getElementById('pilihSiswaSection').classList.add('hidden');
     document.getElementById('mapelSection').classList.add('hidden');
     document.getElementById('dashboardSection').classList.add('hidden');
     document.querySelector('header')?.classList.add('hidden');
@@ -521,9 +530,7 @@ const app = {
     document.getElementById('dashboardSection').classList.remove('hidden');
     document.querySelector('header')?.classList.remove('hidden');
     document.querySelector('footer')?.classList.remove('hidden');
-  },
-
-  /* Placeholder fitur (sudah diganti oleh lihatRiwayat di atas) */
+  }
 };
 
 /* Mulai aplikasi saat halaman dimuat */

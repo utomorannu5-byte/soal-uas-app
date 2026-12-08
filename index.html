@@ -252,7 +252,14 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./js/service-worker.js')
+        // Bersihkan SW lama ber-scope /js/ agar tidak menyajikan aset basi
+        navigator.serviceWorker.getRegistrations()
+          .then((registrations) => Promise.all(
+            registrations
+              .filter((reg) => new URL(reg.scope).pathname.endsWith('/js/'))
+              .map((reg) => reg.unregister())
+          ))
+          .then(() => navigator.serviceWorker.register('./service-worker.js'))
           .then((registration) => {
             console.log('[SW] Registered:', registration.scope);
           })

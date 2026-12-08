@@ -165,7 +165,7 @@
             🖨️ Cetak Hasil
           </button>
           <button class="btn-main-lagi flex-1 bg-orange-400 hover:bg-orange-500 text-white font-semibold py-3 rounded-lg transition shadow-md" id="btnMainLagi">
-            🔄 Kembali ke Pilihan Mode
+            🔄 Kembali ke Daftar Mapel
           </button>
         </div>
       </div>
@@ -178,7 +178,14 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./js/service-worker.js')
+        // Bersihkan SW lama ber-scope /js/ agar tidak menyajikan aset basi
+        navigator.serviceWorker.getRegistrations()
+          .then((registrations) => Promise.all(
+            registrations
+              .filter((reg) => new URL(reg.scope).pathname.endsWith('/js/'))
+              .map((reg) => reg.unregister())
+          ))
+          .then(() => navigator.serviceWorker.register('./service-worker.js'))
           .then((registration) => {
             console.log('[SW] Registered:', registration.scope);
           })

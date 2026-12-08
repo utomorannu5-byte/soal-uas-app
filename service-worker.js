@@ -3,7 +3,7 @@
    Service Worker untuk PWA (offline support)
    ========================================================= */
 
-const CACHE_NAME = 'slb-kuis-v2';
+const CACHE_NAME = 'slb-kuis-v3';
 
 // File shell yang harus di-cache selalu
 const SHELL_FILES = [
@@ -13,7 +13,7 @@ const SHELL_FILES = [
   './css/style.css',
   './js/app.js',
   './js/kuis.js',
-  './js/service-worker.js',
+  './service-worker.js',
   './manifest.json'
 ];
 
@@ -31,6 +31,9 @@ const ALL_FILES = [...SHELL_FILES, ...DATA_FILES];
 
 // Event: Install — cache semua file
 self.addEventListener('install', (event) => {
+  // Langsung aktifkan versi baru agar update tidak menunggu semua tab ditutup
+  self.skipWaiting();
+
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => {
@@ -51,7 +54,7 @@ self.addEventListener('activate', (event) => {
         cacheNames.filter((name) => name !== CACHE_NAME)
           .map((name) => caches.delete(name))
       );
-    })
+    }).then(() => self.clients.claim())
   );
 });
 
@@ -65,7 +68,8 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request)
+    // ignoreSearch agar kuis.html?mapel=... tetap terlayani saat offline
+    caches.match(event.request, { ignoreSearch: true })
       .then((cachedResponse) => {
         // Jika ada di cache, kembalikan dari cache
         if (cachedResponse) {

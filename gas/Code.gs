@@ -11,7 +11,7 @@
  * 6. Eksekusi sebagai: Me
  * 7. Akses untuk: Anyone (atau Only domain sekolah)
  * 8. Klik Deploy, salin URL Web App
- * 9. Paste URL ke variabel GAS_URL di js/kuis.js
+ * 9. Paste URL yang sama ke variabel GAS_URL di js/app.js dan js/kuis.js
  */
 
 const SHEET_NAME = 'RiwayatKuis';

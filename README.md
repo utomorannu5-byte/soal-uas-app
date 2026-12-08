@@ -11,7 +11,7 @@ Aplikasi berbasis **HTML / CSS / JavaScript statis** (tanpa framework berjalan d
 - **Mode Nonverbal**: Kuis dengan emoji/gambar + pilihan jawaban
 - **Sintesis Suara**: Feedback "Benar/Salah" melalui SpeechSynthesis API
 - **Penyimpanan Local**: Riwayat kuis disimpan di `localStorage` browser
-- **PWA / Offline**: Service Worker cache untuk penggunaan offline
+- **PWA / Offline**: Service Worker cache untuk halaman inti; aset CDN (Tailwind & Chart.js) masih membutuhkan internet
 
 ---
 
@@ -19,11 +19,11 @@ Aplikasi berbasis **HTML / CSS / JavaScript statis** (tanpa framework berjalan d
 
 | Fitur | Deskripsi |
 |-------|-----------|
-| **Pemilihan Mode** | Pilih mode Verbal atau Nonveral sebelum memulai kuis |
+| **Pemilihan Mode** | Pilih mode Verbal atau Nonverbal sebelum memulai kuis |
 | **Engine Kuis** | Navigasi soal dengan tombol Lanjut, Coba Lagi, dan lihat hasil |
 | **Rincian per-Soal** | Setiap soal menampilkan pertanyaan, jawaban siswa, dan jawaban benar |
-| **Dashboard Nilai** | Lihat riwayat kuis, grafik batang, dan rata-rata nilai per mata pelajaran |
-| **Cetak Rao** | Cetak rapor lengkap dengan info siswa, tabel nilai, dan tanda tangan |
+| **Dashboard Nilai** | Lihat riwayat kuis, grafik donat nilai terbaru, dan rata-rata nilai per mata pelajaran |
+| **Cetak Rapor** | Cetak rapor lengkap dengan info siswa, tabel nilai, dan tanda tangan |
 | **Service Worker** | Cache file statis untuk akses offline lebih cepat |
 | **Responsive Design** | Tampilan optimal di mobile (480px), tablet (768px), dan desktop |
 
@@ -33,22 +33,25 @@ Aplikasi berbasis **HTML / CSS / JavaScript statis** (tanpa framework berjalan d
 
 ```
 soal-uas-app/
-├── index.html          # Aplikasi shell (dashboard, input siswa, daftar mapel, cetak rapor)
+├── index.html          # Aplikasi shell (pilih kelas/siswa, daftar mapel, dashboard, cetak rapor)
 ├── kuis.html           # Halaman engine kuis (mode, soal, hasil)
+├── manifest.json       # PWA manifest
+├── service-worker.js   # PWA offline support (di root agar scope seluruh aplikasi)
 ├── js/
-│   ├── app.js          # Logika dashboard, cetak rapor, render kartu mapel
-│   ├── kuis.js         # Engine kuis, penyimpanan hasil, sintesis suara
-│   └── service-worker.js # PWA offline support
+│   ├── app.js          # Logika dashboard, cetak rapor, render kartu mapel, integrasi GAS
+│   └── kuis.js         # Engine kuis, penyimpanan hasil, sintesis suara, integrasi GAS
 ├── css/
-│   └── style.css       # Styling kunas + @media print
+│   └── style.css       # Styling kuis + @media print
 ├── data/
 │   ├── pai.json        # Soal PAI (verbal + nonverbal)
 │   ├── bahasa.json     # Soal Bahasa (verbal + nonverbal)
 │   ├── matematika.json # Soal Matematika (verbal + nonverbal)
 │   ├── ipa.json        # Soal IPA (verbal + nonverbal)
 │   ├── ipu.json        # Soal IPU (verbal + nonverbal)
-│   ├── sbk.json        # Soal SBK (verbal + nonverbal)
-│   └── manifest.json   # PWA manifest
+│   └── sbk.json        # Soal SBK (verbal + nonverbal)
+├── gas/
+│   └── Code.gs         # Backend Google Apps Script (Google Spreadsheet)
+├── AGENTS.md           # Panduan untuk agent/developer
 └── README.md           # Dokumentasi project (file ini)
 ```
 
@@ -77,6 +80,15 @@ npx http-server -p 5500
 
 ---
 
+## 🔗 Backend Google Apps Script (Opsional)
+
+- Kode backend ada di `gas/Code.gs` dan disimpan pada sheet `RiwayatKuis` di Google Spreadsheet.
+- Deploy sebagai **Web app** dengan akses **Anyone**, lalu salin URL Web App.
+- Tempel URL yang sama ke variabel `GAS_URL` di **`js/app.js` dan `js/kuis.js`** (keduanya diperlukan: GET untuk menarik nilai, POST untuk menyimpan).
+- Tanpa koneksi ke GAS, hasil kuis tetap disimpan di `localStorage` perangkat.
+
+---
+
 ## 🐛 Bug Fix yang Sudah Dilakukan
 
 | # | File | Masalah | Solusi |
@@ -84,7 +96,13 @@ npx http-server -p 5500
 | 1 | `js/app.js` | Rata-rata rapor menggunakan `riwayat.length` (semua siswa) alih-alih `riwayatCetak.length` (terfilter) | Digunakan `riwayatCetak.length` untuk perhitungan rata-rata dan total |
 | 2 | `js/kuis.js` | `ulangiSoal()` tidak mengurangi `this.benar` jika jawaban yang di-undo benar | Ditambahkan `if (last && last.benar) this.benar--;` |
 | 3 | `js/app.js` | Redundansi pengisian `rNama`/`rKelas` di `cetakRapor()` | Dihapus variabel duplikat, tersisa satu sumber kebenaran |
-| 4 | `js/service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Diubah menjadi `v2` agar cache selalu refresh |
+| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v3`) |
+| 5 | `js/app.js` | `gantiSiswa()` didefinisikan dua kali; versi terakhir mengakses elemen form yang sudah dihapus | Duplikat dihapus, tombol kembali ke pilihan kelas dan membersihkan `localStorage` |
+| 6 | `js/app.js` | Filter "Semua Siswa" tidak berfungsi karena string kosong dianggap falsy | Filter dibaca dengan pengecekan `!== null` |
+| 7 | `js/app.js` | Data impor GAS memakai nama mapel lengkap sehingga tidak muncul di grafik | Saat impor dan render grafik, nama mapel dipetakan ke id `MAPEL_DATA` |
+| 8 | `js/app.js` | Chart lama tidak di-`destroy()` saat reset | Chart dihancurkan sebelum state dikosongkan |
+| 9 | `service-worker.js` | Halaman `kuis.html?mapel=...` tidak cocok dengan cache dan update SW menunggu tab lama | Ditambahkan `ignoreSearch`, `skipWaiting()`, dan `clients.claim()` |
+| 10 | `service-worker.js` | SW didaftarkan dari `js/` sehingga scope hanya `/js/` dan halaman utama tidak pernah offline | Dipindahkan ke root, pendaftaran diperbarui, SW lama `/js/` di-unregister |
 
 ---
 
@@ -92,7 +110,7 @@ npx http-server -p 5500
 
 Proyek ini memperbaharui tampilan dengan **Tailwind CSS melalui CDN** tanpa perlu build step:
 
-- **`index.html`**: Header modern, form input kartu yang rapi, dashboard dengan grid 2 kolom, dan section cetak rapor yang formal
+- **`index.html`**: Header modern, pemilihan kelas/siswa berbentuk tombol kartu, dashboard dengan grid 2 kolom, dan section cetak rapor yang formal
 - **`kuis.html`**: Mode selection (Verbal/Nonverbal) dengan tombol besar, halaman soal dengan progress bar, dan hasil akhir dengan layout satu kolom vertikal
 - **`js/app.js`**: Kartu mata pelajaran di-generate pakai Tailwind (border hover, indikator warna)
 
