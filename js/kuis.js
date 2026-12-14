@@ -104,16 +104,6 @@ const kuis = {
   mulaiKuis(mode) {
     this.mode = mode;
     this.soal = mode === 'verbal' ? this.data.soalVerbal : this.data.soalNonverbal;
-    // Mapel yang punya "acak": true (mis. Berhitung) diacak urutannya setiap mulai
-    if (this.data.acak && Array.isArray(this.soal)) {
-      this.soal = this.soal.slice();
-      for (let i = this.soal.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = this.soal[i];
-        this.soal[i] = this.soal[j];
-        this.soal[j] = tmp;
-      }
-    }
     this.indeks = 0;
     this.benar = 0;
     this.percobaan = 1;
