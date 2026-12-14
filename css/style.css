@@ -88,6 +88,32 @@ body {
   font-size: 0.95rem;
 }
 
+/* Foto siswa di halaman pilih siswa */
+.foto-siswa {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  background: #fdf7e8;
+  border: 2px solid #e5e7eb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.siswa-btn:hover .foto-siswa {
+  border-color: #93c5fd;
+}
+
+/* Lingkaran pengganti foto bila siswa belum punya gambar */
+.foto-siswa.foto-kosong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  line-height: 1;
+  color: #9ca3af;
+}
+
 /* ---------- Form siswa ---------- */
 .input-group {
   margin-bottom: 16px;
@@ -1201,6 +1227,18 @@ body {
   margin-bottom: 20px;
 }
 
+/* Simbol +, −, =, dan ? di area soal */
+.baris-gambar .operator {
+  font-size: 62px;
+  font-weight: bold;
+  line-height: 1;
+  color: #e65100;
+}
+
+.baris-gambar .operator.tanya {
+  color: #1565c0;
+}
+
 .gambar-soal {
   font-size: 64px;
   line-height: 1;
@@ -1235,6 +1273,38 @@ body {
   font-weight: bold;
   color: #2e7d32;
 }
+
+/* Tema tambahan (hitung, jual beli, belanja); di atas .foto agar foto tetap putih */
+.gambar-soal.hitung { background: #fff3e0; border-color: #ffb74d; }
+.gambar-soal.jualbeli { background: #e8f5e9; border-color: #a5d6a7; }
+.gambar-soal.belanja { background: #fff3e0; border-color: #ffb74d; }
+
+/* Gambar asli di area soal (uang & barang belanja) */
+.gambar-soal.foto {
+  background: #ffffff;
+  border-color: #ffcc80;
+  padding: 10px;
+  gap: 6px;
+}
+
+.gambar-soal.foto img {
+  display: block;
+  max-width: 120px;
+  max-height: 110px;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.gambar-soal.foto .label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #e65100;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
 
 .pilihan-gambar {
   display: flex;
@@ -1277,6 +1347,17 @@ body {
   pointer-events: none;
   -webkit-user-drag: none;
   user-select: none;
+}
+
+/* Pilihan berupa gambar uang (bentuknya lanskap, butuh kotak lebih lebar) */
+.pilihan-gambar.pilihan-uang button {
+  min-width: 230px;
+  padding: 12px 14px;
+}
+
+.pilihan-gambar.pilihan-uang button img {
+  width: 200px;
+  height: 100px;
 }
 
 .pilihan-gambar button:hover:not(:disabled) {
@@ -1427,3 +1508,43 @@ body {
   .kartu-soal { box-shadow: none; border-radius: 0; }
 }
 
+/* ---------- Responsif soal gambar uang/barang ----------
+   Diletakkan paling akhir karena aturan dasar .gambar-soal.foto
+   ada di bagian bawah file; media query di atas akan kalah urutan. */
+@media (max-width: 768px) {
+  .baris-gambar { gap: 10px; }
+  .baris-gambar .operator { font-size: 44px; }
+  .gambar-soal.foto { padding: 8px; }
+  .gambar-soal.foto img { max-width: 92px; max-height: 84px; }
+  .gambar-soal.foto .label { font-size: 12px; }
+
+  .pilihan-gambar.pilihan-uang button {
+    min-width: 180px;
+    padding: 10px 12px;
+  }
+
+  .pilihan-gambar.pilihan-uang button img {
+    width: 150px;
+    height: 74px;
+  }
+}
+
+@media (max-width: 480px) {
+  .baris-gambar { gap: 8px; }
+  .baris-gambar .operator { font-size: 32px; }
+  .gambar-soal.foto { padding: 6px; }
+  .gambar-soal.foto img { max-width: 62px; max-height: 58px; }
+  .gambar-soal.foto .label { font-size: 10px; }
+
+  .pilihan-gambar.pilihan-uang { gap: 8px; }
+  .pilihan-gambar.pilihan-uang button {
+    min-width: 0;
+    flex: 1 1 90px;
+    padding: 8px 6px;
+  }
+
+  .pilihan-gambar.pilihan-uang button img {
+    width: 100%;
+    height: 54px;
+  }
+}

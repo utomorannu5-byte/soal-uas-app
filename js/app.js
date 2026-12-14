@@ -23,7 +23,7 @@ const MAPEL_DATA = [
   {
     id: 'matematika',
     nama: 'Berhitung',
-    deskripsi: 'Hitung Benda & Transaksi',
+    deskripsi: 'Uang & Belanja',
     warna: '#e65100',
     ikon: '🔢',
     file: 'data/matematika.json'

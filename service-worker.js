@@ -3,7 +3,7 @@
    Service Worker untuk PWA (offline support)
    ========================================================= */
 
-const CACHE_NAME = 'slb-kuis-v7';
+const CACHE_NAME = 'slb-kuis-v8';
 
 // File shell yang harus di-cache selalu
 const SHELL_FILES = [
@@ -43,7 +43,35 @@ const ASSET_FILES = [
   './assets/pai/salat/qiyam.webp',
   './assets/pai/salat/ruku.webp',
   './assets/pai/salat/sujud.webp',
-  './assets/pai/salat/duduk.webp'
+  './assets/pai/salat/duduk.webp',
+
+  // Gambar Berhitung: uang & barang belanja
+  './assets/matematika/uang/uang-1000.webp',
+  './assets/matematika/uang/uang-2000.webp',
+  './assets/matematika/uang/uang-5000.webp',
+  './assets/matematika/uang/uang-10000.webp',
+  './assets/matematika/uang/uang-20000.webp',
+  './assets/matematika/uang/uang-50000.webp',
+  './assets/matematika/uang/uang-100000.webp',
+  './assets/matematika/barang/beras.webp',
+  './assets/matematika/barang/minyak.webp',
+  './assets/matematika/barang/gula.webp',
+  './assets/matematika/barang/deterjen.webp',
+  './assets/matematika/barang/teh-celup.webp',
+  './assets/matematika/barang/kopi-kapal-api.webp',
+  './assets/matematika/barang/kopimix.webp',
+  './assets/matematika/barang/dancow.webp',
+  './assets/matematika/barang/lays.webp',
+  './assets/matematika/barang/mie-goreng.webp',
+  './assets/matematika/barang/mie-rebus.webp',
+
+  // Foto siswa di halaman pilih siswa
+  './assets/siswa/fauzan.webp',
+  './assets/siswa/gibran.webp',
+  './assets/siswa/ibad.webp',
+  './assets/siswa/rama.webp',
+  './assets/siswa/syafiq.webp',
+  './assets/siswa/syahna.webp'
 ];
 
 const ALL_FILES = [...SHELL_FILES, ...DATA_FILES, ...ASSET_FILES];

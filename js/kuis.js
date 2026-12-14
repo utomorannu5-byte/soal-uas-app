@@ -104,6 +104,16 @@ const kuis = {
   mulaiKuis(mode) {
     this.mode = mode;
     this.soal = mode === 'verbal' ? this.data.soalVerbal : this.data.soalNonverbal;
+    // Mapel yang punya "acak": true (mis. Berhitung) diacak urutannya setiap mulai
+    if (this.data.acak && Array.isArray(this.soal)) {
+      this.soal = this.soal.slice();
+      for (let i = this.soal.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = this.soal[i];
+        this.soal[i] = this.soal[j];
+        this.soal[j] = tmp;
+      }
+    }
     this.indeks = 0;
     this.benar = 0;
     this.percobaan = 1;
@@ -157,6 +167,8 @@ const kuis = {
       jam: '⏰ Tema: Jam & Waktu',
       jualbeli: '🛒 Tema: Jual Beli',
       hitung: '🔢 Tema: Hitung Benda',
+      uang: '💵 Tema: Mengenal Uang',
+      belanja: '🛒 Tema: Belanja Barang',
       tumbuhan: '🌱 Tema: Tumbuhan',
       waktu: '⏰ Tema: Waktu & Hujan',
       warna: '🎨 Tema: Warna',
@@ -232,7 +244,31 @@ const kuis = {
         if (data.tema === 'warna') g.classList.add('seni');
         if (data.tema === 'lipat') g.classList.add('seni');
         if (data.tema === 'alat') g.classList.add('seni');
+        if (data.tema === 'hitung') g.classList.add('hitung');
+        if (data.tema === 'jualbeli') g.classList.add('jualbeli');
+        if (data.tema === 'uang') g.classList.add('uang');
+        if (data.tema === 'belanja') g.classList.add('belanja');
         g.textContent = item.emoji;
+        baris.appendChild(g);
+      } else if (item.gambar) {
+        // Gambar asli di area soal (uang / barang belanja), boleh punya label harga
+        const g = document.createElement('div');
+        g.className = 'gambar-soal foto';
+        if (data.tema === 'uang') g.classList.add('uang');
+        if (data.tema === 'belanja') g.classList.add('belanja');
+        const img = document.createElement('img');
+        img.src = item.gambar;
+        img.alt = item.label ? 'Gambar ' + item.label : 'Gambar soal';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.draggable = false;
+        g.appendChild(img);
+        if (item.label) {
+          const label = document.createElement('div');
+          label.className = 'label';
+          label.textContent = item.label;
+          g.appendChild(label);
+        }
         baris.appendChild(g);
       } else if (item.uang) {
         const g = document.createElement('div');
@@ -247,16 +283,12 @@ const kuis = {
         baris.appendChild(g);
       } else if (item.op) {
         const g = document.createElement('div');
-        g.style.fontSize = '62px';
-        g.style.fontWeight = 'bold';
-        g.style.color = '#e65100';
+        g.className = 'operator';
         g.textContent = item.op;
         baris.appendChild(g);
       } else if (item.tanya) {
         const g = document.createElement('div');
-        g.style.fontSize = '62px';
-        g.style.fontWeight = 'bold';
-        g.style.color = '#1565c0';
+        g.className = 'operator tanya';
         g.textContent = '?';
         baris.appendChild(g);
       }
@@ -265,6 +297,10 @@ const kuis = {
 
     const pilih = document.createElement('div');
     pilih.className = 'pilihan-gambar';
+    // Pilihan berupa gambar uang butuh kotak lebih lebar (bentuk uang lanskap)
+    if (data.pilihan.some(function(p) { return p.gambar && p.gambar.indexOf('/uang/') !== -1; })) {
+      pilih.classList.add('pilihan-uang');
+    }
     data.pilihan.forEach(function(p) {
       const btn = document.createElement('button');
       if (p.gambar) {

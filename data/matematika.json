@@ -1,7 +1,8 @@
 {
   "mataPelajaran": "Berhitung",
-  "deskripsi": "Hitung Benda & Transaksi",
+  "deskripsi": "Uang & Belanja",
   "warna": "#e65100",
+  "acak": true,
   "soalVerbal": [
     {
       "tema": "hitung",
@@ -126,83 +127,153 @@
   ],
   "soalNonverbal": [
     {
-      "tema": "hitung",
-      "prompt": "2 apel + 1 apel = ?",
-      "baris": [ { "emoji": "🍎🍎" }, { "op": "+" }, { "emoji": "🍎" }, { "op": "=" }, { "tanya": true } ],
+      "tema": "uang",
+      "prompt": "Berapa nilai uang ini?",
+      "baris": [ { "gambar": "assets/matematika/uang/uang-1000.webp" } ],
       "pilihan": [
-        { "isi": "🍎🍎", "sub": "2", "benar": false },
-        { "isi": "🍎🍎🍎", "sub": "3", "benar": true },
-        { "isi": "🍎🍎🍎🍎", "sub": "4", "benar": false }
+        { "isi": "💵", "sub": "Rp1.000", "benar": true },
+        { "isi": "💵", "sub": "Rp10.000", "benar": false },
+        { "isi": "💵", "sub": "Rp100.000", "benar": false }
       ]
     },
     {
-      "tema": "hitung",
-      "prompt": "4 bola − 1 bola = ?",
-      "baris": [ { "emoji": "⚽⚽⚽⚽" }, { "op": "−" }, { "emoji": "⚽" }, { "op": "=" }, { "tanya": true } ],
+      "tema": "uang",
+      "prompt": "Berapa nilai uang ini?",
+      "baris": [ { "gambar": "assets/matematika/uang/uang-5000.webp" } ],
       "pilihan": [
-        { "isi": "⚽⚽", "sub": "2", "benar": false },
-        { "isi": "⚽⚽⚽", "sub": "3", "benar": true },
-        { "isi": "⚽⚽⚽⚽", "sub": "4", "benar": false }
+        { "isi": "💵", "sub": "Rp50.000", "benar": false },
+        { "isi": "💵", "sub": "Rp5.000", "benar": true },
+        { "isi": "💵", "sub": "Rp20.000", "benar": false }
       ]
     },
     {
-      "tema": "hitung",
-      "prompt": "3 pensil + 2 pensil = ?",
-      "baris": [ { "emoji": "✏️✏️✏️" }, { "op": "+" }, { "emoji": "✏️✏️" }, { "op": "=" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "✏️✏️✏️✏️", "sub": "4", "benar": false },
-        { "isi": "✏️✏️✏️✏️✏️", "sub": "5", "benar": true },
-        { "isi": "✏️✏️✏️✏️✏️✏️", "sub": "6", "benar": false }
-      ]
-    },
-    {
-      "tema": "hitung",
-      "prompt": "5 permen − 2 permen = ?",
-      "baris": [ { "emoji": "🍬🍬🍬🍬🍬" }, { "op": "−" }, { "emoji": "🍬🍬" }, { "op": "=" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🍬🍬", "sub": "2", "benar": false },
-        { "isi": "🍬🍬🍬", "sub": "3", "benar": true },
-        { "isi": "🍬🍬🍬🍬", "sub": "4", "benar": false }
-      ]
-    },
-    {
-      "tema": "jualbeli",
-      "prompt": "Rp1.000 + Rp2.000 = ?",
-      "baris": [ { "uang": "Rp1.000" }, { "op": "+" }, { "uang": "Rp2.000" }, { "op": "=" }, { "tanya": true } ],
+      "tema": "uang",
+      "prompt": "Berapa nilai uang ini?",
+      "baris": [ { "gambar": "assets/matematika/uang/uang-20000.webp" } ],
       "pilihan": [
         { "isi": "💵", "sub": "Rp2.000", "benar": false },
-        { "isi": "💵", "sub": "Rp3.000", "benar": true },
-        { "isi": "💵", "sub": "Rp4.000", "benar": false }
+        { "isi": "💵", "sub": "Rp50.000", "benar": false },
+        { "isi": "💵", "sub": "Rp20.000", "benar": true }
       ]
     },
     {
-      "tema": "jualbeli",
-      "prompt": "Rp5.000 + Rp5.000 = ?",
-      "baris": [ { "uang": "Rp5.000" }, { "op": "+" }, { "uang": "Rp5.000" }, { "op": "=" }, { "tanya": true } ],
+      "tema": "uang",
+      "prompt": "Mana gambar uang ini?",
+      "baris": [ { "uang": "Rp10.000" } ],
+      "pilihan": [
+        { "gambar": "assets/matematika/uang/uang-1000.webp", "sub": "A", "benar": false },
+        { "gambar": "assets/matematika/uang/uang-10000.webp", "sub": "B", "benar": true },
+        { "gambar": "assets/matematika/uang/uang-100000.webp", "sub": "C", "benar": false }
+      ]
+    },
+    {
+      "tema": "uang",
+      "prompt": "Mana gambar uang ini?",
+      "baris": [ { "uang": "Rp50.000" } ],
+      "pilihan": [
+        { "gambar": "assets/matematika/uang/uang-50000.webp", "sub": "A", "benar": true },
+        { "gambar": "assets/matematika/uang/uang-2000.webp", "sub": "B", "benar": false },
+        { "gambar": "assets/matematika/uang/uang-100000.webp", "sub": "C", "benar": false }
+      ]
+    },
+    {
+      "tema": "uang",
+      "prompt": "Uang mana yang nilainya paling besar?",
+      "baris": [  ],
+      "pilihan": [
+        { "gambar": "assets/matematika/uang/uang-20000.webp", "sub": "A", "benar": false },
+        { "gambar": "assets/matematika/uang/uang-50000.webp", "sub": "B", "benar": false },
+        { "gambar": "assets/matematika/uang/uang-100000.webp", "sub": "C", "benar": true }
+      ]
+    },
+    {
+      "tema": "uang",
+      "prompt": "Berapa jumlah uang ini?",
+      "baris": [ { "gambar": "assets/matematika/uang/uang-5000.webp" }, { "op": "+" }, { "gambar": "assets/matematika/uang/uang-5000.webp" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp10.000", "benar": true },
+        { "isi": "💵", "sub": "Rp5.000", "benar": false },
+        { "isi": "💵", "sub": "Rp20.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "uang",
+      "prompt": "Berapa jumlah uang ini?",
+      "baris": [ { "gambar": "assets/matematika/uang/uang-10000.webp" }, { "op": "+" }, { "gambar": "assets/matematika/uang/uang-20000.webp" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp20.000", "benar": false },
+        { "isi": "💵", "sub": "Rp40.000", "benar": false },
+        { "isi": "💵", "sub": "Rp30.000", "benar": true }
+      ]
+    },
+    {
+      "tema": "uang",
+      "prompt": "Berapa hasil pengurangan uang ini?",
+      "baris": [ { "gambar": "assets/matematika/uang/uang-50000.webp" }, { "op": "−" }, { "gambar": "assets/matematika/uang/uang-20000.webp" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp30.000", "benar": true },
+        { "isi": "💵", "sub": "Rp20.000", "benar": false },
+        { "isi": "💵", "sub": "Rp40.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "belanja",
+      "prompt": "Berapa total harga barang ini?",
+      "baris": [ { "gambar": "assets/matematika/barang/beras.webp", "label": "Rp50.000" }, { "op": "+" }, { "gambar": "assets/matematika/barang/minyak.webp", "label": "Rp20.000" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp60.000", "benar": false },
+        { "isi": "💵", "sub": "Rp70.000", "benar": true },
+        { "isi": "💵", "sub": "Rp80.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "belanja",
+      "prompt": "Berapa total harga barang ini?",
+      "baris": [ { "gambar": "assets/matematika/barang/gula.webp", "label": "Rp10.000" }, { "op": "+" }, { "gambar": "assets/matematika/barang/teh-celup.webp", "label": "Rp10.000" }, { "op": "=" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp20.000", "benar": true },
+        { "isi": "💵", "sub": "Rp10.000", "benar": false },
+        { "isi": "💵", "sub": "Rp30.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "belanja",
+      "prompt": "Beli deterjen Rp10.000, dibayar Rp20.000. Berapa kembaliannya?",
+      "baris": [ { "gambar": "assets/matematika/barang/deterjen.webp", "label": "Rp10.000" }, { "gambar": "assets/matematika/uang/uang-20000.webp", "label": "Dibayar" }, { "tanya": true } ],
       "pilihan": [
         { "isi": "💵", "sub": "Rp5.000", "benar": false },
         { "isi": "💵", "sub": "Rp10.000", "benar": true },
-        { "isi": "💵", "sub": "Rp15.000", "benar": false }
+        { "isi": "💵", "sub": "Rp20.000", "benar": false }
       ]
     },
     {
-      "tema": "jualbeli",
-      "prompt": "Rp10.000 − Rp3.000 = ?",
-      "baris": [ { "uang": "Rp10.000" }, { "op": "−" }, { "uang": "Rp3.000" }, { "op": "=" }, { "tanya": true } ],
+      "tema": "belanja",
+      "prompt": "Beli mi goreng Rp3.000 dan Lay's Rp10.000, dibayar Rp20.000. Berapa kembaliannya?",
+      "baris": [ { "gambar": "assets/matematika/barang/mie-goreng.webp", "label": "Rp3.000" }, { "gambar": "assets/matematika/barang/lays.webp", "label": "Rp10.000" }, { "gambar": "assets/matematika/uang/uang-20000.webp", "label": "Dibayar" }, { "tanya": true } ],
       "pilihan": [
         { "isi": "💵", "sub": "Rp5.000", "benar": false },
-        { "isi": "💵", "sub": "Rp7.000", "benar": true },
-        { "isi": "💵", "sub": "Rp8.000", "benar": false }
+        { "isi": "💵", "sub": "Rp10.000", "benar": false },
+        { "isi": "💵", "sub": "Rp7.000", "benar": true }
       ]
     },
     {
-      "tema": "jualbeli",
-      "prompt": "Beli roti Rp3.000, bayar Rp5.000. Kembalian?",
-      "baris": [ { "emoji": "🍞" }, { "uang": "Rp3.000" }, { "emoji": "💰" }, { "tanya": true } ],
+      "tema": "belanja",
+      "prompt": "Uangmu Rp10.000. Mau beli Dancow Rp15.000. Bagaimana?",
+      "baris": [ { "gambar": "assets/matematika/barang/dancow.webp", "label": "Rp15.000" }, { "gambar": "assets/matematika/uang/uang-10000.webp", "label": "Uangmu" } ],
       "pilihan": [
-        { "isi": "💵", "sub": "Rp1.000", "benar": false },
-        { "isi": "💵", "sub": "Rp2.000", "benar": true },
-        { "isi": "💵", "sub": "Rp3.000", "benar": false }
+        { "isi": "😢", "sub": "Uangnya kurang Rp5.000", "benar": true },
+        { "isi": "✅", "sub": "Uangnya cukup", "benar": false },
+        { "isi": "🎉", "sub": "Uangnya lebih Rp5.000", "benar": false }
+      ]
+    },
+    {
+      "tema": "belanja",
+      "prompt": "Beli mi rebus Rp3.000 dan kopi Rp2.000, dibayar Rp10.000. Berapa kembaliannya?",
+      "baris": [ { "gambar": "assets/matematika/barang/mie-rebus.webp", "label": "Rp3.000" }, { "gambar": "assets/matematika/barang/kopi-kapal-api.webp", "label": "Rp2.000" }, { "gambar": "assets/matematika/uang/uang-10000.webp", "label": "Dibayar" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "💵", "sub": "Rp3.000", "benar": false },
+        { "isi": "💵", "sub": "Rp5.000", "benar": true },
+        { "isi": "💵", "sub": "Rp10.000", "benar": false }
       ]
     }
   ]

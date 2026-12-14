@@ -27,6 +27,7 @@ Aplikasi berbasis **HTML / CSS / JavaScript statis** (tanpa framework berjalan d
 | **Cetak Rapor** | Cetak rapor lengkap dengan info siswa, tabel nilai, dan tanda tangan |
 | **Service Worker** | Cache file statis untuk akses offline lebih cepat |
 | **Responsive Design** | Tampilan optimal di mobile (480px), tablet (768px), dan desktop |
+| **Foto Siswa** | Kartu "Silakan pilih siswa" menampilkan foto sesuai nama (Akbar, Marsya, Bilal, Haidar masih memakai ikon) |
 
 ---
 
@@ -43,6 +44,10 @@ soal-uas-app/
 │   └── kuis.js         # Engine kuis, penyimpanan hasil, sintesis suara, integrasi GAS
 ├── css/
 │   └── style.css       # Styling kuis + @media print
+├── assets/
+│   ├── siswa/          # Foto siswa untuk halaman pilih siswa (WebP)
+│   ├── matematika/     # Gambar uang & barang untuk soal Berhitung (WebP)
+│   └── pai/            # Gambar huruf hijaiah & gerakan salat (WebP)
 ├── data/
 │   ├── pai.json        # Soal PAI (verbal + nonverbal gambar hijaiah & gerakan salat)
 │   ├── bahasa.json     # Soal Bahasa (verbal + nonverbal)
@@ -99,7 +104,7 @@ npx http-server -p 5500
 | 1 | `js/app.js` | Rata-rata rapor menggunakan `riwayat.length` (semua siswa) alih-alih `riwayatCetak.length` (terfilter) | Digunakan `riwayatCetak.length` untuk perhitungan rata-rata dan total |
 | 2 | `js/kuis.js` | Tombol Lanjut/Coba Lagi membuat siswa bisa melewati soal yang belum benar dan nilai tidak mencerminkan percobaan | Soal wajib benar, lanjut otomatis setelah 2 detik, poin per percobaan 100/95/90/…/70 |
 | 3 | `js/app.js` | Redundansi pengisian `rNama`/`rKelas` di `cetakRapor()` | Dihapus variabel duplikat, tersisa satu sumber kebenaran |
-| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v7`) |
+| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v8`) |
 | 5 | `js/app.js` | `gantiSiswa()` didefinisikan dua kali; versi terakhir mengakses elemen form yang sudah dihapus | Duplikat dihapus, tombol kembali ke pilihan kelas dan membersihkan `localStorage` |
 | 6 | `js/app.js` | Filter "Semua Siswa" tidak berfungsi karena string kosong dianggap falsy | Filter dibaca dengan pengecekan `!== null` |
 | 7 | `js/app.js` | Data impor GAS memakai nama mapel lengkap sehingga tidak muncul di grafik | Saat impor dan render grafik, nama mapel dipetakan ke id `MAPEL_DATA` |
@@ -131,10 +136,37 @@ Mata pelajaran **Pendidikan Agama Islam** kini punya 15 soal nonverbal berbasis 
 
 - Format soal: teks pertanyaan (mis. “Manakah gambar huruf Jim?”) + 4 tombol gambar.
 - Gambar disimpan di `assets/pai/hijaiyah/` dan `assets/pai/salat/` format **WebP** ukuran 400×400 px.
-- Ukuran total aset ~80 KB; dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v7`) untuk akses offline.
+- Ukuran total aset ~80 KB; dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v8`) untuk akses offline.
 - Sumber gambar: Wikimedia Commons (Public domain & CC BY-SA 3.0), lihat `assets/pai/KREDIT.md`.
 - Engine kuis (`js/kuis.js`) mendeteksi field `gambar` pada pilihan dan merender `<img>`.
 - Soal adab lama dihapus agar total tetap 15 soal.
+
+## 🧒 Foto Siswa di Halaman Pilih Siswa
+
+Halaman "Silakan pilih siswa" menampilkan foto bulat untuk siswa yang sudah punya berkas gambar.
+
+- Berkas disimpan di `assets/siswa/` dengan nama huruf kecil sesuai nama siswa: `fauzan.webp`, `gibran.webp`, `ibad.webp`, `rama.webp`, `syafiq.webp`, `syahna.webp`.
+- Foto dipotong melingkar lewat CSS `.foto-siswa` (`object-fit: cover`), jadi rasio gambar asli tidak perlu diubah.
+- Siswa yang belum punya foto (**Akbar, Marsya, Bilal, Haidar**) memakai lingkaran abu-abu berisi ikon lewat class `.foto-siswa.foto-kosong`.
+- Menambah foto cukup: taruh file di `assets/siswa/`, ganti `<span class="foto-siswa foto-kosong">` menjadi `<img src="assets/siswa/<nama>.webp" ...>`, lalu tambahkan path-nya ke `ASSET_FILES` di `service-worker.js` dan bump `CACHE_NAME`.
+
+---
+
+## 💵 Soal Berhitung Nonverbal Berbasis Gambar (v8)
+
+Mata pelajaran **Berhitung** kini punya 15 soal nonverbal bertema uang & belanja:
+
+| Tema | Jumlah | Deskripsi |
+|---|---:|---|
+| **Mengenal Uang** | 9 | Nilai pecahan Rp1.000–Rp100.000, memilih gambar uang, menjumlah/mengurangi nilai uang |
+| **Belanja Barang** | 6 | Total harga barang, kembalian, dan uang yang kurang |
+
+- 7 gambar uang asli (bertanda SPESIMEN) + 11 gambar barang (beras, minyak, gula, deterjen, teh, kopi, kopimix, Dancow, Lay's, mi goreng, mi rebus).
+- Gambar disimpan di `assets/matematika/uang/` dan `assets/matematika/barang/` format **WebP** (±370 KB total, dari 8 MB PNG asli).
+- Harga barang: beras Rp50.000, minyak Rp20.000, gula/teh/deterjen/Lay's Rp10.000, Dancow Rp15.000, mi Rp3.000, kopi Rp2.000.
+- `data/matematika.json` memakai `"acak": true`, jadi urutan soal diacak setiap kuis dimulai (PAI tetap urut).
+- Engine mendukung `{ "gambar", "label" }` di `baris` untuk menampilkan gambar barang beserta label harga.
+- Gambar `gula.png` asli berlatar kotak-kotak; latarnya dibersihkan menjadi putih saat dikonversi.
 
 ---
 
