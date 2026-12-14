@@ -1171,6 +1171,26 @@ body {
   margin-bottom: 20px;
 }
 
+/* Kata yang harus dilengkapi (soal huruf hilang) */
+.kata-soal {
+  font-size: 2.4rem;
+  font-weight: bold;
+  letter-spacing: 10px;
+  text-align: center;
+  color: #1565c0;
+  margin-top: 6px;
+}
+
+/* Kata acak pada soal menyusun kalimat */
+.kata-acak {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #1565c0;
+  margin-top: 6px;
+}
+
 .pertanyaan-kuis {
   font-size: 1.25rem;
   font-weight: bold;
@@ -1278,6 +1298,7 @@ body {
 .gambar-soal.hitung { background: #fff3e0; border-color: #ffb74d; }
 .gambar-soal.jualbeli { background: #e8f5e9; border-color: #a5d6a7; }
 .gambar-soal.belanja { background: #fff3e0; border-color: #ffb74d; }
+.gambar-soal.hurufawal { background: #e3f2fd; border-color: #90caf9; font-size: 84px; }
 
 /* Gambar asli di area soal (uang & barang belanja) */
 .gambar-soal.foto {
@@ -1358,6 +1379,19 @@ body {
 .pilihan-gambar.pilihan-uang button img {
   width: 200px;
   height: 100px;
+}
+
+/* Pilihan berisi deretan emoji (urutan gambar) */
+.pilihan-gambar.pilihan-urutan button {
+  font-size: 30px;
+  min-width: 0;
+  flex: 1 1 190px;
+  padding: 16px 12px;
+  white-space: nowrap;
+}
+
+.pilihan-gambar.pilihan-urutan button .sub {
+  font-size: 15px;
 }
 
 .pilihan-gambar button:hover:not(:disabled) {
@@ -1518,6 +1552,16 @@ body {
   .gambar-soal.foto img { max-width: 92px; max-height: 84px; }
   .gambar-soal.foto .label { font-size: 12px; }
 
+  .kata-soal { font-size: 2rem; letter-spacing: 8px; }
+  .kata-acak { font-size: 1.15rem; }
+  .gambar-soal.hurufawal { font-size: 68px; }
+
+  .pilihan-gambar.pilihan-urutan button {
+    font-size: 24px;
+    flex: 1 1 150px;
+    padding: 12px 10px;
+  }
+
   .pilihan-gambar.pilihan-uang button {
     min-width: 180px;
     padding: 10px 12px;
@@ -1535,6 +1579,16 @@ body {
   .gambar-soal.foto { padding: 6px; }
   .gambar-soal.foto img { max-width: 62px; max-height: 58px; }
   .gambar-soal.foto .label { font-size: 10px; }
+
+  .kata-soal { font-size: 1.8rem; letter-spacing: 6px; }
+  .kata-acak { font-size: 1.05rem; }
+  .gambar-soal.hurufawal { font-size: 56px; }
+
+  .pilihan-gambar.pilihan-urutan button {
+    font-size: 20px;
+    flex: 1 1 100%;
+    padding: 12px 8px;
+  }
 
   .pilihan-gambar.pilihan-uang { gap: 8px; }
   .pilihan-gambar.pilihan-uang button {

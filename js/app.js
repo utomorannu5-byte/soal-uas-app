@@ -15,7 +15,7 @@ const MAPEL_DATA = [
   {
     id: 'bahasa',
     nama: 'Berbahasa',
-    deskripsi: 'Jam & Waktu, Transaksi Jual Beli',
+    deskripsi: 'Huruf & Menyusun Kalimat',
     warna: '#1565c0',
     ikon: '📖',
     file: 'data/bahasa.json'

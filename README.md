@@ -50,7 +50,7 @@ soal-uas-app/
 │   └── pai/            # Gambar huruf hijaiah & gerakan salat (WebP)
 ├── data/
 │   ├── pai.json        # Soal PAI (verbal + nonverbal gambar hijaiah & gerakan salat)
-│   ├── bahasa.json     # Soal Bahasa (verbal + nonverbal)
+│   ├── bahasa.json     # Soal Bahasa (huruf hilang, susun kalimat, huruf awal, urutan gambar)
 │   ├── matematika.json # Soal Matematika (verbal + nonverbal)
 │   ├── ipa.json        # Soal IPA (verbal + nonverbal)
 │   ├── ipu.json        # Soal IPU (verbal + nonverbal)
@@ -104,7 +104,7 @@ npx http-server -p 5500
 | 1 | `js/app.js` | Rata-rata rapor menggunakan `riwayat.length` (semua siswa) alih-alih `riwayatCetak.length` (terfilter) | Digunakan `riwayatCetak.length` untuk perhitungan rata-rata dan total |
 | 2 | `js/kuis.js` | Tombol Lanjut/Coba Lagi membuat siswa bisa melewati soal yang belum benar dan nilai tidak mencerminkan percobaan | Soal wajib benar, lanjut otomatis setelah 2 detik, poin per percobaan 100/95/90/…/70 |
 | 3 | `js/app.js` | Redundansi pengisian `rNama`/`rKelas` di `cetakRapor()` | Dihapus variabel duplikat, tersisa satu sumber kebenaran |
-| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v9`) |
+| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v10`) |
 | 5 | `js/app.js` | `gantiSiswa()` didefinisikan dua kali; versi terakhir mengakses elemen form yang sudah dihapus | Duplikat dihapus, tombol kembali ke pilihan kelas dan membersihkan `localStorage` |
 | 6 | `js/app.js` | Filter "Semua Siswa" tidak berfungsi karena string kosong dianggap falsy | Filter dibaca dengan pengecekan `!== null` |
 | 7 | `js/app.js` | Data impor GAS memakai nama mapel lengkap sehingga tidak muncul di grafik | Saat impor dan render grafik, nama mapel dipetakan ke id `MAPEL_DATA` |
@@ -136,7 +136,7 @@ Mata pelajaran **Pendidikan Agama Islam** kini punya 15 soal nonverbal berbasis 
 
 - Format soal: teks pertanyaan (mis. “Manakah gambar huruf Jim?”) + 4 tombol gambar.
 - Gambar disimpan di `assets/pai/hijaiyah/` dan `assets/pai/salat/` format **WebP** ukuran 400×400 px.
-- Ukuran total aset ~80 KB; dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v9`) untuk akses offline.
+- Ukuran total aset ~80 KB; dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v10`) untuk akses offline.
 - Sumber gambar: Wikimedia Commons (Public domain & CC BY-SA 3.0), lihat `assets/pai/KREDIT.md`.
 - Engine kuis (`js/kuis.js`) mendeteksi field `gambar` pada pilihan dan merender `<img>`.
 - Soal adab lama dihapus agar total tetap 15 soal.
@@ -167,6 +167,25 @@ Mata pelajaran **Berhitung** kini punya 15 soal nonverbal bertema uang & belanja
 - Urutan soal **tetap**: mengenal uang → menghitung nilai uang → belanja barang (tidak diacak).
 - Engine mendukung `{ "gambar", "label" }` di `baris` untuk menampilkan gambar barang beserta label harga.
 - Gambar `gula.png` asli berlatar kotak-kotak; latarnya dibersihkan menjadi putih saat dikonversi.
+
+---
+
+## 🔤 Soal Bahasa (Huruf & Menyusun Kalimat)
+
+Mapel **Berbahasa** berisi 15 soal verbal + 15 soal nonverbal yang benar-benar menguji bahasa (bukan hitung-hitungan).
+
+| Mode | Jenis | Jumlah | Contoh |
+|---|---|---:|---|
+| Verbal | Huruf hilang | 8 | `B▢KU` → pilih **U** |
+| Verbal | Susun kalimat (3 kata) | 7 | `susu · minum · Adik` → **Adik minum susu.** |
+| Nonverbal | Huruf awal gambar | 10 | 🍌 → pilih **P** (Pisang) |
+| Nonverbal | Urutan gambar | 5 | 🌱 → 🌿 → 🌳 |
+
+- Setiap jenis dibagi topik **umum** dan **mata uang** (uang, beli, bayar, roti, dompet, belanja, toko, koin, menabung).
+- Soal verbal memakai kata/kalimat sederhana 3 kata; tampilan kata dilengkapi kotak `▢` atau kata acak yang dicetak besar.
+- Mode nonverbal hanya memakai emoji, tanpa aset gambar baru.
+- Pilihan huruf tampil sebagai huruf besar saja; pilihan urutan memakai deretan emoji + panah dengan label A/B/C.
+- Urutan soal tetap: huruf → kalimat (verbal), huruf awal → urutan (nonverbal).
 
 ---
 

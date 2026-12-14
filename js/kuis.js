@@ -159,6 +159,10 @@ const kuis = {
       hitung: '🔢 Tema: Hitung Benda',
       uang: '💵 Tema: Mengenal Uang',
       belanja: '🛒 Tema: Belanja Barang',
+      huruf: '🔤 Tema: Huruf Hilang',
+      kalimat: '🧩 Tema: Susun Kalimat',
+      hurufawal: '🔤 Tema: Huruf Awal',
+      urutan: '🧩 Tema: Urutan Gambar',
       tumbuhan: '🌱 Tema: Tumbuhan',
       waktu: '⏰ Tema: Waktu & Hujan',
       warna: '🎨 Tema: Warna',
@@ -238,6 +242,7 @@ const kuis = {
         if (data.tema === 'jualbeli') g.classList.add('jualbeli');
         if (data.tema === 'uang') g.classList.add('uang');
         if (data.tema === 'belanja') g.classList.add('belanja');
+        if (data.tema === 'hurufawal') g.classList.add('hurufawal');
         g.textContent = item.emoji;
         baris.appendChild(g);
       } else if (item.gambar) {
@@ -291,6 +296,10 @@ const kuis = {
     if (data.pilihan.some(function(p) { return p.gambar && p.gambar.indexOf('/uang/') !== -1; })) {
       pilih.classList.add('pilihan-uang');
     }
+    // Pilihan berisi deretan emoji (urutan gambar) butuh huruf lebih kecil
+    if (data.tema === 'urutan') {
+      pilih.classList.add('pilihan-urutan');
+    }
     data.pilihan.forEach(function(p) {
       const btn = document.createElement('button');
       if (p.gambar) {
@@ -308,10 +317,13 @@ const kuis = {
         if (data.tema === 'hijaiyah') ikon.style.fontSize = '90px';
         btn.appendChild(ikon);
       }
-      const sub = document.createElement('span');
-      sub.className = 'sub';
-      sub.textContent = p.sub;
-      btn.appendChild(sub);
+      // Sub-label hanya dibuat bila ada (pilihan huruf cukup tampil huruf besar)
+      if (p.sub !== undefined && p.sub !== null && p.sub !== '') {
+        const sub = document.createElement('span');
+        sub.className = 'sub';
+        sub.textContent = p.sub;
+        btn.appendChild(sub);
+      }
       btn.onclick = function() { kuis.pilihJawaban(btn, p.benar); };
       pilih.appendChild(btn);
     });
@@ -357,9 +369,9 @@ const kuis = {
       jawabanBenarTeks = correctOpt ? correctOpt.teks.replace(/<[^>]+>/g, '').trim() : '';
     } else {
       const subEl = tombol.querySelector('.sub');
-      jawabanSiswaTeks = subEl ? subEl.textContent.trim() : '';
+      jawabanSiswaTeks = subEl ? subEl.textContent.trim() : tombol.textContent.trim();
       const correctOpt = data.pilihan.find(p => p.benar);
-      jawabanBenarTeks = correctOpt ? correctOpt.sub.trim() : '';
+      jawabanBenarTeks = correctOpt ? (correctOpt.sub || correctOpt.isi || '').trim() : '';
     }
 
     if (isBenar) {
@@ -428,7 +440,12 @@ const kuis = {
           }
         } else {
           const sub = b.querySelector('.sub');
-          if (sub && sub.textContent === p.sub) b.classList.add('benar');
+          if (sub) {
+            if (sub.textContent === p.sub) b.classList.add('benar');
+          } else if (b.textContent.trim() === p.isi) {
+            // Pilihan huruf tanpa sub-label
+            b.classList.add('benar');
+          }
         }
       });
     });
