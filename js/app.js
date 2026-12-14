@@ -62,21 +62,20 @@ const app = {
   init() {
     this.renderMapel();
     this.bindEvents();
-    this.loadSiswa();
     this.fetchFromGAS();
+    // Selalu mulai dari halaman sambutan "Pilih Kelas".
+    // Siswa sebelumnya tidak dipulihkan otomatis karena laptop dipakai bergantian.
+    this.tampilkanPilihKelas();
   },
 
-  /* Muat data siswa yang pernah disimpan di localStorage */
-  loadSiswa() {
-    const saved = localStorage.getItem('slb_siswa');
-    if (saved) {
-      try {
-        this.siswa = JSON.parse(saved);
-        this.tampilkanMapel();
-      } catch (err) {
-        console.error('Gagal membaca data siswa:', err);
-      }
-    }
+  /* Tampilkan halaman sambutan "Pilih Kelas" dan kosongkan siswa aktif */
+  tampilkanPilihKelas() {
+    document.getElementById('pilihKelasSection').classList.remove('hidden');
+    document.getElementById('pilihSiswaSection').classList.add('hidden');
+    document.getElementById('mapelSection').classList.add('hidden');
+    document.getElementById('dashboardSection').classList.add('hidden');
+    this.siswa = null;
+    this.kelasDipilih = null;
   },
 
   /* Ambil data nilai dari Google Apps Script (spreadsheet) */
@@ -214,15 +213,10 @@ const app = {
 
   /* Ganti siswa aktif (untuk laptop bersama) */
   gantiSiswa() {
-    document.getElementById('pilihKelasSection').classList.remove('hidden');
-    document.getElementById('mapelSection').classList.add('hidden');
-    document.getElementById('dashboardSection').classList.add('hidden');
-    document.getElementById('pilihSiswaSection').classList.add('hidden');
-    // Kosongkan pilihan agar reload tidak memulihkan siswa sebelumnya
+    this.tampilkanPilihKelas();
+    // Kosongkan pilihan agar kuis berikutnya tidak memakai siswa sebelumnya
     localStorage.removeItem('slb_siswa');
     localStorage.removeItem('slb_filter_siswa');
-    this.siswa = null;
-    this.kelasDipilih = null;
   },
 
   /* Reset semua data nilai dan siswa */
