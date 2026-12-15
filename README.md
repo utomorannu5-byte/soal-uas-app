@@ -104,7 +104,7 @@ npx http-server -p 5500
 | 1 | `js/app.js` | Rata-rata rapor menggunakan `riwayat.length` (semua siswa) alih-alih `riwayatCetak.length` (terfilter) | Digunakan `riwayatCetak.length` untuk perhitungan rata-rata dan total |
 | 2 | `js/kuis.js` | Tombol Lanjut/Coba Lagi membuat siswa bisa melewati soal yang belum benar dan nilai tidak mencerminkan percobaan | Soal wajib benar, lanjut otomatis setelah 2 detik, poin per percobaan 100/95/90/…/70 |
 | 3 | `js/app.js` | Redundansi pengisian `rNama`/`rKelas` di `cetakRapor()` | Dihapus variabel duplikat, tersisa satu sumber kebenaran |
-| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v11`) |
+| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v12`) |
 | 5 | `js/app.js` | `gantiSiswa()` didefinisikan dua kali; versi terakhir mengakses elemen form yang sudah dihapus | Duplikat dihapus, tombol kembali ke pilihan kelas dan membersihkan `localStorage` |
 | 6 | `js/app.js` | Filter "Semua Siswa" tidak berfungsi karena string kosong dianggap falsy | Filter dibaca dengan pengecekan `!== null` |
 | 7 | `js/app.js` | Data impor GAS memakai nama mapel lengkap sehingga tidak muncul di grafik | Saat impor dan render grafik, nama mapel dipetakan ke id `MAPEL_DATA` |
@@ -136,7 +136,8 @@ Mata pelajaran **Pendidikan Agama Islam** kini punya 15 soal nonverbal berbasis 
 
 - Format soal: teks pertanyaan (mis. “Manakah gambar huruf Jim?”) + 4 tombol gambar.
 - Gambar disimpan di `assets/pai/hijaiyah/` dan `assets/pai/salat/` format **WebP** ukuran 400×400 px.
-- Ukuran total aset ~80 KB; dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v11`) untuk akses offline.
+- Kop surat rapor cetak memakai `assets/rumela_kop.jpg` (1544×308 px) di bagian atas halaman cetak.
+- Ukuran total aset ~80 KB; dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v12`) untuk akses offline.
 - Sumber gambar: Wikimedia Commons (Public domain & CC BY-SA 3.0), lihat `assets/pai/KREDIT.md`.
 - Engine kuis (`js/kuis.js`) mendeteksi field `gambar` pada pilihan dan merender `<img>`.
 - Soal adab lama dihapus agar total tetap 15 soal.

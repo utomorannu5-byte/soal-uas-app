@@ -459,6 +459,14 @@ body {
   margin-bottom: 20px;
 }
 
+/* Kop surat resmi pada rapor cetak (hanya tampil saat print) */
+.kop-rapor {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 10px;
+}
+
 .rapor-logo {
   font-size: 48px;
   margin-bottom: 8px;

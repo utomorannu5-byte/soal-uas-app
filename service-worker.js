@@ -3,7 +3,7 @@
    Service Worker untuk PWA (offline support)
    ========================================================= */
 
-const CACHE_NAME = 'slb-kuis-v11';
+const CACHE_NAME = 'slb-kuis-v12';
 
 // File shell yang harus di-cache selalu
 const SHELL_FILES = [
@@ -71,7 +71,10 @@ const ASSET_FILES = [
   './assets/siswa/ibad.webp',
   './assets/siswa/rama.webp',
   './assets/siswa/syafiq.webp',
-  './assets/siswa/syahna.webp'
+  './assets/siswa/syahna.webp',
+
+  // Kop surat pada rapor cetak
+  './assets/rumela_kop.jpg'
 ];
 
 const ALL_FILES = [...SHELL_FILES, ...DATA_FILES, ...ASSET_FILES];
