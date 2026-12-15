@@ -104,7 +104,7 @@ npx http-server -p 5500
 | 1 | `js/app.js` | Rata-rata rapor menggunakan `riwayat.length` (semua siswa) alih-alih `riwayatCetak.length` (terfilter) | Digunakan `riwayatCetak.length` untuk perhitungan rata-rata dan total |
 | 2 | `js/kuis.js` | Tombol Lanjut/Coba Lagi membuat siswa bisa melewati soal yang belum benar dan nilai tidak mencerminkan percobaan | Soal wajib benar, lanjut otomatis setelah 2 detik, poin per percobaan 100/95/90/…/70 |
 | 3 | `js/app.js` | Redundansi pengisian `rNama`/`rKelas` di `cetakRapor()` | Dihapus variabel duplikat, tersisa satu sumber kebenaran |
-| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v18`) |
+| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v19`) |
 | 5 | `js/app.js` | `gantiSiswa()` didefinisikan dua kali; versi terakhir mengakses elemen form yang sudah dihapus | Duplikat dihapus, tombol kembali ke pilihan kelas dan membersihkan `localStorage` |
 | 6 | `js/app.js` | Filter "Semua Siswa" tidak berfungsi karena string kosong dianggap falsy | Filter dibaca dengan pengecekan `!== null` |
 | 7 | `js/app.js` | Data impor GAS memakai nama mapel lengkap sehingga tidak muncul di grafik | Saat impor dan render grafik, nama mapel dipetakan ke id `MAPEL_DATA` |
@@ -138,7 +138,7 @@ Mata pelajaran **Pendidikan Agama Islam** kini punya 15 soal nonverbal berbasis 
 - Gambar disimpan di `assets/pai/hijaiyah/` dan `assets/pai/salat/` format **WebP** ukuran 400×400 px.
 - Kop surat rapor cetak memakai `assets/rumela_kop.jpg` (1544×308 px) di bagian atas halaman cetak.
 - Halaman rapor memakai ukuran kertas **F4/Folio (210 × 330 mm)** lewat `@page` di `index.html`; kertas Legal (216 × 356 mm) juga muat dengan isi tetap satu halaman.
-- Ukuran total aset ±1,2 MB (termasuk kop rapor dan foto soal); dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v18`) untuk akses offline.
+- Ukuran total aset ±1,2 MB (termasuk kop rapor dan foto soal); dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v19`) untuk akses offline.
 - Sumber gambar: Wikimedia Commons (Public domain & CC BY-SA 3.0), lihat `assets/pai/KREDIT.md`.
 - Engine kuis (`js/kuis.js`) mendeteksi field `gambar` pada pilihan dan merender `<img>`.
 - Soal adab lama dihapus agar total tetap 15 soal.
@@ -189,21 +189,25 @@ Mode **nonverbal IPA** berisi 15 soal bertema waktu sehari-hari dan bagian tumbu
 
 ---
 
-## 🧑‍🏫 Soal IPU Nonverbal Berbasis Foto
+## 🧑‍🏫 Soal IPU Berbasis Foto (Profesi & Jual Beli)
 
-Mode **nonverbal IPU** berisi 15 soal bertema profesi dan istilah jual beli, memakai foto ilustrasi (WebP) di `assets/profesi/`:
+Mapel **IPU** memakai foto ilustrasi (WebP) di `assets/profesi/` untuk **kedua mode**, masing-masing 15 soal:
 
-| Tema | Jumlah | Deskripsi |
+| Mode | Bentuk soal | Jumlah |
+|---|---|---:|
+| **Verbal** | Foto di kotak cerita + pertanyaan + pilihan **kata** (membaca) | 15 |
+| **Nonverbal** | Pertanyaan + pilihan **berupa foto** (tanpa label) | 15 |
+
+| Tema | Jumlah per mode | Deskripsi |
 |---|---:|---|
 | **Profesi** | 9 | Guru, dokter, polisi, petani, pedagang, nelayan; mengenal tempat kerja (sekolah, rumah sakit, sawah) |
 | **Jual Beli** | 6 | Pembeli, penjual, bayar, beli, kasir, warung |
 
-- Foto soal: `guru`, `dokter`, `polisi`, `petani`, `pedagang`, `nelayan`, `sekolah`, `rumah-sakit`, `pembeli`, `penjual`, `bayar`, `beli`, `kasir`, `warung`; pilihan foto tempat kerja memakai `sawah`, `kantor-polisi`, `kapal-nelayan`.
-- Soal 1–8: foto profesi/tempat kerja + pilihan **kata** (Guru / Dokter / Polisi).
-- Soal 9: pilihan **berupa foto** tempat kerja dengan label di bawahnya.
-- Soal 10–15: foto kegiatan jual beli + pilihan istilah (Pembeli / Penjual / Kasir / Bayar / Beli / Warung).
-- Kelas CSS khusus IPU: `.gambar-soal.foto.ipu` (foto soal lebih tinggi) dan `.pilihan-gambar.pilihan-kata` (font kata lebih kecil).
-- Soal verbal IPU (15 soal profesi & warung) tidak diubah; urutan nonverbal tetap sesuai `data/ipu.json`.
+- Foto: `guru`, `dokter`, `polisi`, `petani`, `pedagang`, `nelayan`, `sekolah`, `rumah-sakit`, `sawah`, `kantor-polisi`, `kapal-nelayan`, `pembeli`, `penjual`, `bayar`, `beli`, `kasir`, `warung`.
+- **Verbal:** foto ditulis di `cerita` sebagai `<img class='foto-cerita' …>`; jawaban tetap pilihan teks A/B/C.
+- **Nonverbal:** semua pilihan memakai field `{ "gambar", "benar" }` sehingga siswa memilih foto profesi/kegiatan yang benar; tidak ada pilihan kata.
+- Kelas CSS khusus IPU: `.cerita .foto-cerita` (foto soal verbal), `.gambar-soal.foto.ipu` (foto di badan soal nonverbal), dan `.pilihan-gambar.pilihan-foto-ipu` (foto pilihan lebih besar).
+- Urutan soal tetap sesuai `data/ipu.json`.
 
 ---
 

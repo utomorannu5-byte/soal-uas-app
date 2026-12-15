@@ -5,38 +5,8 @@
   "soalVerbal": [
     {
       "tema": "profesi",
-      "cerita": "Pak Ahmad bekerja di puskesmas. Ia memeriksa pasien yang sakit dan memberi obat. Pak Ahmad memakai jas putih.",
-      "pertanyaan": "Apa profesi Pak Ahmad?",
-      "pilihan": [
-        { "teks": "Dokter", "benar": true },
-        { "teks": "Polisi", "benar": false },
-        { "teks": "Pedagang", "benar": false }
-      ]
-    },
-    {
-      "tema": "profesi",
-      "cerita": "Bu Siti berjualan sayur di pasar. Ia melayani pembeli setiap pagi. Bu Siti mendapat uang dari hasil berjualan.",
-      "pertanyaan": "Apa profesi Bu Siti?",
-      "pilihan": [
-        { "teks": "Guru", "benar": false },
-        { "teks": "Pedagang", "benar": true },
-        { "teks": "Dokter", "benar": false }
-      ]
-    },
-    {
-      "tema": "profesi",
-      "cerita": "Pak Joko memakai seragam biru. Ia mengatur lalu lintas di jalan raya dan menjaga keamanan.",
-      "pertanyaan": "Apa profesi Pak Joko?",
-      "pilihan": [
-        { "teks": "Polisi", "benar": true },
-        { "teks": "Petani", "benar": false },
-        { "teks": "Nelayan", "benar": false }
-      ]
-    },
-    {
-      "tema": "profesi",
-      "cerita": "Bu Rina mengajar di kelas. Ia membimbing siswa membaca dan berhitung. Bu Rina bekerja di sekolah.",
-      "pertanyaan": "Apa profesi Bu Rina?",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/guru.webp' alt='Guru mengajar di depan kelas'>",
+      "pertanyaan": "Profesi orang pada gambar adalah …",
       "pilihan": [
         { "teks": "Guru", "benar": true },
         { "teks": "Dokter", "benar": false },
@@ -45,174 +15,204 @@
     },
     {
       "tema": "profesi",
-      "cerita": "Pak Budi bekerja di sawah. Ia menanam padi dan merawat tanaman. Pak Budi memanen padi saat musim panen.",
-      "pertanyaan": "Apa profesi Pak Budi?",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/dokter.webp' alt='Dokter memeriksa pasien'>",
+      "pertanyaan": "Profesi orang pada gambar adalah …",
       "pilihan": [
-        { "teks": "Nelayan", "benar": false },
+        { "teks": "Dokter", "benar": true },
+        { "teks": "Guru", "benar": false },
+        { "teks": "Petani", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/polisi.webp' alt='Polisi mengatur lalu lintas'>",
+      "pertanyaan": "Profesi orang pada gambar adalah …",
+      "pilihan": [
+        { "teks": "Polisi", "benar": true },
+        { "teks": "Pedagang", "benar": false },
+        { "teks": "Nelayan", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/petani.webp' alt='Petani bekerja di sawah'>",
+      "pertanyaan": "Profesi orang pada gambar adalah …",
+      "pilihan": [
         { "teks": "Petani", "benar": true },
+        { "teks": "Nelayan", "benar": false },
         { "teks": "Pedagang", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "cerita": "Pak Hasan pergi ke laut setiap malam. Ia menangkap ikan dengan jaring. Pagi hari ia menjual ikan di pasar.",
-      "pertanyaan": "Apa profesi Pak Hasan?",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/pedagang.webp' alt='Pedagang melayani pembeli di warung'>",
+      "pertanyaan": "Profesi orang pada gambar adalah …",
       "pilihan": [
-        { "teks": "Petani", "benar": false },
-        { "teks": "Nelayan", "benar": true },
-        { "teks": "Guru", "benar": false }
+        { "teks": "Pedagang", "benar": true },
+        { "teks": "Pembeli", "benar": false },
+        { "teks": "Petani", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "cerita": "Bu Ani bekerja di rumah sakit. Ia merawat pasien dengan sabar. Bu Ani membantu dokter.",
-      "pertanyaan": "Apa profesi Bu Ani?",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/nelayan.webp' alt='Nelayan menangkap ikan di laut'>",
+      "pertanyaan": "Profesi orang pada gambar adalah …",
       "pilihan": [
-        { "teks": "Perawat", "benar": true },
-        { "teks": "Pedagang", "benar": false },
+        { "teks": "Nelayan", "benar": true },
+        { "teks": "Petani", "benar": false },
         { "teks": "Polisi", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "cerita": "Pak Rudi mengantar surat dan paket ke rumah-rumah. Ia memakai seragam oranye dan membawa tas besar.",
-      "pertanyaan": "Apa profesi Pak Rudi?",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/sekolah.webp' alt='Bangunan sekolah dengan bendera'>",
+      "pertanyaan": "Di tempat ini bekerja …",
       "pilihan": [
-        { "teks": "Kurir", "benar": true },
+        { "teks": "Guru", "benar": true },
         { "teks": "Dokter", "benar": false },
+        { "teks": "Nelayan", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/rumah-sakit.webp' alt='Bangunan rumah sakit'>",
+      "pertanyaan": "Di tempat ini bekerja …",
+      "pilihan": [
+        { "teks": "Dokter", "benar": true },
+        { "teks": "Petani", "benar": false },
+        { "teks": "Polisi", "benar": false }
+      ]
+    },
+    {
+      "tema": "profesi",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/sawah.webp' alt='Sawah hijau tempat petani bekerja'>",
+      "pertanyaan": "Di tempat ini bekerja …",
+      "pilihan": [
+        { "teks": "Petani", "benar": true },
+        { "teks": "Pedagang", "benar": false },
+        { "teks": "Dokter", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/pembeli.webp' alt='Anak membeli barang dengan keranjang'>",
+      "pertanyaan": "Orang pada gambar membeli barang. Orang yang membeli disebut …",
+      "pilihan": [
+        { "teks": "Pembeli", "benar": true },
+        { "teks": "Penjual", "benar": false },
+        { "teks": "Kasir", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/penjual.webp' alt='Penjual melayani pembeli di warung'>",
+      "pertanyaan": "Orang pada gambar menjual barang. Orang yang menjual disebut …",
+      "pilihan": [
+        { "teks": "Penjual", "benar": true },
+        { "teks": "Pembeli", "benar": false },
         { "teks": "Guru", "benar": false }
       ]
     },
     {
-      "tema": "warung",
-      "cerita": "Siti pergi ke warung Bu Tini. Ia membeli <b>roti Rp3.000</b> dan <b>susu Rp4.000</b>.",
-      "pertanyaan": "Berapa total yang harus dibayar Siti?",
+      "tema": "jualbeli",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/bayar.webp' alt='Pembeli menyerahkan uang kepada penjual'>",
+      "pertanyaan": "Kegiatan menyerahkan uang kepada penjual disebut …",
       "pilihan": [
-        { "teks": "Rp5.000", "benar": false },
-        { "teks": "Rp6.000", "benar": false },
-        { "teks": "Rp7.000", "benar": true }
+        { "teks": "Bayar", "benar": true },
+        { "teks": "Beli", "benar": false },
+        { "teks": "Jual", "benar": false }
       ]
     },
     {
-      "tema": "warung",
-      "cerita": "Budi membeli permen <b>Rp1.000</b> di warung. Ia membayar dengan uang <b>Rp5.000</b>.",
-      "pertanyaan": "Berapa kembalian yang diterima Budi?",
+      "tema": "jualbeli",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/beli.webp' alt='Pembeli mengambil barang lalu membayarnya'>",
+      "pertanyaan": "Kegiatan mengambil barang lalu membayarnya disebut …",
       "pilihan": [
-        { "teks": "Rp3.000", "benar": false },
-        { "teks": "Rp4.000", "benar": true },
-        { "teks": "Rp5.000", "benar": false }
+        { "teks": "Beli", "benar": true },
+        { "teks": "Bayar", "benar": false },
+        { "teks": "Menjual", "benar": false }
       ]
     },
     {
-      "tema": "warung",
-      "cerita": "Ibu memberi Ani uang <b>Rp10.000</b>. Ani membeli buku <b>Rp6.000</b> di warung.",
-      "pertanyaan": "Berapa sisa uang Ani?",
+      "tema": "jualbeli",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/kasir.webp' alt='Kasir menerima pembayaran di toko'>",
+      "pertanyaan": "Orang yang menerima pembayaran di toko disebut …",
       "pilihan": [
-        { "teks": "Rp3.000", "benar": false },
-        { "teks": "Rp4.000", "benar": true },
-        { "teks": "Rp5.000", "benar": false }
+        { "teks": "Kasir", "benar": true },
+        { "teks": "Pembeli", "benar": false },
+        { "teks": "Guru", "benar": false }
       ]
     },
     {
-      "tema": "warung",
-      "cerita": "Di warung Bu Tini, harga pensil <b>Rp2.000</b>. Rina ingin membeli <b>2 pensil</b>.",
-      "pertanyaan": "Berapa total harga 2 pensil?",
+      "tema": "jualbeli",
+      "cerita": "<img class='foto-cerita' src='assets/profesi/warung.webp' alt='Bangunan warung tempat berjualan'>",
+      "pertanyaan": "Tempat berjualan kecil disebut …",
       "pilihan": [
-        { "teks": "Rp3.000", "benar": false },
-        { "teks": "Rp4.000", "benar": true },
-        { "teks": "Rp5.000", "benar": false }
-      ]
-    },
-    {
-      "tema": "warung",
-      "cerita": "Andi membeli air minum <b>Rp2.000</b> dan roti <b>Rp3.000</b>. Ia membayar dengan uang <b>Rp10.000</b>.",
-      "pertanyaan": "Berapa kembalian Andi?",
-      "pilihan": [
-        { "teks": "Rp5.000", "benar": true },
-        { "teks": "Rp6.000", "benar": false },
-        { "teks": "Rp7.000", "benar": false }
-      ]
-    },
-    {
-      "tema": "warung",
-      "cerita": "Di warung ada <b>sabun, sampo, dan pasta gigi</b>. Barang-barang itu termasuk kebutuhan untuk apa?",
-      "pertanyaan": "Barang-barang tersebut digunakan untuk apa?",
-      "pilihan": [
-        { "teks": "Menjaga kebersihan diri", "benar": true },
-        { "teks": "Menjaga keamanan", "benar": false },
-        { "teks": "Menjaga kesehatan gigi saja", "benar": false }
-      ]
-    },
-    {
-      "tema": "warung",
-      "cerita": "Bu Tini berjualan di warung. Pembeli datang dan bertanya harga barang. Bu Tini menjawab dengan <b>sopan</b>.",
-      "pertanyaan": "Bagaimana sikap Bu Tini kepada pembeli?",
-      "pilihan": [
-        { "teks": "Kasar", "benar": false },
-        { "teks": "Sopan", "benar": true },
-        { "teks": "Marah", "benar": false }
+        { "teks": "Warung", "benar": true },
+        { "teks": "Sekolah", "benar": false },
+        { "teks": "Sawah", "benar": false }
       ]
     }
   ],
   "soalNonverbal": [
     {
       "tema": "profesi",
-      "prompt": "Profesi orang ini adalah …",
-      "baris": [ { "gambar": "assets/profesi/guru.webp" }, { "tanya": true } ],
+      "prompt": "Siapa yang mengajar di sekolah?",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "Guru", "benar": true },
-        { "isi": "Dokter", "benar": false },
-        { "isi": "Polisi", "benar": false }
+        { "gambar": "assets/profesi/guru.webp", "benar": true },
+        { "gambar": "assets/profesi/dokter.webp", "benar": false },
+        { "gambar": "assets/profesi/petani.webp", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Profesi orang ini adalah …",
-      "baris": [ { "gambar": "assets/profesi/dokter.webp" }, { "tanya": true } ],
+      "prompt": "Siapa yang memeriksa pasien di rumah sakit?",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "Dokter", "benar": true },
-        { "isi": "Guru", "benar": false },
-        { "isi": "Petani", "benar": false }
+        { "gambar": "assets/profesi/dokter.webp", "benar": true },
+        { "gambar": "assets/profesi/guru.webp", "benar": false },
+        { "gambar": "assets/profesi/polisi.webp", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Profesi orang ini adalah …",
-      "baris": [ { "gambar": "assets/profesi/polisi.webp" }, { "tanya": true } ],
+      "prompt": "Siapa yang mengatur lalu lintas di jalan?",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "Polisi", "benar": true },
-        { "isi": "Pedagang", "benar": false },
-        { "isi": "Nelayan", "benar": false }
+        { "gambar": "assets/profesi/polisi.webp", "benar": true },
+        { "gambar": "assets/profesi/petani.webp", "benar": false },
+        { "gambar": "assets/profesi/nelayan.webp", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Profesi orang ini adalah …",
-      "baris": [ { "gambar": "assets/profesi/petani.webp" }, { "tanya": true } ],
+      "prompt": "Siapa yang menanam padi di sawah?",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "Petani", "benar": true },
-        { "isi": "Nelayan", "benar": false },
-        { "isi": "Pedagang", "benar": false }
+        { "gambar": "assets/profesi/petani.webp", "benar": true },
+        { "gambar": "assets/profesi/pedagang.webp", "benar": false },
+        { "gambar": "assets/profesi/polisi.webp", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Profesi orang ini adalah …",
-      "baris": [ { "gambar": "assets/profesi/pedagang.webp" }, { "tanya": true } ],
+      "prompt": "Siapa yang berjualan di warung?",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "Pedagang", "benar": true },
-        { "isi": "Pembeli", "benar": false },
-        { "isi": "Petani", "benar": false }
+        { "gambar": "assets/profesi/pedagang.webp", "benar": true },
+        { "gambar": "assets/profesi/pembeli.webp", "benar": false },
+        { "gambar": "assets/profesi/nelayan.webp", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Profesi orang ini adalah …",
-      "baris": [ { "gambar": "assets/profesi/nelayan.webp" }, { "tanya": true } ],
+      "prompt": "Siapa yang menangkap ikan di laut?",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "Nelayan", "benar": true },
-        { "isi": "Petani", "benar": false },
-        { "isi": "Polisi", "benar": false }
+        { "gambar": "assets/profesi/nelayan.webp", "benar": true },
+        { "gambar": "assets/profesi/petani.webp", "benar": false },
+        { "gambar": "assets/profesi/dokter.webp", "benar": false }
       ]
     },
     {
@@ -220,9 +220,9 @@
       "prompt": "Di tempat ini bekerja …",
       "baris": [ { "gambar": "assets/profesi/sekolah.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "Guru", "benar": true },
-        { "isi": "Dokter", "benar": false },
-        { "isi": "Nelayan", "benar": false }
+        { "gambar": "assets/profesi/guru.webp", "benar": true },
+        { "gambar": "assets/profesi/dokter.webp", "benar": false },
+        { "gambar": "assets/profesi/nelayan.webp", "benar": false }
       ]
     },
     {
@@ -230,79 +230,79 @@
       "prompt": "Di tempat ini bekerja …",
       "baris": [ { "gambar": "assets/profesi/rumah-sakit.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "Dokter", "benar": true },
-        { "isi": "Petani", "benar": false },
-        { "isi": "Polisi", "benar": false }
+        { "gambar": "assets/profesi/dokter.webp", "benar": true },
+        { "gambar": "assets/profesi/polisi.webp", "benar": false },
+        { "gambar": "assets/profesi/petani.webp", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Pilih foto tempat petani bekerja.",
+      "prompt": "Di tempat ini bekerja …",
+      "baris": [ { "gambar": "assets/profesi/sawah.webp" }, { "tanya": true } ],
+      "pilihan": [
+        { "gambar": "assets/profesi/petani.webp", "benar": true },
+        { "gambar": "assets/profesi/pedagang.webp", "benar": false },
+        { "gambar": "assets/profesi/dokter.webp", "benar": false }
+      ]
+    },
+    {
+      "tema": "jualbeli",
+      "prompt": "Siapa yang membeli barang di warung?",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/sawah.webp", "sub": "Sawah", "benar": true },
-        { "gambar": "assets/profesi/kantor-polisi.webp", "sub": "Kantor Polisi", "benar": false },
-        { "gambar": "assets/profesi/kapal-nelayan.webp", "sub": "Kapal Nelayan", "benar": false }
+        { "gambar": "assets/profesi/pembeli.webp", "benar": true },
+        { "gambar": "assets/profesi/penjual.webp", "benar": false },
+        { "gambar": "assets/profesi/kasir.webp", "benar": false }
       ]
     },
     {
       "tema": "jualbeli",
-      "prompt": "Orang ini membeli barang. Orang yang membeli disebut …",
-      "baris": [ { "gambar": "assets/profesi/pembeli.webp" }, { "tanya": true } ],
+      "prompt": "Siapa yang menjual barang di warung?",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "Pembeli", "benar": true },
-        { "isi": "Penjual", "benar": false },
-        { "isi": "Kasir", "benar": false }
+        { "gambar": "assets/profesi/penjual.webp", "benar": true },
+        { "gambar": "assets/profesi/pembeli.webp", "benar": false },
+        { "gambar": "assets/profesi/guru.webp", "benar": false }
       ]
     },
     {
       "tema": "jualbeli",
-      "prompt": "Orang ini menjual barang. Orang yang menjual disebut …",
-      "baris": [ { "gambar": "assets/profesi/penjual.webp" }, { "tanya": true } ],
+      "prompt": "Siapa yang menerima pembayaran di kasir?",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "Penjual", "benar": true },
-        { "isi": "Pembeli", "benar": false },
-        { "isi": "Guru", "benar": false }
+        { "gambar": "assets/profesi/kasir.webp", "benar": true },
+        { "gambar": "assets/profesi/pembeli.webp", "benar": false },
+        { "gambar": "assets/profesi/guru.webp", "benar": false }
       ]
     },
     {
       "tema": "jualbeli",
-      "prompt": "Kegiatan menyerahkan uang kepada penjual disebut …",
-      "baris": [ { "gambar": "assets/profesi/bayar.webp" }, { "tanya": true } ],
+      "prompt": "Pilih foto kegiatan membayar.",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "Bayar", "benar": true },
-        { "isi": "Beli", "benar": false },
-        { "isi": "Jual", "benar": false }
+        { "gambar": "assets/profesi/bayar.webp", "benar": true },
+        { "gambar": "assets/profesi/beli.webp", "benar": false },
+        { "gambar": "assets/profesi/warung.webp", "benar": false }
       ]
     },
     {
       "tema": "jualbeli",
-      "prompt": "Kegiatan mengambil barang lalu membayarnya disebut …",
-      "baris": [ { "gambar": "assets/profesi/beli.webp" }, { "tanya": true } ],
+      "prompt": "Pilih foto kegiatan membeli barang.",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "Beli", "benar": true },
-        { "isi": "Bayar", "benar": false },
-        { "isi": "Menjual", "benar": false }
+        { "gambar": "assets/profesi/beli.webp", "benar": true },
+        { "gambar": "assets/profesi/bayar.webp", "benar": false },
+        { "gambar": "assets/profesi/penjual.webp", "benar": false }
       ]
     },
     {
       "tema": "jualbeli",
-      "prompt": "Orang yang menerima pembayaran di toko disebut …",
-      "baris": [ { "gambar": "assets/profesi/kasir.webp" }, { "tanya": true } ],
+      "prompt": "Pilih foto tempat berjualan.",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "Kasir", "benar": true },
-        { "isi": "Pembeli", "benar": false },
-        { "isi": "Guru", "benar": false }
-      ]
-    },
-    {
-      "tema": "jualbeli",
-      "prompt": "Tempat berjualan kecil disebut …",
-      "baris": [ { "gambar": "assets/profesi/warung.webp" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "Warung", "benar": true },
-        { "isi": "Sekolah", "benar": false },
-        { "isi": "Sawah", "benar": false }
+        { "gambar": "assets/profesi/warung.webp", "benar": true },
+        { "gambar": "assets/profesi/sekolah.webp", "benar": false },
+        { "gambar": "assets/profesi/sawah.webp", "benar": false }
       ]
     }
   ]

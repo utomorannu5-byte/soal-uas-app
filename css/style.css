@@ -1187,6 +1187,18 @@ body {
   margin-bottom: 20px;
 }
 
+/* Foto pada soal verbal (profesi & jual beli) */
+.cerita .foto-cerita {
+  display: block;
+  margin: 0 auto 12px;
+  max-width: 100%;
+  max-height: 220px;
+  border: 3px solid #ffcc80;
+  border-radius: 14px;
+  background: #ffffff;
+  object-fit: contain;
+}
+
 /* Kata yang harus dilengkapi (soal huruf hilang) */
 .kata-soal {
   font-size: 2.4rem;
@@ -1532,6 +1544,18 @@ body {
   user-select: none;
 }
 
+/* Pilihan berupa foto IPU (jawaban memilih gambar): perbesar agar jelas */
+.pilihan-gambar.pilihan-foto-ipu button {
+  padding: 10px;
+  min-width: 150px;
+}
+
+.pilihan-gambar.pilihan-foto-ipu button img {
+  width: 150px;
+  height: 175px;
+  border-radius: 12px;
+}
+
 /* Pilihan berupa gambar uang (bentuknya lanskap, butuh kotak lebih lebar) */
 .pilihan-gambar.pilihan-uang button {
   min-width: 230px;
@@ -1769,6 +1793,19 @@ body {
     font-size: 24px;
     min-width: 104px;
   }
+
+  .pilihan-gambar.pilihan-foto-ipu button {
+    min-width: 130px;
+  }
+
+  .pilihan-gambar.pilihan-foto-ipu button img {
+    width: 130px;
+    height: 150px;
+  }
+
+  .cerita .foto-cerita {
+    max-height: 160px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1791,5 +1828,23 @@ body {
   /* Rapatkan jarak agar 3 tombol kata tetap satu baris di HP kecil */
   .pilihan-gambar.pilihan-kata {
     gap: 12px;
+  }
+
+  .pilihan-gambar.pilihan-foto-ipu {
+    gap: 12px;
+  }
+
+  .pilihan-gambar.pilihan-foto-ipu button {
+    min-width: 108px;
+    padding: 8px;
+  }
+
+  .pilihan-gambar.pilihan-foto-ipu button img {
+    width: 108px;
+    height: 124px;
+  }
+
+  .cerita .foto-cerita {
+    max-height: 140px;
   }
 }

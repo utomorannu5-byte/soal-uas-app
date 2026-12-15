@@ -320,6 +320,11 @@ const kuis = {
       });
       if (semuaKata) pilih.classList.add('pilihan-kata');
     }
+    // Nonverbal IPU: jawaban berupa foto, tampilkan lebih besar
+    if ((data.tema === 'profesi' || data.tema === 'jualbeli') &&
+        data.pilihan.some(function(p) { return p.gambar; })) {
+      pilih.classList.add('pilihan-foto-ipu');
+    }
     // Pilihan berupa gambar uang butuh kotak lebih lebar (bentuk uang lanskap)
     if (data.pilihan.some(function(p) { return p.gambar && p.gambar.indexOf('/uang/') !== -1; })) {
       pilih.classList.add('pilihan-uang');
