@@ -104,7 +104,7 @@ npx http-server -p 5500
 | 1 | `js/app.js` | Rata-rata rapor menggunakan `riwayat.length` (semua siswa) alih-alih `riwayatCetak.length` (terfilter) | Digunakan `riwayatCetak.length` untuk perhitungan rata-rata dan total |
 | 2 | `js/kuis.js` | Tombol Lanjut/Coba Lagi membuat siswa bisa melewati soal yang belum benar dan nilai tidak mencerminkan percobaan | Soal wajib benar, lanjut otomatis setelah 2 detik, poin per percobaan 100/95/90/…/70 |
 | 3 | `js/app.js` | Redundansi pengisian `rNama`/`rKelas` di `cetakRapor()` | Dihapus variabel duplikat, tersisa satu sumber kebenaran |
-| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v20`) |
+| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v21`) |
 | 5 | `js/app.js` | `gantiSiswa()` didefinisikan dua kali; versi terakhir mengakses elemen form yang sudah dihapus | Duplikat dihapus, tombol kembali ke pilihan kelas dan membersihkan `localStorage` |
 | 6 | `js/app.js` | Filter "Semua Siswa" tidak berfungsi karena string kosong dianggap falsy | Filter dibaca dengan pengecekan `!== null` |
 | 7 | `js/app.js` | Data impor GAS memakai nama mapel lengkap sehingga tidak muncul di grafik | Saat impor dan render grafik, nama mapel dipetakan ke id `MAPEL_DATA` |
@@ -138,7 +138,7 @@ Mata pelajaran **Pendidikan Agama Islam** kini punya 15 soal nonverbal berbasis 
 - Gambar disimpan di `assets/pai/hijaiyah/` dan `assets/pai/salat/` format **WebP** ukuran 400×400 px.
 - Kop surat rapor cetak memakai `assets/rumela_kop.jpg` (1544×308 px) di bagian atas halaman cetak.
 - Halaman rapor memakai ukuran kertas **F4/Folio (210 × 330 mm)** lewat `@page` di `index.html`; kertas Legal (216 × 356 mm) juga muat dengan isi tetap satu halaman.
-- Ukuran total aset ±1,2 MB (termasuk kop rapor dan foto soal); dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v20`) untuk akses offline.
+- Ukuran total aset ±1,2 MB (termasuk kop rapor dan foto soal); dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v21`) untuk akses offline.
 - Sumber gambar: Wikimedia Commons (Public domain & CC BY-SA 3.0), lihat `assets/pai/KREDIT.md`.
 - Engine kuis (`js/kuis.js`) mendeteksi field `gambar` pada pilihan dan merender `<img>`.
 - Soal adab lama dihapus agar total tetap 15 soal.
@@ -189,6 +189,17 @@ Mode **nonverbal IPA** berisi 15 soal bertema waktu sehari-hari dan bagian tumbu
 
 ---
 
+## 🔀 Pengacakan Pilihan Jawaban
+
+Berlaku untuk **semua mapel**, mode verbal maupun nonverbal:
+
+- Urutan pilihan jawaban diacak setiap kali soal ditampilkan memakai **Fisher–Yates** (`acakPilihan()` di `js/kuis.js`), sehingga jawaban benar tidak selalu berada di pilihan A.
+- **Urutan soal tidak diacak** — tetap mengikuti urutan array di `data/*.json`.
+- Saat siswa salah lalu mengulang soal yang sama, urutan pilihan **tidak berubah** (tidak membingungkan).
+- Jawaban benar tetap ditandai setelah salah dua kali; penandaan mencocokkan teks opsi secara persis, alamat gambar, atau label `sub` — bukan berdasarkan posisi.
+
+---
+
 ## 🧑‍🏫 Soal IPU Berbasis Foto (Profesi & Jual Beli)
 
 Mapel **IPU** memakai foto ilustrasi (WebP) di `assets/profesi/` untuk **kedua mode**, masing-masing 15 soal:
@@ -207,7 +218,7 @@ Mapel **IPU** memakai foto ilustrasi (WebP) di `assets/profesi/` untuk **kedua m
 - **Verbal:** foto ditulis di `cerita` sebagai `<img class='foto-cerita' …>`; jawaban tetap pilihan teks A/B/C.
 - **Nonverbal:** semua pilihan memakai field `{ "gambar", "benar" }` sehingga siswa memilih foto profesi/kegiatan yang benar; tidak ada pilihan kata.
 - Kelas CSS khusus IPU: `.cerita .foto-cerita` (foto soal verbal), `.gambar-soal.foto.ipu` (foto di badan soal nonverbal), dan `.pilihan-gambar.pilihan-foto-ipu` (foto pilihan lebih besar).
-- Posisi jawaban benar **diacak setiap kali soal ditampilkan** (Fisher–Yates), jadi tidak selalu pilihan A; urutan soal tetap sesuai `data/ipu.json`.
+- Posisi jawaban benar **diacak setiap kali soal ditampilkan**; lihat bagian “Pengacakan Pilihan Jawaban”.
 
 ---
 

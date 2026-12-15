@@ -227,8 +227,8 @@ const kuis = {
     const wrap = document.createElement('div');
     wrap.className = 'pilihan-teks';
     const huruf = ['A', 'B', 'C', 'D'];
-    // IPU: posisi jawaban benar diacak tiap soal ditampilkan
-    const daftarPilihan = this.mapelId === 'ipu' ? this.acakPilihan(data.pilihan) : data.pilihan;
+    // Semua mapel: posisi jawaban benar diacak tiap soal ditampilkan
+    const daftarPilihan = this.acakPilihan(data.pilihan);
     daftarPilihan.forEach(function(p, i) {
       const btn = document.createElement('button');
       const h = document.createElement('span');
@@ -353,8 +353,8 @@ const kuis = {
     if (data.pilihan.some(function(p) { return p.gambar && p.gambar.indexOf('/uang/') !== -1; })) {
       pilih.classList.add('pilihan-uang');
     }
-    // IPU: posisi jawaban benar diacak tiap soal ditampilkan
-    const daftarPilihan = this.mapelId === 'ipu' ? this.acakPilihan(data.pilihan) : data.pilihan;
+    // Semua mapel: posisi jawaban benar diacak tiap soal ditampilkan
+    const daftarPilihan = this.acakPilihan(data.pilihan);
     daftarPilihan.forEach(function(p) {
       const btn = document.createElement('button');
       if (p.gambar) {
@@ -594,20 +594,21 @@ const kuis = {
       btns.forEach(function(b) {
         if (b.classList.contains('benar') || b.classList.contains('salah')) return;
         if (kuis.mode === 'verbal') {
-          if (b.textContent.includes(p.teks.replace(/<[^>]+>/g, ''))) {
+          // Bandingkan teks opsi tanpa huruf A/B/C di depan (harus persis,
+          // agar opsi "AU" tidak dianggap sama dengan jawaban "A")
+          const teksTombol = b.textContent.replace(/^[A-D]\s*/, '').trim();
+          if (teksTombol === p.teks.replace(/<[^>]+>/g, '').trim()) {
             b.classList.add('benar');
           }
         } else {
-          // Pilihan berupa foto: cocokkan alamat gambarnya
+          // Pilihan foto: cocokkan alamat gambar; pilihan ber-sub: cocokkan label
           const img = b.querySelector('img');
-          if (img) {
-            const sub = b.querySelector('.sub');
-            if (p.gambar && img.getAttribute('src') === p.gambar) {
-              b.classList.add('benar');
-            } else if (p.sub && sub && sub.textContent === p.sub) {
-              b.classList.add('benar');
-            }
-          } else if (p.isi && b.textContent.trim() === p.isi) {
+          const sub = b.querySelector('.sub');
+          if (p.gambar && img && img.getAttribute('src') === p.gambar) {
+            b.classList.add('benar');
+          } else if (p.sub && sub && sub.textContent.trim() === p.sub) {
+            b.classList.add('benar');
+          } else if (!img && p.isi && b.textContent.trim() === p.isi) {
             b.classList.add('benar');
           }
         }
