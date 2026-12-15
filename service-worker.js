@@ -3,7 +3,7 @@
    Service Worker untuk PWA (offline support)
    ========================================================= */
 
-const CACHE_NAME = 'slb-kuis-v21';
+const CACHE_NAME = 'slb-kuis-v22';
 
 // File shell yang harus di-cache selalu
 const SHELL_FILES = [
@@ -74,40 +74,40 @@ const ASSET_FILES = [
   './assets/siswa/syahna.webp',
 
   // Foto ilustrasi soal IPA (waktu & bagian tumbuhan)
-  './assets/pagi.webp',
-  './assets/siang.webp',
-  './assets/sore.webp',
-  './assets/malam.webp',
-  './assets/berangkat.webp',
-  './assets/tidur-malam.webp',
-  './assets/daun.webp',
-  './assets/batang.webp',
-  './assets/akar.webp',
-  './assets/bunga.webp',
-  './assets/buah.webp',
-  './assets/biji.webp',
+  './assets/ipa/waktu/pagi.webp',
+  './assets/ipa/waktu/siang.webp',
+  './assets/ipa/waktu/sore.webp',
+  './assets/ipa/waktu/malam.webp',
+  './assets/ipa/waktu/berangkat.webp',
+  './assets/ipa/waktu/tidur-malam.webp',
+  './assets/ipa/tumbuhan/daun.webp',
+  './assets/ipa/tumbuhan/batang.webp',
+  './assets/ipa/tumbuhan/akar.webp',
+  './assets/ipa/tumbuhan/bunga.webp',
+  './assets/ipa/tumbuhan/buah.webp',
+  './assets/ipa/tumbuhan/biji.webp',
 
   // Foto soal IPU (profesi, tempat kerja, istilah jual beli)
-  './assets/profesi/guru.webp',
-  './assets/profesi/dokter.webp',
-  './assets/profesi/polisi.webp',
-  './assets/profesi/petani.webp',
-  './assets/profesi/pedagang.webp',
-  './assets/profesi/nelayan.webp',
-  './assets/profesi/sekolah.webp',
-  './assets/profesi/rumah-sakit.webp',
-  './assets/profesi/sawah.webp',
-  './assets/profesi/kantor-polisi.webp',
-  './assets/profesi/kapal-nelayan.webp',
-  './assets/profesi/pembeli.webp',
-  './assets/profesi/penjual.webp',
-  './assets/profesi/bayar.webp',
-  './assets/profesi/beli.webp',
-  './assets/profesi/kasir.webp',
-  './assets/profesi/warung.webp',
+  './assets/ipu/profesi/guru.webp',
+  './assets/ipu/profesi/dokter.webp',
+  './assets/ipu/profesi/polisi.webp',
+  './assets/ipu/profesi/petani.webp',
+  './assets/ipu/profesi/pedagang.webp',
+  './assets/ipu/profesi/nelayan.webp',
+  './assets/ipu/profesi/sekolah.webp',
+  './assets/ipu/profesi/rumah-sakit.webp',
+  './assets/ipu/profesi/sawah.webp',
+  './assets/ipu/profesi/kantor-polisi.webp',
+  './assets/ipu/profesi/kapal-nelayan.webp',
+  './assets/ipu/jualbeli/pembeli.webp',
+  './assets/ipu/jualbeli/penjual.webp',
+  './assets/ipu/jualbeli/bayar.webp',
+  './assets/ipu/jualbeli/beli.webp',
+  './assets/ipu/jualbeli/kasir.webp',
+  './assets/ipu/jualbeli/warung.webp',
 
   // Kop surat pada rapor cetak
-  './assets/rumela_kop.jpg'
+  './assets/rapor/rumela_kop.jpg'
 ];
 
 const ALL_FILES = [...SHELL_FILES, ...DATA_FILES, ...ASSET_FILES];

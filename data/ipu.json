@@ -5,7 +5,7 @@
   "soalVerbal": [
     {
       "tema": "profesi",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/guru.webp' alt='Guru mengajar di depan kelas'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/profesi/guru.webp' alt='Guru mengajar di depan kelas'>",
       "pertanyaan": "Profesi orang pada gambar adalah …",
       "pilihan": [
         { "teks": "Guru", "benar": true },
@@ -15,7 +15,7 @@
     },
     {
       "tema": "profesi",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/dokter.webp' alt='Dokter memeriksa pasien'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/profesi/dokter.webp' alt='Dokter memeriksa pasien'>",
       "pertanyaan": "Profesi orang pada gambar adalah …",
       "pilihan": [
         { "teks": "Dokter", "benar": true },
@@ -25,7 +25,7 @@
     },
     {
       "tema": "profesi",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/polisi.webp' alt='Polisi mengatur lalu lintas'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/profesi/polisi.webp' alt='Polisi mengatur lalu lintas'>",
       "pertanyaan": "Profesi orang pada gambar adalah …",
       "pilihan": [
         { "teks": "Polisi", "benar": true },
@@ -35,7 +35,7 @@
     },
     {
       "tema": "profesi",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/petani.webp' alt='Petani bekerja di sawah'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/profesi/petani.webp' alt='Petani bekerja di sawah'>",
       "pertanyaan": "Profesi orang pada gambar adalah …",
       "pilihan": [
         { "teks": "Petani", "benar": true },
@@ -45,7 +45,7 @@
     },
     {
       "tema": "profesi",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/pedagang.webp' alt='Pedagang melayani pembeli di warung'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/profesi/pedagang.webp' alt='Pedagang melayani pembeli di warung'>",
       "pertanyaan": "Profesi orang pada gambar adalah …",
       "pilihan": [
         { "teks": "Pedagang", "benar": true },
@@ -55,7 +55,7 @@
     },
     {
       "tema": "profesi",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/nelayan.webp' alt='Nelayan menangkap ikan di laut'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/profesi/nelayan.webp' alt='Nelayan menangkap ikan di laut'>",
       "pertanyaan": "Profesi orang pada gambar adalah …",
       "pilihan": [
         { "teks": "Nelayan", "benar": true },
@@ -65,7 +65,7 @@
     },
     {
       "tema": "profesi",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/sekolah.webp' alt='Bangunan sekolah dengan bendera'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/profesi/sekolah.webp' alt='Bangunan sekolah dengan bendera'>",
       "pertanyaan": "Di tempat ini bekerja …",
       "pilihan": [
         { "teks": "Guru", "benar": true },
@@ -75,7 +75,7 @@
     },
     {
       "tema": "profesi",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/rumah-sakit.webp' alt='Bangunan rumah sakit'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/profesi/rumah-sakit.webp' alt='Bangunan rumah sakit'>",
       "pertanyaan": "Di tempat ini bekerja …",
       "pilihan": [
         { "teks": "Dokter", "benar": true },
@@ -85,7 +85,7 @@
     },
     {
       "tema": "profesi",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/sawah.webp' alt='Sawah hijau tempat petani bekerja'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/profesi/sawah.webp' alt='Sawah hijau tempat petani bekerja'>",
       "pertanyaan": "Di tempat ini bekerja …",
       "pilihan": [
         { "teks": "Petani", "benar": true },
@@ -95,7 +95,7 @@
     },
     {
       "tema": "jualbeli",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/pembeli.webp' alt='Anak membeli barang dengan keranjang'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/jualbeli/pembeli.webp' alt='Anak membeli barang dengan keranjang'>",
       "pertanyaan": "Orang pada gambar membeli barang. Orang yang membeli disebut …",
       "pilihan": [
         { "teks": "Pembeli", "benar": true },
@@ -105,7 +105,7 @@
     },
     {
       "tema": "jualbeli",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/penjual.webp' alt='Penjual melayani pembeli di warung'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/jualbeli/penjual.webp' alt='Penjual melayani pembeli di warung'>",
       "pertanyaan": "Orang pada gambar menjual barang. Orang yang menjual disebut …",
       "pilihan": [
         { "teks": "Penjual", "benar": true },
@@ -115,7 +115,7 @@
     },
     {
       "tema": "jualbeli",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/bayar.webp' alt='Pembeli menyerahkan uang kepada penjual'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/jualbeli/bayar.webp' alt='Pembeli menyerahkan uang kepada penjual'>",
       "pertanyaan": "Kegiatan menyerahkan uang kepada penjual disebut …",
       "pilihan": [
         { "teks": "Bayar", "benar": true },
@@ -125,7 +125,7 @@
     },
     {
       "tema": "jualbeli",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/beli.webp' alt='Pembeli mengambil barang lalu membayarnya'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/jualbeli/beli.webp' alt='Pembeli mengambil barang lalu membayarnya'>",
       "pertanyaan": "Kegiatan mengambil barang lalu membayarnya disebut …",
       "pilihan": [
         { "teks": "Beli", "benar": true },
@@ -135,7 +135,7 @@
     },
     {
       "tema": "jualbeli",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/kasir.webp' alt='Kasir menerima pembayaran di toko'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/jualbeli/kasir.webp' alt='Kasir menerima pembayaran di toko'>",
       "pertanyaan": "Orang yang menerima pembayaran di toko disebut …",
       "pilihan": [
         { "teks": "Kasir", "benar": true },
@@ -145,7 +145,7 @@
     },
     {
       "tema": "jualbeli",
-      "cerita": "<img class='foto-cerita' src='assets/profesi/warung.webp' alt='Bangunan warung tempat berjualan'>",
+      "cerita": "<img class='foto-cerita' src='assets/ipu/jualbeli/warung.webp' alt='Bangunan warung tempat berjualan'>",
       "pertanyaan": "Tempat berjualan kecil disebut …",
       "pilihan": [
         { "teks": "Warung", "benar": true },
@@ -160,9 +160,9 @@
       "prompt": "Siapa yang mengajar di sekolah?",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/guru.webp", "benar": true },
-        { "gambar": "assets/profesi/dokter.webp", "benar": false },
-        { "gambar": "assets/profesi/petani.webp", "benar": false }
+        { "gambar": "assets/ipu/profesi/guru.webp", "benar": true },
+        { "gambar": "assets/ipu/profesi/dokter.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/petani.webp", "benar": false }
       ]
     },
     {
@@ -170,9 +170,9 @@
       "prompt": "Siapa yang memeriksa pasien di rumah sakit?",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/dokter.webp", "benar": true },
-        { "gambar": "assets/profesi/guru.webp", "benar": false },
-        { "gambar": "assets/profesi/polisi.webp", "benar": false }
+        { "gambar": "assets/ipu/profesi/dokter.webp", "benar": true },
+        { "gambar": "assets/ipu/profesi/guru.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/polisi.webp", "benar": false }
       ]
     },
     {
@@ -180,9 +180,9 @@
       "prompt": "Siapa yang mengatur lalu lintas di jalan?",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/polisi.webp", "benar": true },
-        { "gambar": "assets/profesi/petani.webp", "benar": false },
-        { "gambar": "assets/profesi/nelayan.webp", "benar": false }
+        { "gambar": "assets/ipu/profesi/polisi.webp", "benar": true },
+        { "gambar": "assets/ipu/profesi/petani.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/nelayan.webp", "benar": false }
       ]
     },
     {
@@ -190,9 +190,9 @@
       "prompt": "Siapa yang menanam padi di sawah?",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/petani.webp", "benar": true },
-        { "gambar": "assets/profesi/pedagang.webp", "benar": false },
-        { "gambar": "assets/profesi/polisi.webp", "benar": false }
+        { "gambar": "assets/ipu/profesi/petani.webp", "benar": true },
+        { "gambar": "assets/ipu/profesi/pedagang.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/polisi.webp", "benar": false }
       ]
     },
     {
@@ -200,9 +200,9 @@
       "prompt": "Siapa yang berjualan di warung?",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/pedagang.webp", "benar": true },
-        { "gambar": "assets/profesi/pembeli.webp", "benar": false },
-        { "gambar": "assets/profesi/nelayan.webp", "benar": false }
+        { "gambar": "assets/ipu/profesi/pedagang.webp", "benar": true },
+        { "gambar": "assets/ipu/jualbeli/pembeli.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/nelayan.webp", "benar": false }
       ]
     },
     {
@@ -210,39 +210,39 @@
       "prompt": "Siapa yang menangkap ikan di laut?",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/nelayan.webp", "benar": true },
-        { "gambar": "assets/profesi/petani.webp", "benar": false },
-        { "gambar": "assets/profesi/dokter.webp", "benar": false }
+        { "gambar": "assets/ipu/profesi/nelayan.webp", "benar": true },
+        { "gambar": "assets/ipu/profesi/petani.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/dokter.webp", "benar": false }
       ]
     },
     {
       "tema": "profesi",
       "prompt": "Di tempat ini bekerja …",
-      "baris": [ { "gambar": "assets/profesi/sekolah.webp" }, { "tanya": true } ],
+      "baris": [ { "gambar": "assets/ipu/profesi/sekolah.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/guru.webp", "benar": true },
-        { "gambar": "assets/profesi/dokter.webp", "benar": false },
-        { "gambar": "assets/profesi/nelayan.webp", "benar": false }
+        { "gambar": "assets/ipu/profesi/guru.webp", "benar": true },
+        { "gambar": "assets/ipu/profesi/dokter.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/nelayan.webp", "benar": false }
       ]
     },
     {
       "tema": "profesi",
       "prompt": "Di tempat ini bekerja …",
-      "baris": [ { "gambar": "assets/profesi/rumah-sakit.webp" }, { "tanya": true } ],
+      "baris": [ { "gambar": "assets/ipu/profesi/rumah-sakit.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/dokter.webp", "benar": true },
-        { "gambar": "assets/profesi/polisi.webp", "benar": false },
-        { "gambar": "assets/profesi/petani.webp", "benar": false }
+        { "gambar": "assets/ipu/profesi/dokter.webp", "benar": true },
+        { "gambar": "assets/ipu/profesi/polisi.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/petani.webp", "benar": false }
       ]
     },
     {
       "tema": "profesi",
       "prompt": "Di tempat ini bekerja …",
-      "baris": [ { "gambar": "assets/profesi/sawah.webp" }, { "tanya": true } ],
+      "baris": [ { "gambar": "assets/ipu/profesi/sawah.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/petani.webp", "benar": true },
-        { "gambar": "assets/profesi/pedagang.webp", "benar": false },
-        { "gambar": "assets/profesi/dokter.webp", "benar": false }
+        { "gambar": "assets/ipu/profesi/petani.webp", "benar": true },
+        { "gambar": "assets/ipu/profesi/pedagang.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/dokter.webp", "benar": false }
       ]
     },
     {
@@ -250,9 +250,9 @@
       "prompt": "Siapa yang membeli barang di warung?",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/pembeli.webp", "benar": true },
-        { "gambar": "assets/profesi/penjual.webp", "benar": false },
-        { "gambar": "assets/profesi/kasir.webp", "benar": false }
+        { "gambar": "assets/ipu/jualbeli/pembeli.webp", "benar": true },
+        { "gambar": "assets/ipu/jualbeli/penjual.webp", "benar": false },
+        { "gambar": "assets/ipu/jualbeli/kasir.webp", "benar": false }
       ]
     },
     {
@@ -260,9 +260,9 @@
       "prompt": "Siapa yang menjual barang di warung?",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/penjual.webp", "benar": true },
-        { "gambar": "assets/profesi/pembeli.webp", "benar": false },
-        { "gambar": "assets/profesi/guru.webp", "benar": false }
+        { "gambar": "assets/ipu/jualbeli/penjual.webp", "benar": true },
+        { "gambar": "assets/ipu/jualbeli/pembeli.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/guru.webp", "benar": false }
       ]
     },
     {
@@ -270,9 +270,9 @@
       "prompt": "Siapa yang menerima pembayaran di kasir?",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/kasir.webp", "benar": true },
-        { "gambar": "assets/profesi/pembeli.webp", "benar": false },
-        { "gambar": "assets/profesi/guru.webp", "benar": false }
+        { "gambar": "assets/ipu/jualbeli/kasir.webp", "benar": true },
+        { "gambar": "assets/ipu/jualbeli/pembeli.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/guru.webp", "benar": false }
       ]
     },
     {
@@ -280,9 +280,9 @@
       "prompt": "Pilih foto kegiatan membayar.",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/bayar.webp", "benar": true },
-        { "gambar": "assets/profesi/beli.webp", "benar": false },
-        { "gambar": "assets/profesi/warung.webp", "benar": false }
+        { "gambar": "assets/ipu/jualbeli/bayar.webp", "benar": true },
+        { "gambar": "assets/ipu/jualbeli/beli.webp", "benar": false },
+        { "gambar": "assets/ipu/jualbeli/warung.webp", "benar": false }
       ]
     },
     {
@@ -290,9 +290,9 @@
       "prompt": "Pilih foto kegiatan membeli barang.",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/beli.webp", "benar": true },
-        { "gambar": "assets/profesi/bayar.webp", "benar": false },
-        { "gambar": "assets/profesi/penjual.webp", "benar": false }
+        { "gambar": "assets/ipu/jualbeli/beli.webp", "benar": true },
+        { "gambar": "assets/ipu/jualbeli/bayar.webp", "benar": false },
+        { "gambar": "assets/ipu/jualbeli/penjual.webp", "benar": false }
       ]
     },
     {
@@ -300,9 +300,9 @@
       "prompt": "Pilih foto tempat berjualan.",
       "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "gambar": "assets/profesi/warung.webp", "benar": true },
-        { "gambar": "assets/profesi/sekolah.webp", "benar": false },
-        { "gambar": "assets/profesi/sawah.webp", "benar": false }
+        { "gambar": "assets/ipu/jualbeli/warung.webp", "benar": true },
+        { "gambar": "assets/ipu/profesi/sekolah.webp", "benar": false },
+        { "gambar": "assets/ipu/profesi/sawah.webp", "benar": false }
       ]
     }
   ]

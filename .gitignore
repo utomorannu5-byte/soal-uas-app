@@ -1,3 +1,3 @@
 # Foto sumber asli (JPG/PNG) tidak perlu di-commit;
-# yang dipakai aplikasi hanya hasil crop WebP di folder yang sama.
-assets/profesi/*.jpeg
+# yang dipakai aplikasi hanya hasil crop WebP di folder mapel.
+assets/sumber/*.jpeg
