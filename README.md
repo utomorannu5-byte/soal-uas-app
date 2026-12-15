@@ -50,7 +50,7 @@ soal-uas-app/
 │   └── pai/            # Gambar huruf hijaiah & gerakan salat (WebP)
 ├── data/
 │   ├── pai.json        # Soal PAI (verbal + nonverbal gambar hijaiah & gerakan salat)
-│   ├── bahasa.json     # Soal Bahasa (huruf hilang, susun kalimat, huruf awal, urutan gambar)
+│   ├── bahasa.json     # Soal Bahasa (huruf hilang, susun kalimat, kata rumpang)
 │   ├── matematika.json # Soal Matematika (verbal + nonverbal)
 │   ├── ipa.json        # Soal IPA (verbal + nonverbal)
 │   ├── ipu.json        # Soal IPU (verbal + nonverbal)
@@ -104,7 +104,7 @@ npx http-server -p 5500
 | 1 | `js/app.js` | Rata-rata rapor menggunakan `riwayat.length` (semua siswa) alih-alih `riwayatCetak.length` (terfilter) | Digunakan `riwayatCetak.length` untuk perhitungan rata-rata dan total |
 | 2 | `js/kuis.js` | Tombol Lanjut/Coba Lagi membuat siswa bisa melewati soal yang belum benar dan nilai tidak mencerminkan percobaan | Soal wajib benar, lanjut otomatis setelah 2 detik, poin per percobaan 100/95/90/…/70 |
 | 3 | `js/app.js` | Redundansi pengisian `rNama`/`rKelas` di `cetakRapor()` | Dihapus variabel duplikat, tersisa satu sumber kebenaran |
-| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v10`) |
+| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v11`) |
 | 5 | `js/app.js` | `gantiSiswa()` didefinisikan dua kali; versi terakhir mengakses elemen form yang sudah dihapus | Duplikat dihapus, tombol kembali ke pilihan kelas dan membersihkan `localStorage` |
 | 6 | `js/app.js` | Filter "Semua Siswa" tidak berfungsi karena string kosong dianggap falsy | Filter dibaca dengan pengecekan `!== null` |
 | 7 | `js/app.js` | Data impor GAS memakai nama mapel lengkap sehingga tidak muncul di grafik | Saat impor dan render grafik, nama mapel dipetakan ke id `MAPEL_DATA` |
@@ -136,7 +136,7 @@ Mata pelajaran **Pendidikan Agama Islam** kini punya 15 soal nonverbal berbasis 
 
 - Format soal: teks pertanyaan (mis. “Manakah gambar huruf Jim?”) + 4 tombol gambar.
 - Gambar disimpan di `assets/pai/hijaiyah/` dan `assets/pai/salat/` format **WebP** ukuran 400×400 px.
-- Ukuran total aset ~80 KB; dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v10`) untuk akses offline.
+- Ukuran total aset ~80 KB; dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v11`) untuk akses offline.
 - Sumber gambar: Wikimedia Commons (Public domain & CC BY-SA 3.0), lihat `assets/pai/KREDIT.md`.
 - Engine kuis (`js/kuis.js`) mendeteksi field `gambar` pada pilihan dan merender `<img>`.
 - Soal adab lama dihapus agar total tetap 15 soal.
@@ -170,12 +170,27 @@ Mata pelajaran **Berhitung** kini punya 15 soal nonverbal bertema uang & belanja
 
 ---
 
-## 🔤 Soal Bahasa (Huruf & Menyusun Kalimat)
+## 🔤 Soal Bahasa (Huruf, Kata & Menyusun Kalimat)
 
-Mapel **Berbahasa** berisi 15 soal verbal + 15 soal nonverbal yang benar-benar menguji bahasa (bukan hitung-hitungan).
+Mapel **Berbahasa** berisi 15 soal verbal + 15 soal nonverbal yang menguji huruf, ejaan, dan menyusun kalimat.
 
 | Mode | Jenis | Jumlah | Contoh |
 |---|---|---:|---|
+| Verbal | Huruf hilang | 8 | `B▢KU` → pilih **U** |
+| Verbal | Susun kalimat (3 kata) | 7 | `susu · minum · Adik` → **Adik minum susu.** |
+| Nonverbal | Benda di sekolah | 5 | ✏️ `P_NSIL` → pilih **E** (PENSIL) |
+| Nonverbal | Uang | 5 | foto Rp1.000 → `S_RIB_` → **E, U** (SERIBU) |
+| Nonverbal | Transaksi | 5 | 🏪 `WA_UN_` → **R, G** (WARUNG) |
+
+- Soal nonverbal menampilkan satu gambar + kata berlubang. Siswa mengetuk huruf yang hilang; setiap kotak punya 3 pilihan huruf besar (tanpa mengetik).
+- Sebagian besar soal punya 1 kotak; kata panjang (SERIBU, LIMA RIBU, WARUNG, PENJUAL, PEMBELI) punya 2 kotak dengan label "Huruf ke-1" dan "Huruf ke-2".
+- Topik uang memakai foto uang asli dari `assets/matematika/uang/` (Rp1.000 untuk SERIBU, Rp5.000 untuk LIMA RIBU); soal lain memakai emoji.
+- Huruf yang dikosongkan tidak pernah muncul dua kali di kata itu, jadi jawabannya selalu tunggal.
+- Kotak dinilai setelah **semua** kotak terisi. Salah = percobaan gagal (poin −5); setelah salah kedua, huruf benar diisi otomatis dan tinggal diklik.
+- Riwayat, rapor, dan data GAS mencatat **kata lengkap** (mis. `SERIBU`), bukan potongan huruf.
+- Urutan soal tetap: sekolah → uang → transaksi.
+
+---|---|---:|---|
 | Verbal | Huruf hilang | 8 | `B▢KU` → pilih **U** |
 | Verbal | Susun kalimat (3 kata) | 7 | `susu · minum · Adik` → **Adik minum susu.** |
 | Nonverbal | Huruf awal gambar | 10 | 🍌 → pilih **P** (Pisang) |

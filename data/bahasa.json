@@ -1,6 +1,6 @@
 {
   "mataPelajaran": "Berbahasa",
-  "deskripsi": "Huruf & Menyusun Kalimat",
+  "deskripsi": "Huruf, Kata & Kalimat",
   "warna": "#1565c0",
   "soalVerbal": [
     {
@@ -291,342 +291,357 @@
   ],
   "soalNonverbal": [
     {
-      "tema": "hurufawal",
-      "prompt": "Huruf awal gambar ini apa?",
+      "tema": "sekolah",
+      "prompt": "Lengkapi kata sesuai gambar.",
       "baris": [
         {
-          "emoji": "🍌"
+          "emoji": "✏️"
         }
       ],
-      "pilihan": [
+      "kata": "P_NSIL",
+      "lengkap": "PENSIL",
+      "rumpang": [
         {
-          "isi": "A",
-          "benar": false
-        },
-        {
-          "isi": "P",
-          "benar": true
-        },
-        {
-          "isi": "B",
-          "benar": false
+          "jawab": "E",
+          "pilihan": [
+            "U",
+            "E",
+            "A"
+          ]
         }
       ]
     },
     {
-      "tema": "hurufawal",
-      "prompt": "Huruf awal gambar ini apa?",
+      "tema": "sekolah",
+      "prompt": "Lengkapi kata sesuai gambar.",
       "baris": [
         {
-          "emoji": "🐟"
+          "emoji": "📕"
         }
       ],
-      "pilihan": [
+      "kata": "BU_U",
+      "lengkap": "BUKU",
+      "rumpang": [
         {
-          "isi": "I",
-          "benar": true
-        },
-        {
-          "isi": "E",
-          "benar": false
-        },
-        {
-          "isi": "A",
-          "benar": false
+          "jawab": "K",
+          "pilihan": [
+            "K",
+            "T",
+            "M"
+          ]
         }
       ]
     },
     {
-      "tema": "hurufawal",
-      "prompt": "Huruf awal gambar ini apa?",
+      "tema": "sekolah",
+      "prompt": "Lengkapi kata sesuai gambar.",
       "baris": [
         {
-          "emoji": "🧹"
+          "emoji": "🪑"
         }
       ],
-      "pilihan": [
+      "kata": "K_RSI",
+      "lengkap": "KURSI",
+      "rumpang": [
         {
-          "isi": "M",
-          "benar": false
-        },
-        {
-          "isi": "S",
-          "benar": true
-        },
-        {
-          "isi": "P",
-          "benar": false
+          "jawab": "U",
+          "pilihan": [
+            "O",
+            "A",
+            "U"
+          ]
         }
       ]
     },
     {
-      "tema": "hurufawal",
-      "prompt": "Huruf awal gambar ini apa?",
+      "tema": "sekolah",
+      "prompt": "Lengkapi kata sesuai gambar.",
       "baris": [
         {
-          "emoji": "🥚"
+          "emoji": "🚪"
         }
       ],
-      "pilihan": [
+      "kata": "P_NTU",
+      "lengkap": "PINTU",
+      "rumpang": [
         {
-          "isi": "D",
-          "benar": false
-        },
-        {
-          "isi": "K",
-          "benar": false
-        },
-        {
-          "isi": "T",
-          "benar": true
+          "jawab": "I",
+          "pilihan": [
+            "A",
+            "I",
+            "E"
+          ]
         }
       ]
     },
     {
-      "tema": "hurufawal",
-      "prompt": "Huruf awal gambar ini apa?",
+      "tema": "sekolah",
+      "prompt": "Lengkapi kata sesuai gambar.",
       "baris": [
         {
-          "emoji": "🐔"
+          "emoji": "🖍️"
         }
       ],
-      "pilihan": [
+      "kata": "KR_YON",
+      "lengkap": "KRAYON",
+      "rumpang": [
         {
-          "isi": "A",
-          "benar": true
-        },
-        {
-          "isi": "U",
-          "benar": false
-        },
-        {
-          "isi": "I",
-          "benar": false
+          "jawab": "A",
+          "pilihan": [
+            "E",
+            "O",
+            "A"
+          ]
         }
       ]
     },
     {
-      "tema": "hurufawal",
-      "prompt": "Huruf awal gambar ini apa?",
-      "baris": [
-        {
-          "emoji": "💰"
-        }
-      ],
-      "pilihan": [
-        {
-          "isi": "O",
-          "benar": false
-        },
-        {
-          "isi": "U",
-          "benar": true
-        },
-        {
-          "isi": "A",
-          "benar": false
-        }
-      ]
-    },
-    {
-      "tema": "hurufawal",
-      "prompt": "Huruf awal gambar ini apa?",
-      "baris": [
-        {
-          "emoji": "🛒"
-        }
-      ],
-      "pilihan": [
-        {
-          "isi": "B",
-          "benar": true
-        },
-        {
-          "isi": "P",
-          "benar": false
-        },
-        {
-          "isi": "D",
-          "benar": false
-        }
-      ]
-    },
-    {
-      "tema": "hurufawal",
-      "prompt": "Huruf awal gambar ini apa?",
-      "baris": [
-        {
-          "emoji": "🏪"
-        }
-      ],
-      "pilihan": [
-        {
-          "isi": "K",
-          "benar": false
-        },
-        {
-          "isi": "S",
-          "benar": false
-        },
-        {
-          "isi": "T",
-          "benar": true
-        }
-      ]
-    },
-    {
-      "tema": "hurufawal",
-      "prompt": "Huruf awal gambar ini apa?",
+      "tema": "uang",
+      "prompt": "Lengkapi nominal uang sesuai gambar.",
       "baris": [
         {
           "emoji": "🪙"
         }
       ],
-      "pilihan": [
+      "kata": "K_IN",
+      "lengkap": "KOIN",
+      "rumpang": [
         {
-          "isi": "C",
-          "benar": false
-        },
-        {
-          "isi": "K",
-          "benar": true
-        },
-        {
-          "isi": "G",
-          "benar": false
+          "jawab": "O",
+          "pilihan": [
+            "U",
+            "O",
+            "E"
+          ]
         }
       ]
     },
     {
-      "tema": "hurufawal",
-      "prompt": "Huruf awal gambar ini apa?",
+      "tema": "uang",
+      "prompt": "Lengkapi nominal uang sesuai gambar.",
+      "baris": [
+        {
+          "gambar": "assets/matematika/uang/uang-1000.webp"
+        }
+      ],
+      "kata": "S_RIB_",
+      "lengkap": "SERIBU",
+      "rumpang": [
+        {
+          "jawab": "E",
+          "pilihan": [
+            "A",
+            "E",
+            "I"
+          ]
+        },
+        {
+          "jawab": "U",
+          "pilihan": [
+            "A",
+            "U",
+            "O"
+          ]
+        }
+      ]
+    },
+    {
+      "tema": "uang",
+      "prompt": "Lengkapi nominal uang sesuai gambar.",
+      "baris": [
+        {
+          "gambar": "assets/matematika/uang/uang-5000.webp"
+        }
+      ],
+      "kata": "LIM_ RIB_",
+      "lengkap": "LIMA RIBU",
+      "rumpang": [
+        {
+          "jawab": "A",
+          "pilihan": [
+            "E",
+            "A",
+            "O"
+          ]
+        },
+        {
+          "jawab": "U",
+          "pilihan": [
+            "A",
+            "U",
+            "O"
+          ]
+        }
+      ]
+    },
+    {
+      "tema": "uang",
+      "prompt": "Lengkapi nominal uang sesuai gambar.",
+      "baris": [
+        {
+          "emoji": "🐷"
+        }
+      ],
+      "kata": "CE_ENGAN",
+      "lengkap": "CELENGAN",
+      "rumpang": [
+        {
+          "jawab": "L",
+          "pilihan": [
+            "R",
+            "L",
+            "T"
+          ]
+        }
+      ]
+    },
+    {
+      "tema": "uang",
+      "prompt": "Lengkapi nominal uang sesuai gambar.",
       "baris": [
         {
           "emoji": "👛"
         }
       ],
-      "pilihan": [
+      "kata": "D_MPET",
+      "lengkap": "DOMPET",
+      "rumpang": [
         {
-          "isi": "D",
-          "benar": true
-        },
-        {
-          "isi": "B",
-          "benar": false
-        },
-        {
-          "isi": "T",
-          "benar": false
+          "jawab": "O",
+          "pilihan": [
+            "U",
+            "I",
+            "O"
+          ]
         }
       ]
     },
     {
-      "tema": "urutan",
-      "prompt": "Pilih urutan yang benar.",
-      "baris": [],
-      "pilihan": [
+      "tema": "transaksi",
+      "prompt": "Lengkapi kata sesuai gambar.",
+      "baris": [
         {
-          "isi": "🌱 → 🌿 → 🌳",
-          "sub": "A",
-          "benar": true
+          "emoji": "🏪"
+        }
+      ],
+      "kata": "WA_UN_",
+      "lengkap": "WARUNG",
+      "rumpang": [
+        {
+          "jawab": "R",
+          "pilihan": [
+            "L",
+            "R",
+            "T"
+          ]
         },
         {
-          "isi": "🌳 → 🌱 → 🌿",
-          "sub": "B",
-          "benar": false
-        },
-        {
-          "isi": "🌿 → 🌳 → 🌱",
-          "sub": "C",
-          "benar": false
+          "jawab": "G",
+          "pilihan": [
+            "K",
+            "N",
+            "G"
+          ]
         }
       ]
     },
     {
-      "tema": "urutan",
-      "prompt": "Pilih urutan yang benar.",
-      "baris": [],
-      "pilihan": [
+      "tema": "transaksi",
+      "prompt": "Lengkapi kata sesuai gambar.",
+      "baris": [
         {
-          "isi": "🥚 → 🐣 → 🐔",
-          "sub": "A",
-          "benar": true
+          "emoji": "🧑‍💼"
+        }
+      ],
+      "kata": "PE_JUA_",
+      "lengkap": "PENJUAL",
+      "rumpang": [
+        {
+          "jawab": "N",
+          "pilihan": [
+            "M",
+            "N",
+            "R"
+          ]
         },
         {
-          "isi": "🐔 → 🥚 → 🐣",
-          "sub": "B",
-          "benar": false
-        },
-        {
-          "isi": "🐣 → 🐔 → 🥚",
-          "sub": "C",
-          "benar": false
+          "jawab": "L",
+          "pilihan": [
+            "N",
+            "L",
+            "K"
+          ]
         }
       ]
     },
     {
-      "tema": "urutan",
-      "prompt": "Pilih urutan yang benar.",
-      "baris": [],
-      "pilihan": [
+      "tema": "transaksi",
+      "prompt": "Lengkapi kata sesuai gambar.",
+      "baris": [
         {
-          "isi": "🐷 → 💰 → 🏦",
-          "sub": "A",
-          "benar": true
+          "emoji": "🛒"
+        }
+      ],
+      "kata": "PEM_EL_",
+      "lengkap": "PEMBELI",
+      "rumpang": [
+        {
+          "jawab": "B",
+          "pilihan": [
+            "P",
+            "B",
+            "S"
+          ]
         },
         {
-          "isi": "🏦 → 🐷 → 💰",
-          "sub": "B",
-          "benar": false
-        },
-        {
-          "isi": "💰 → 🏦 → 🐷",
-          "sub": "C",
-          "benar": false
+          "jawab": "I",
+          "pilihan": [
+            "U",
+            "E",
+            "I"
+          ]
         }
       ]
     },
     {
-      "tema": "urutan",
-      "prompt": "Pilih urutan yang benar.",
-      "baris": [],
-      "pilihan": [
+      "tema": "transaksi",
+      "prompt": "Lengkapi kata sesuai gambar.",
+      "baris": [
         {
-          "isi": "🛒 → 💵 → 🛍️",
-          "sub": "A",
-          "benar": true
-        },
+          "emoji": "💳"
+        }
+      ],
+      "kata": "BA_AR",
+      "lengkap": "BAYAR",
+      "rumpang": [
         {
-          "isi": "💵 → 🛍️ → 🛒",
-          "sub": "B",
-          "benar": false
-        },
-        {
-          "isi": "🛍️ → 🛒 → 💵",
-          "sub": "C",
-          "benar": false
+          "jawab": "Y",
+          "pilihan": [
+            "R",
+            "Y",
+            "N"
+          ]
         }
       ]
     },
     {
-      "tema": "urutan",
-      "prompt": "Pilih urutan yang benar.",
-      "baris": [],
-      "pilihan": [
+      "tema": "transaksi",
+      "prompt": "Lengkapi kata sesuai gambar.",
+      "baris": [
         {
-          "isi": "💵 → 🍞 → 😋",
-          "sub": "A",
-          "benar": true
-        },
+          "emoji": "🧾"
+        }
+      ],
+      "kata": "ST_UK",
+      "lengkap": "STRUK",
+      "rumpang": [
         {
-          "isi": "😋 → 💵 → 🍞",
-          "sub": "B",
-          "benar": false
-        },
-        {
-          "isi": "🍞 → 😋 → 💵",
-          "sub": "C",
-          "benar": false
+          "jawab": "R",
+          "pilihan": [
+            "O",
+            "E",
+            "R"
+          ]
         }
       ]
     }

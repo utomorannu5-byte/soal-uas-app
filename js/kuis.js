@@ -18,6 +18,10 @@ const kuis = {
   timerLanjut: null,
   timerAktifkan: null,
   jawabanSiswa: [],  // hasil final per soal: { tema, percobaan, poin, ... }
+  kotakRumpang: [],  // kotak huruf hilang pada soal aktif (nonverbal)
+  barisRumpang: [],  // baris tombol huruf untuk tiap kotak
+  rumpangIsi: [],    // huruf yang sudah dipilih siswa per kotak
+  rumpangTerbuka: false, // true setelah jawaban benar ditampilkan (salah kedua)
 
   // Ganti URL ini dengan URL Web App Google Apps Script yang sudah di-deploy
   GAS_URL: 'https://script.google.com/macros/s/AKfycbzx6EDgKk0Qy_SqXOT59jFUNlUWxVS8obL6pQa0VGvbZNlgaJwXjGF03P_PVZWkewVa/exec',
@@ -133,6 +137,10 @@ const kuis = {
     area.innerHTML = '';
     fb.textContent = '';
     fb.className = 'feedback-kuis';
+    this.kotakRumpang = [];
+    this.barisRumpang = [];
+    this.rumpangIsi = [];
+    this.rumpangTerbuka = false;
     this.sudahJawab = false;
     this.transisi = false;
     this.percobaan = 1;
@@ -161,8 +169,8 @@ const kuis = {
       belanja: '🛒 Tema: Belanja Barang',
       huruf: '🔤 Tema: Huruf Hilang',
       kalimat: '🧩 Tema: Susun Kalimat',
-      hurufawal: '🔤 Tema: Huruf Awal',
-      urutan: '🧩 Tema: Urutan Gambar',
+      sekolah: '🏫 Tema: Benda di Sekolah',
+      transaksi: '🛒 Tema: Transaksi',
       tumbuhan: '🌱 Tema: Tumbuhan',
       waktu: '⏰ Tema: Waktu & Hujan',
       warna: '🎨 Tema: Warna',
@@ -242,7 +250,7 @@ const kuis = {
         if (data.tema === 'jualbeli') g.classList.add('jualbeli');
         if (data.tema === 'uang') g.classList.add('uang');
         if (data.tema === 'belanja') g.classList.add('belanja');
-        if (data.tema === 'hurufawal') g.classList.add('hurufawal');
+        if (data.rumpang) g.classList.add('rumpang');
         g.textContent = item.emoji;
         baris.appendChild(g);
       } else if (item.gambar) {
@@ -251,6 +259,7 @@ const kuis = {
         g.className = 'gambar-soal foto';
         if (data.tema === 'uang') g.classList.add('uang');
         if (data.tema === 'belanja') g.classList.add('belanja');
+        if (data.rumpang) g.classList.add('rumpang');
         const img = document.createElement('img');
         img.src = item.gambar;
         img.alt = item.label ? 'Gambar ' + item.label : 'Gambar soal';
@@ -290,15 +299,17 @@ const kuis = {
     });
     area.appendChild(baris);
 
+    // Soal huruf rumpang: gambar + kata berlubang + tombol huruf per kotak
+    if (data.rumpang) {
+      this.renderKataRumpang(data, area);
+      return;
+    }
+
     const pilih = document.createElement('div');
     pilih.className = 'pilihan-gambar';
     // Pilihan berupa gambar uang butuh kotak lebih lebar (bentuk uang lanskap)
     if (data.pilihan.some(function(p) { return p.gambar && p.gambar.indexOf('/uang/') !== -1; })) {
       pilih.classList.add('pilihan-uang');
-    }
-    // Pilihan berisi deretan emoji (urutan gambar) butuh huruf lebih kecil
-    if (data.tema === 'urutan') {
-      pilih.classList.add('pilihan-urutan');
     }
     data.pilihan.forEach(function(p) {
       const btn = document.createElement('button');
@@ -330,8 +341,98 @@ const kuis = {
     area.appendChild(pilih);
   },
 
+  /* ---------- Nonverbal: kata rumpang (cari huruf yang hilang) ---------- */
+  renderKataRumpang(data, area) {
+    const self = this;
+
+    const kata = document.createElement('div');
+    kata.className = 'kata-rumpang';
+    const kotak = [];
+    for (const ch of data.kata) {
+      if (ch === '_') {
+        const k = document.createElement('span');
+        k.className = 'kotak-rumpang';
+        kata.appendChild(k);
+        kotak.push(k);
+      } else if (ch === ' ') {
+        const spasi = document.createElement('span');
+        spasi.className = 'spasi-rumpang';
+        kata.appendChild(spasi);
+      } else {
+        const huruf = document.createElement('span');
+        huruf.className = 'huruf-rumpang';
+        huruf.textContent = ch;
+        kata.appendChild(huruf);
+      }
+    }
+    area.appendChild(kata);
+
+    const wadah = document.createElement('div');
+    wadah.className = 'rumpang-baris';
+    const baris = [];
+    data.rumpang.forEach(function(item, i) {
+      // Label hanya perlu saat kotak lebih dari satu
+      if (data.rumpang.length > 1) {
+        const label = document.createElement('div');
+        label.className = 'label-kotak';
+        label.textContent = 'Huruf ke-' + (i + 1);
+        wadah.appendChild(label);
+      }
+      const row = document.createElement('div');
+      row.className = 'rumpang-pilihan';
+      item.pilihan.forEach(function(huruf) {
+        const btn = document.createElement('button');
+        btn.className = 'tombol-huruf';
+        btn.textContent = huruf;
+        btn.onclick = function() { self.isiHurufRumpang(i, huruf, btn); };
+        row.appendChild(btn);
+      });
+      wadah.appendChild(row);
+      baris.push(row);
+    });
+    area.appendChild(wadah);
+
+    this.kotakRumpang = kotak;
+    this.barisRumpang = baris;
+    this.rumpangIsi = [];
+  },
+
+  /* Isi satu kotak; setelah semua kotak terisi, nilai jawabannya */
+  isiHurufRumpang(indeks, huruf, tombol) {
+    if (this.sudahJawab || this.transisi) return;
+    const data = this.soal[this.indeks];
+    const kotak = this.kotakRumpang[indeks];
+    if (!kotak) return;
+
+    this.rumpangIsi[indeks] = huruf;
+    kotak.textContent = huruf;
+    kotak.classList.add('terisi');
+
+    // Hanya satu tombol terpilih per baris (bisa diganti sebelum dinilai)
+    this.barisRumpang[indeks].querySelectorAll('button').forEach(function(b) {
+      b.classList.remove('terpilih');
+    });
+    tombol.classList.add('terpilih');
+
+    // Tunggu sampai semua kotak terisi
+    if (this.rumpangIsi.filter(Boolean).length < data.rumpang.length) return;
+
+    const self = this;
+    const benar = data.rumpang.every(function(item, i) {
+      return self.rumpangIsi[i] === item.jawab;
+    });
+    this.kotakRumpang.forEach(function(k, i) {
+      k.classList.add(benar ? 'benar' : (self.rumpangIsi[i] === data.rumpang[i].jawab ? 'benar' : 'salah'));
+    });
+
+    this.pilihJawaban(tombol, benar, {
+      jawabanSiswa: data.lengkap,
+      jawabanBenar: data.lengkap
+    });
+  },
+
   /* ---------- Pilih jawaban ---------- */
-  pilihJawaban(tombol, isBenar) {
+  pilihJawaban(tombol, isBenar, opsi) {
     if (this.sudahJawab || this.transisi) return;
     this.sudahJawab = true;
     this.transisi = true;
@@ -354,6 +455,8 @@ const kuis = {
     let pertanyaanTeks = '';
     if (this.mode === 'verbal') {
       pertanyaanTeks = data.pertanyaan;
+    } else if (data.rumpang) {
+      pertanyaanTeks = (data.prompt || 'Soal nonverbal') + ' (' + data.kata + ')';
     } else {
       pertanyaanTeks = data.prompt || 'Soal nonverbal';
     }
@@ -362,7 +465,11 @@ const kuis = {
     let jawabanSiswaTeks = '';
     let jawabanBenarTeks = '';
 
-    if (this.mode === 'verbal') {
+    if (opsi) {
+      // Soal kata rumpang: catat kata lengkap, bukan potongan huruf
+      jawabanSiswaTeks = opsi.jawabanSiswa || '';
+      jawabanBenarTeks = opsi.jawabanBenar || '';
+    } else if (this.mode === 'verbal') {
       // Hapus huruf pilihan (A, B, C, D) dari teks tombol
       jawabanSiswaTeks = tombol.textContent.replace(/^[A-D]\s*/, '').trim();
       const correctOpt = data.pilihan.find(p => p.benar);
@@ -429,6 +536,10 @@ const kuis = {
 
   /* Tandai pilihan yang benar (dipakai setelah salah kedua) */
   tandaiJawabanBenar(data) {
+    if (data.rumpang) {
+      this.tandaiRumpang(data);
+      return;
+    }
     const btns = document.querySelectorAll('#areaSoal button');
     data.pilihan.forEach(function(p) {
       if (!p.benar) return;
@@ -451,6 +562,25 @@ const kuis = {
     });
   },
 
+  /* Tampilkan huruf benar pada semua kotak (setelah salah kedua) */
+  tandaiRumpang(data) {
+    const self = this;
+    this.rumpangTerbuka = true;
+    data.rumpang.forEach(function(item, i) {
+      const kotak = self.kotakRumpang[i];
+      const row = self.barisRumpang[i];
+      if (!kotak || !row) return;
+      kotak.textContent = item.jawab;
+      kotak.classList.remove('salah');
+      kotak.classList.add('terisi', 'benar');
+      self.rumpangIsi[i] = item.jawab;
+      row.querySelectorAll('button').forEach(function(b) {
+        b.classList.remove('terpilih');
+        if (b.textContent === item.jawab) b.classList.add('benar');
+      });
+    });
+  },
+
   /* Aktifkan lagi pilihan setelah jawaban salah */
   aktifkanPilihan() {
     const semua = document.querySelectorAll('#areaSoal button');
@@ -462,6 +592,20 @@ const kuis = {
     this.sudahJawab = false;
     this.transisi = false;
     this.timerAktifkan = null;
+
+    // Kosongkan lagi kotak huruf rumpang, kecuali jawaban sudah ditampilkan
+    if (!this.rumpangTerbuka) {
+      this.kotakRumpang.forEach(function(k) {
+        k.textContent = '';
+        k.classList.remove('terisi', 'benar', 'salah');
+      });
+      this.barisRumpang.forEach(function(row) {
+        row.querySelectorAll('button').forEach(function(b) {
+          b.classList.remove('terpilih');
+        });
+      });
+      this.rumpangIsi = [];
+    }
   },
 
   /* ---------- Navigasi otomatis ---------- */

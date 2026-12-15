@@ -45,19 +45,24 @@ Jika dokumentasi dan kode berbeda, percayai kode; `README.md` adalah dokumentasi
 - **Kirim nilai ke GAS memakai `mode: 'no-cors'`**: response tidak bisa dibaca dan error tidak terlihat. Pastikan deployment GAS di-set "Anyone", lalu cek baris baru di spreadsheet.
 - **`localStorage`** key: `slb_siswa`, `slb_riwayat`, `slb_filter_siswa`. Halaman utama **selalu** dibuka di section sambutan "Pilih Kelas" (`app.init()` memanggil `tampilkanPilihKelas()`); siswa terakhir **tidak** dipulihkan otomatis karena laptop dipakai bergantian. `slb_siswa` hanya ditulis `index.html`/`app.js` dan dibaca `kuis.js` untuk mengisi nama & kelas pada hasil kuis.
 - **Dedupe GAS** memakai kunci `tanggal|namaSiswa|namaMapel`. Mengubah format `tanggal` akan menduplikasi data.
-- **`CACHE_NAME` di `service-worker.js` harus di-bump** setiap kali file shell/data/aset berubah. Service worker bersifat *cache-first* untuk origin yang sama, jadi tanpa bump browser menyajikan versi lama. File baru juga harus ditambahkan ke `SHELL_FILES`/`DATA_FILES`/`ASSET_FILES`. Saat ini `v10` (soal Bahasa huruf/kalimat + Berhitung gambar + foto siswa).
+- **`CACHE_NAME` di `service-worker.js` harus di-bump** setiap kali file shell/data/aset berubah. Service worker bersifat *cache-first* untuk origin yang sama, jadi tanpa bump browser menyajikan versi lama. File baru juga harus ditambahkan ke `SHELL_FILES`/`DATA_FILES`/`ASSET_FILES`. Saat ini `v11` (soal Bahasa kata rumpang + huruf/kalimat + Berhitung gambar + foto siswa).
 - Service worker memakai `ignoreSearch` (agar `kuis.html?mapel=...` tetap terbuka offline), serta `skipWaiting()`/`clients.claim()` agar versi baru langsung aktif. Jangan hapus tanpa menggantinya dengan strategi update lain.
 - **Offline tidak penuh**: `index.html` memuat Tailwind dan Chart.js dari CDN, sedangkan service worker hanya menangani origin sendiri. Tanpa internet, styling dan grafik bisa gagal walau halaman ter-cache.
 - **Skor kuis = `Math.round(totalPoin / total)`**, dengan poin per soal `Math.max(70, 100 - (percobaan - 1) * 5)`. Soal wajib benar sebelum lanjut; jawaban benar baru ditandai setelah salah kedua. `benar` yang dikirim ke GAS adalah jumlah soal benar pada **percobaan pertama**. Ambang predikat warna (70/40) dan `getPredikat()` (85/70/55/40) terpisah — jaga konsistensi jika mengubah kebijakan nilai.
 - Navigasi kuis memakai timer (`timerLanjut` 2 detik setelah jawaban benar, `timerAktifkan` 1 detik setelah jawaban salah). Selalu batalkan timer lewat `bersihkanTimer()` saat pindah soal; jangan menambah timer baru tanpa membersihkannya.
+- **Soal kata rumpang** memakai alur sendiri: `isiHurufRumpang()` mengisi kotak dan penilaian baru jalan setelah **semua** kotak terisi; `pilihJawaban()` dipanggil dengan parameter ketiga `{ jawabanSiswa, jawabanBenar }` agar riwayat mencatat kata lengkap. `aktifkanPilihan()` hanya mengosongkan kotak bila `rumpangTerbuka === false` — setelah salah kedua kotak sengaja dibiarkan terisi (jawaban benar ditandai).
 
 ## Format data soal (field dibaca persis, jangan rename)
 
 Verbal: `{ "tema", "cerita" (boleh HTML), "pertanyaan", "pilihan": [{ "teks", "benar" }] }`
 Nonverbal: `{ "tema", "prompt", "baris": [{ "emoji" } | { "uang" } | { "gambar", "label"? } | { "op" } | { "tanya" }], "pilihan": [{ "isi", "sub", "benar" } | { "gambar", "sub", "benar" }] }`
+Nonverbal kata rumpang: `{ "tema", "prompt", "baris": [{ "emoji" } | { "gambar" }], "kata": "S_RIB_", "lengkap": "SERIBU", "rumpang": [{ "jawab": "E", "pilihan": ["A", "E", "I"] }, ...] }`
+- Jumlah `_` di `kata` wajib sama dengan panjang `rumpang`, dan `kata` harus sepanjang `lengkap` (spasi dihitung, boleh ada satu spasi seperti `"LIM_ RIB_"`).
+- Huruf `jawab` **tidak boleh muncul lebih dari sekali** di `lengkap`; kalau dobel, jawabannya ambigu (mis. `BUKU` jangan dikosongkan di huruf U).
+- `lengkap` dipakai untuk riwayat, rapor, dan GAS — bukan potongan huruf.
 
 Menambah `tema` baru juga perlu entri di `labelTema` dan pemetaan class di `renderNonverbal()` (`js/kuis.js`); tanpa itu badge tampil generik dan styling gambar tidak aktif.
-- Tema Bahasa: `huruf` & `kalimat` (verbal), `hurufawal` & `urutan` (nonverbal). Pilihan huruf memakai `{ "isi": "P", "benar": true }` **tanpa `sub`** (sub-label hanya dibuat bila ada); pilihan urutan memakai `isi` berisi emoji bergaya `"🌱 → 🌿 → 🌳"` + `sub` A/B/C dan class `.pilihan-urutan`.
+- Tema Bahasa: `huruf` & `kalimat` (verbal), `sekolah`, `uang`, `transaksi` (nonverbal kata rumpang). Soal nonverbal lama (`hurufawal` & `urutan`) sudah dihapus; jangan mengembalikan `pilihan` pada soal yang punya `rumpang`.
 
 ## Kontrak data dashboard (sudah diperbaiki — jangan diregresi)
 

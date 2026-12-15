@@ -1191,6 +1191,113 @@ body {
   margin-top: 6px;
 }
 
+/* Kata berlubang pada soal nonverbal (cari huruf yang hilang) */
+.kata-rumpang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 4px 0 18px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #1565c0;
+}
+
+.huruf-rumpang {
+  padding: 0 2px;
+}
+
+.spasi-rumpang {
+  width: 20px;
+}
+
+.kotak-rumpang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 56px;
+  margin: 0 2px;
+  border: 3px dashed #90caf9;
+  border-radius: 10px;
+  background: #fff;
+  color: #1565c0;
+}
+
+.kotak-rumpang.terisi {
+  border-style: solid;
+  border-color: #42a5f5;
+}
+
+.kotak-rumpang.benar {
+  border-color: #43a047;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.kotak-rumpang.salah {
+  border-color: #e53935;
+  background: #ffebee;
+  color: #c62828;
+}
+
+/* Baris tombol huruf untuk tiap kotak kosong */
+.rumpang-baris {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.label-kotak {
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+}
+
+.rumpang-pilihan {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.tombol-huruf {
+  width: 66px;
+  height: 66px;
+  font-size: 1.9rem;
+  font-weight: bold;
+  color: #1565c0;
+  background: #fff;
+  border: 3px solid #90caf9;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.tombol-huruf:hover:not(:disabled) {
+  background: #e3f2fd;
+  transform: translateY(-2px);
+}
+
+.tombol-huruf.terpilih {
+  background: #e3f2fd;
+  border-color: #1565c0;
+}
+
+.tombol-huruf.benar {
+  background: #e8f5e9;
+  border-color: #43a047;
+  color: #2e7d32;
+}
+
+.tombol-huruf.salah {
+  background: #ffebee;
+  border-color: #e53935;
+  color: #c62828;
+}
+
 .pertanyaan-kuis {
   font-size: 1.25rem;
   font-weight: bold;
@@ -1298,7 +1405,7 @@ body {
 .gambar-soal.hitung { background: #fff3e0; border-color: #ffb74d; }
 .gambar-soal.jualbeli { background: #e8f5e9; border-color: #a5d6a7; }
 .gambar-soal.belanja { background: #fff3e0; border-color: #ffb74d; }
-.gambar-soal.hurufawal { background: #e3f2fd; border-color: #90caf9; font-size: 84px; }
+.gambar-soal.rumpang { background: #e3f2fd; border-color: #90caf9; font-size: 84px; }
 
 /* Gambar asli di area soal (uang & barang belanja) */
 .gambar-soal.foto {
@@ -1324,6 +1431,16 @@ body {
   color: #e65100;
   line-height: 1.1;
   white-space: nowrap;
+}
+
+/* Foto uang pada soal huruf rumpang: beri ruang lebih besar */
+.gambar-soal.foto.rumpang {
+  padding: 10px 12px;
+}
+
+.gambar-soal.foto.rumpang img {
+  max-width: 200px;
+  max-height: 130px;
 }
 
 
@@ -1379,19 +1496,6 @@ body {
 .pilihan-gambar.pilihan-uang button img {
   width: 200px;
   height: 100px;
-}
-
-/* Pilihan berisi deretan emoji (urutan gambar) */
-.pilihan-gambar.pilihan-urutan button {
-  font-size: 30px;
-  min-width: 0;
-  flex: 1 1 190px;
-  padding: 16px 12px;
-  white-space: nowrap;
-}
-
-.pilihan-gambar.pilihan-urutan button .sub {
-  font-size: 15px;
 }
 
 .pilihan-gambar button:hover:not(:disabled) {
@@ -1554,13 +1658,12 @@ body {
 
   .kata-soal { font-size: 2rem; letter-spacing: 8px; }
   .kata-acak { font-size: 1.15rem; }
-  .gambar-soal.hurufawal { font-size: 68px; }
+  .gambar-soal.rumpang { font-size: 68px; }
 
-  .pilihan-gambar.pilihan-urutan button {
-    font-size: 24px;
-    flex: 1 1 150px;
-    padding: 12px 10px;
-  }
+  .kata-rumpang { font-size: 2rem; }
+  .kotak-rumpang { width: 38px; height: 48px; }
+  .tombol-huruf { width: 56px; height: 56px; font-size: 1.6rem; }
+  .gambar-soal.foto.rumpang img { max-width: 170px; max-height: 110px; }
 
   .pilihan-gambar.pilihan-uang button {
     min-width: 180px;
@@ -1582,13 +1685,15 @@ body {
 
   .kata-soal { font-size: 1.8rem; letter-spacing: 6px; }
   .kata-acak { font-size: 1.05rem; }
-  .gambar-soal.hurufawal { font-size: 56px; }
+  .gambar-soal.rumpang { font-size: 56px; }
 
-  .pilihan-gambar.pilihan-urutan button {
-    font-size: 20px;
-    flex: 1 1 100%;
-    padding: 12px 8px;
-  }
+  .kata-rumpang { font-size: 1.7rem; gap: 2px; }
+  .huruf-rumpang { padding: 0; }
+  .kotak-rumpang { width: 32px; height: 42px; border-width: 2px; margin: 0; }
+  .spasi-rumpang { width: 12px; }
+  .rumpang-pilihan { gap: 10px; }
+  .tombol-huruf { width: 50px; height: 50px; font-size: 1.45rem; border-width: 2px; }
+  .gambar-soal.foto.rumpang img { max-width: 140px; max-height: 90px; }
 
   .pilihan-gambar.pilihan-uang { gap: 8px; }
   .pilihan-gambar.pilihan-uang button {
