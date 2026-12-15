@@ -176,7 +176,7 @@ const kuis = {
       warna: '🎨 Tema: Warna',
       alat: '🖍️ Tema: Alat',
       lipat: '📄 Tema: Melipat',
-      profesi: '👨‍⚕️ Tema: Profesi',
+      profesi: '💼 Tema: Profesi',
       warung: '🛒 Tema: Warung',
       salat: '🕌 Tema: Gerakan Salat'
     };
@@ -261,6 +261,8 @@ const kuis = {
         if (data.tema === 'belanja') g.classList.add('belanja');
         // Foto ilustrasi IPA (potret 9:16) butuh ruang lebih tinggi
         if (data.tema === 'tumbuhan' || data.tema === 'waktu') g.classList.add('ipa');
+        // Foto IPU (profesi & jual beli) juga potret, beri ruang lebih tinggi
+        if (data.tema === 'profesi' || data.tema === 'jualbeli') g.classList.add('ipu');
         if (data.rumpang) g.classList.add('rumpang');
         const img = document.createElement('img');
         img.src = item.gambar;
@@ -309,14 +311,14 @@ const kuis = {
 
     const pilih = document.createElement('div');
     pilih.className = 'pilihan-gambar';
-    // Pilihan IPA: kata nama bagian tumbuhan / foto waktu
-    if (data.tema === 'tumbuhan' || data.tema === 'waktu') {
-      pilih.classList.add('pilihan-ipa');
-      // Pilihan berupa kata butuh font lebih kecil; pilihan foto/emoji tetap besar
+    // Pilihan IPA/IPU berupa kata butuh font lebih kecil;
+    // pilihan foto/emoji tetap besar seperti biasa
+    const temaKata = ['tumbuhan', 'waktu', 'profesi', 'jualbeli'].indexOf(data.tema) !== -1;
+    if (temaKata) {
       const semuaKata = data.pilihan.every(function(p) {
         return !p.gambar && typeof p.isi === 'string' && /[A-Za-z]/.test(p.isi);
       });
-      if (semuaKata) pilih.classList.add('pilihan-kata-ipa');
+      if (semuaKata) pilih.classList.add('pilihan-kata');
     }
     // Pilihan berupa gambar uang butuh kotak lebih lebar (bentuk uang lanskap)
     if (data.pilihan.some(function(p) { return p.gambar && p.gambar.indexOf('/uang/') !== -1; })) {

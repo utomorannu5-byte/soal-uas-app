@@ -1,6 +1,6 @@
 {
   "mataPelajaran": "Ilmu Pengetahuan Umum",
-  "deskripsi": "Profesi & Berbelanja ke Warung",
+  "deskripsi": "Profesi & Istilah Jual Beli",
   "warna": "#6a1b9a",
   "soalVerbal": [
     {
@@ -157,152 +157,152 @@
   "soalNonverbal": [
     {
       "tema": "profesi",
-      "prompt": "Siapa yang memeriksa pasien sakit?",
-      "baris": [ { "emoji": "🏥" }, { "tanya": true } ],
+      "prompt": "Profesi orang ini adalah …",
+      "baris": [ { "gambar": "assets/profesi/guru.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "👨‍⚕️", "sub": "Dokter", "benar": true },
-        { "isi": "👮", "sub": "Polisi", "benar": false },
-        { "isi": "🧑‍🌾", "sub": "Petani", "benar": false }
+        { "isi": "Guru", "benar": true },
+        { "isi": "Dokter", "benar": false },
+        { "isi": "Polisi", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Siapa yang berjualan di pasar?",
-      "baris": [ { "emoji": "🛒" }, { "tanya": true } ],
+      "prompt": "Profesi orang ini adalah …",
+      "baris": [ { "gambar": "assets/profesi/dokter.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "🧑‍🏫", "sub": "Guru", "benar": false },
-        { "isi": "🧑‍💼", "sub": "Pedagang", "benar": true },
-        { "isi": "👨‍⚕️", "sub": "Dokter", "benar": false }
+        { "isi": "Dokter", "benar": true },
+        { "isi": "Guru", "benar": false },
+        { "isi": "Petani", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Siapa yang mengatur lalu lintas?",
-      "baris": [ { "emoji": "🚦" }, { "tanya": true } ],
+      "prompt": "Profesi orang ini adalah …",
+      "baris": [ { "gambar": "assets/profesi/polisi.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "👮", "sub": "Polisi", "benar": true },
-        { "isi": "🧑‍🌾", "sub": "Petani", "benar": false },
-        { "isi": "🧑‍🍳", "sub": "Koki", "benar": false }
+        { "isi": "Polisi", "benar": true },
+        { "isi": "Pedagang", "benar": false },
+        { "isi": "Nelayan", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Siapa yang mengajar di sekolah?",
-      "baris": [ { "emoji": "🏫" }, { "tanya": true } ],
+      "prompt": "Profesi orang ini adalah …",
+      "baris": [ { "gambar": "assets/profesi/petani.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "🧑‍🏫", "sub": "Guru", "benar": true },
-        { "isi": "👮", "sub": "Polisi", "benar": false },
-        { "isi": "🧑‍⚕️", "sub": "Dokter", "benar": false }
+        { "isi": "Petani", "benar": true },
+        { "isi": "Nelayan", "benar": false },
+        { "isi": "Pedagang", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Siapa yang bekerja di sawah?",
-      "baris": [ { "emoji": "🌾" }, { "tanya": true } ],
+      "prompt": "Profesi orang ini adalah …",
+      "baris": [ { "gambar": "assets/profesi/pedagang.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "🧑‍🌾", "sub": "Petani", "benar": true },
-        { "isi": "👮", "sub": "Polisi", "benar": false },
-        { "isi": "🧑‍🏫", "sub": "Guru", "benar": false }
+        { "isi": "Pedagang", "benar": true },
+        { "isi": "Pembeli", "benar": false },
+        { "isi": "Petani", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Siapa yang menangkap ikan di laut?",
-      "baris": [ { "emoji": "🎣" }, { "tanya": true } ],
+      "prompt": "Profesi orang ini adalah …",
+      "baris": [ { "gambar": "assets/profesi/nelayan.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "🧑‍🌾", "sub": "Petani", "benar": false },
-        { "isi": "🧑‍🚀", "sub": "Astronaut", "benar": false },
-        { "isi": "🎣", "sub": "Nelayan", "benar": true }
+        { "isi": "Nelayan", "benar": true },
+        { "isi": "Petani", "benar": false },
+        { "isi": "Polisi", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Siapa yang merawat pasien di rumah sakit?",
-      "baris": [ { "emoji": "🏨" }, { "tanya": true } ],
+      "prompt": "Di tempat ini bekerja …",
+      "baris": [ { "gambar": "assets/profesi/sekolah.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "👩‍⚕️", "sub": "Perawat", "benar": true },
-        { "isi": "👮", "sub": "Polisi", "benar": false },
-        { "isi": "🧑‍🏫", "sub": "Guru", "benar": false }
+        { "isi": "Guru", "benar": true },
+        { "isi": "Dokter", "benar": false },
+        { "isi": "Nelayan", "benar": false }
       ]
     },
     {
       "tema": "profesi",
-      "prompt": "Siapa yang mengantar surat dan paket?",
-      "baris": [ { "emoji": "📦" }, { "tanya": true } ],
+      "prompt": "Di tempat ini bekerja …",
+      "baris": [ { "gambar": "assets/profesi/rumah-sakit.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "📮", "sub": "Kurir", "benar": true },
-        { "isi": "👨‍⚕️", "sub": "Dokter", "benar": false },
-        { "isi": "🧑‍🏫", "sub": "Guru", "benar": false }
+        { "isi": "Dokter", "benar": true },
+        { "isi": "Petani", "benar": false },
+        { "isi": "Polisi", "benar": false }
       ]
     },
     {
-      "tema": "warung",
-      "prompt": "Roti Rp3.000 + susu Rp4.000 = ?",
-      "baris": [ { "emoji": "🍞" }, { "uang": "Rp3.000" }, { "op": "+" }, { "emoji": "🥛" }, { "uang": "Rp4.000" }, { "tanya": true } ],
+      "tema": "profesi",
+      "prompt": "Pilih foto tempat petani bekerja.",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "💵", "sub": "Rp6.000", "benar": false },
-        { "isi": "💵", "sub": "Rp7.000", "benar": true },
-        { "isi": "💵", "sub": "Rp8.000", "benar": false }
+        { "gambar": "assets/profesi/sawah.webp", "sub": "Sawah", "benar": true },
+        { "gambar": "assets/profesi/kantor-polisi.webp", "sub": "Kantor Polisi", "benar": false },
+        { "gambar": "assets/profesi/kapal-nelayan.webp", "sub": "Kapal Nelayan", "benar": false }
       ]
     },
     {
-      "tema": "warung",
-      "prompt": "Bayar Rp5.000, harga permen Rp1.000. Kembalian?",
-      "baris": [ { "emoji": "🍬" }, { "uang": "Rp1.000" }, { "emoji": "💰" }, { "uang": "Rp5.000" }, { "tanya": true } ],
+      "tema": "jualbeli",
+      "prompt": "Orang ini membeli barang. Orang yang membeli disebut …",
+      "baris": [ { "gambar": "assets/profesi/pembeli.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "💵", "sub": "Rp3.000", "benar": false },
-        { "isi": "💵", "sub": "Rp4.000", "benar": true },
-        { "isi": "💵", "sub": "Rp5.000", "benar": false }
+        { "isi": "Pembeli", "benar": true },
+        { "isi": "Penjual", "benar": false },
+        { "isi": "Kasir", "benar": false }
       ]
     },
     {
-      "tema": "warung",
-      "prompt": "Uang Rp10.000, beli buku Rp6.000. Sisa?",
-      "baris": [ { "emoji": "📕" }, { "uang": "Rp6.000" }, { "emoji": "💵" }, { "uang": "Rp10.000" }, { "tanya": true } ],
+      "tema": "jualbeli",
+      "prompt": "Orang ini menjual barang. Orang yang menjual disebut …",
+      "baris": [ { "gambar": "assets/profesi/penjual.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "💵", "sub": "Rp3.000", "benar": false },
-        { "isi": "💵", "sub": "Rp4.000", "benar": true },
-        { "isi": "💵", "sub": "Rp5.000", "benar": false }
+        { "isi": "Penjual", "benar": true },
+        { "isi": "Pembeli", "benar": false },
+        { "isi": "Guru", "benar": false }
       ]
     },
     {
-      "tema": "warung",
-      "prompt": "Harga 1 pensil Rp2.000. Beli 2 pensil. Total?",
-      "baris": [ { "emoji": "✏️" }, { "uang": "Rp2.000" }, { "emoji": "✏️" }, { "tanya": true } ],
+      "tema": "jualbeli",
+      "prompt": "Kegiatan menyerahkan uang kepada penjual disebut …",
+      "baris": [ { "gambar": "assets/profesi/bayar.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "💵", "sub": "Rp3.000", "benar": false },
-        { "isi": "💵", "sub": "Rp4.000", "benar": true },
-        { "isi": "💵", "sub": "Rp5.000", "benar": false }
+        { "isi": "Bayar", "benar": true },
+        { "isi": "Beli", "benar": false },
+        { "isi": "Jual", "benar": false }
       ]
     },
     {
-      "tema": "warung",
-      "prompt": "Air Rp2.000 + roti Rp3.000. Bayar Rp10.000. Kembalian?",
-      "baris": [ { "emoji": "🥤" }, { "uang": "Rp2.000" }, { "emoji": "🍞" }, { "uang": "Rp3.000" }, { "emoji": "💰" }, { "uang": "Rp10.000" }, { "tanya": true } ],
+      "tema": "jualbeli",
+      "prompt": "Kegiatan mengambil barang lalu membayarnya disebut …",
+      "baris": [ { "gambar": "assets/profesi/beli.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "💵", "sub": "Rp5.000", "benar": true },
-        { "isi": "💵", "sub": "Rp6.000", "benar": false },
-        { "isi": "💵", "sub": "Rp7.000", "benar": false }
+        { "isi": "Beli", "benar": true },
+        { "isi": "Bayar", "benar": false },
+        { "isi": "Menjual", "benar": false }
       ]
     },
     {
-      "tema": "warung",
-      "prompt": "Pilih barang untuk menjaga kebersihan diri.",
-      "baris": [ { "emoji": "🧼" }, { "tanya": true } ],
+      "tema": "jualbeli",
+      "prompt": "Orang yang menerima pembayaran di toko disebut …",
+      "baris": [ { "gambar": "assets/profesi/kasir.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "🧼", "sub": "Sabun", "benar": true },
-        { "isi": "🍭", "sub": "Permen", "benar": false },
-        { "isi": "🎈", "sub": "Balon", "benar": false }
+        { "isi": "Kasir", "benar": true },
+        { "isi": "Pembeli", "benar": false },
+        { "isi": "Guru", "benar": false }
       ]
     },
     {
-      "tema": "warung",
-      "prompt": "Pilih sikap yang baik saat membeli di warung.",
-      "baris": [ { "emoji": "🛒" }, { "tanya": true } ],
+      "tema": "jualbeli",
+      "prompt": "Tempat berjualan kecil disebut …",
+      "baris": [ { "gambar": "assets/profesi/warung.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "😊", "sub": "Sopan", "benar": true },
-        { "isi": "😠", "sub": "Marah", "benar": false },
-        { "isi": "😢", "sub": "Menangis", "benar": false }
+        { "isi": "Warung", "benar": true },
+        { "isi": "Sekolah", "benar": false },
+        { "isi": "Sawah", "benar": false }
       ]
     }
   ]

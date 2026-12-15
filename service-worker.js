@@ -3,7 +3,7 @@
    Service Worker untuk PWA (offline support)
    ========================================================= */
 
-const CACHE_NAME = 'slb-kuis-v17';
+const CACHE_NAME = 'slb-kuis-v18';
 
 // File shell yang harus di-cache selalu
 const SHELL_FILES = [
@@ -86,6 +86,25 @@ const ASSET_FILES = [
   './assets/bunga.webp',
   './assets/buah.webp',
   './assets/biji.webp',
+
+  // Foto soal IPU (profesi, tempat kerja, istilah jual beli)
+  './assets/profesi/guru.webp',
+  './assets/profesi/dokter.webp',
+  './assets/profesi/polisi.webp',
+  './assets/profesi/petani.webp',
+  './assets/profesi/pedagang.webp',
+  './assets/profesi/nelayan.webp',
+  './assets/profesi/sekolah.webp',
+  './assets/profesi/rumah-sakit.webp',
+  './assets/profesi/sawah.webp',
+  './assets/profesi/kantor-polisi.webp',
+  './assets/profesi/kapal-nelayan.webp',
+  './assets/profesi/pembeli.webp',
+  './assets/profesi/penjual.webp',
+  './assets/profesi/bayar.webp',
+  './assets/profesi/beli.webp',
+  './assets/profesi/kasir.webp',
+  './assets/profesi/warung.webp',
 
   // Kop surat pada rapor cetak
   './assets/rumela_kop.jpg'

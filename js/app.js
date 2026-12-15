@@ -39,7 +39,7 @@ const MAPEL_DATA = [
   {
     id: 'ipu',
     nama: 'Ilmu Pengetahuan Umum',
-    deskripsi: 'Profesi & Berbelanja ke Warung',
+    deskripsi: 'Profesi & Istilah Jual Beli',
     warna: '#6a1b9a',
     ikon: '👨‍⚕️',
     file: 'data/ipu.json'

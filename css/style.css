@@ -1469,8 +1469,18 @@ body {
   max-height: 260px;
 }
 
-/* Pilihan IPA: nama bagian tumbuhan ditulis sebagai kata, bukan emoji */
-.pilihan-gambar.pilihan-kata-ipa button {
+/* Foto IPU (profesi & jual beli): potret sedang, cukup tinggi agar jelas */
+.gambar-soal.foto.ipu {
+  padding: 8px;
+}
+
+.gambar-soal.foto.ipu img {
+  max-width: 220px;
+  max-height: 240px;
+}
+
+/* Pilihan IPA/IPU: nama bagian tumbuhan / profesi ditulis sebagai kata */
+.pilihan-gambar.pilihan-kata button {
   font-size: 30px;
   font-weight: bold;
   color: #1b5e20;
@@ -1743,14 +1753,19 @@ body {
   }
 }
 
-/* ---------- Foto & pilihan IPA (responsif) ---------- */
+/* ---------- Foto & pilihan IPA/IPU (responsif) ---------- */
 @media (max-width: 768px) {
   .gambar-soal.foto.ipa img {
     max-width: 120px;
     max-height: 210px;
   }
 
-  .pilihan-gambar.pilihan-kata-ipa button {
+  .gambar-soal.foto.ipu img {
+    max-width: 180px;
+    max-height: 200px;
+  }
+
+  .pilihan-gambar.pilihan-kata button {
     font-size: 24px;
     min-width: 104px;
   }
@@ -1762,9 +1777,19 @@ body {
     max-height: 175px;
   }
 
-  .pilihan-gambar.pilihan-kata-ipa button {
+  .gambar-soal.foto.ipu img {
+    max-width: 150px;
+    max-height: 170px;
+  }
+
+  .pilihan-gambar.pilihan-kata button {
     font-size: 20px;
     min-width: 92px;
     padding: 10px 12px;
+  }
+
+  /* Rapatkan jarak agar 3 tombol kata tetap satu baris di HP kecil */
+  .pilihan-gambar.pilihan-kata {
+    gap: 12px;
   }
 }
