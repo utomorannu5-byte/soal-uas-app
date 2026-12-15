@@ -191,6 +191,28 @@ const kuis = {
   },
 
   /* ---------- Verbal ---------- */
+  /* Ambil nama dari alamat gambar untuk catatan riwayat/rapor */
+  namaGambar(src) {
+    if (!src) return '';
+    const nama = src.split('/').pop()
+      .replace(/\.(webp|png|jpe?g)$/i, '')
+      .replace(/[-_]+/g, ' ')
+      .trim();
+    return nama.replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+  },
+
+  /* Acak urutan pilihan jawaban tanpa mengubah data asli (Fisher–Yates) */
+  acakPilihan(pilihan) {
+    const hasil = pilihan.slice();
+    for (let i = hasil.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = hasil[i];
+      hasil[i] = hasil[j];
+      hasil[j] = tmp;
+    }
+    return hasil;
+  },
+
   renderVerbal(data, area) {
     const cerita = document.createElement('div');
     cerita.className = 'cerita';
@@ -205,7 +227,9 @@ const kuis = {
     const wrap = document.createElement('div');
     wrap.className = 'pilihan-teks';
     const huruf = ['A', 'B', 'C', 'D'];
-    data.pilihan.forEach(function(p, i) {
+    // IPU: posisi jawaban benar diacak tiap soal ditampilkan
+    const daftarPilihan = this.mapelId === 'ipu' ? this.acakPilihan(data.pilihan) : data.pilihan;
+    daftarPilihan.forEach(function(p, i) {
       const btn = document.createElement('button');
       const h = document.createElement('span');
       h.className = 'huruf';
@@ -329,7 +353,9 @@ const kuis = {
     if (data.pilihan.some(function(p) { return p.gambar && p.gambar.indexOf('/uang/') !== -1; })) {
       pilih.classList.add('pilihan-uang');
     }
-    data.pilihan.forEach(function(p) {
+    // IPU: posisi jawaban benar diacak tiap soal ditampilkan
+    const daftarPilihan = this.mapelId === 'ipu' ? this.acakPilihan(data.pilihan) : data.pilihan;
+    daftarPilihan.forEach(function(p) {
       const btn = document.createElement('button');
       if (p.gambar) {
         // Pilihan berupa gambar asli (huruf hijaiah / gerakan salat)
@@ -494,9 +520,13 @@ const kuis = {
       jawabanBenarTeks = correctOpt ? correctOpt.teks.replace(/<[^>]+>/g, '').trim() : '';
     } else {
       const subEl = tombol.querySelector('.sub');
-      jawabanSiswaTeks = subEl ? subEl.textContent.trim() : tombol.textContent.trim();
+      const imgEl = tombol.querySelector('img');
+      jawabanSiswaTeks = subEl ? subEl.textContent.trim()
+        : (imgEl ? this.namaGambar(imgEl.getAttribute('src')) : tombol.textContent.trim());
       const correctOpt = data.pilihan.find(p => p.benar);
-      jawabanBenarTeks = correctOpt ? (correctOpt.sub || correctOpt.isi || '').trim() : '';
+      jawabanBenarTeks = correctOpt
+        ? (correctOpt.sub || correctOpt.isi || this.namaGambar(correctOpt.gambar) || '').trim()
+        : '';
     }
 
     if (isBenar) {
@@ -568,11 +598,16 @@ const kuis = {
             b.classList.add('benar');
           }
         } else {
-          const sub = b.querySelector('.sub');
-          if (sub) {
-            if (sub.textContent === p.sub) b.classList.add('benar');
-          } else if (b.textContent.trim() === p.isi) {
-            // Pilihan huruf tanpa sub-label
+          // Pilihan berupa foto: cocokkan alamat gambarnya
+          const img = b.querySelector('img');
+          if (img) {
+            const sub = b.querySelector('.sub');
+            if (p.gambar && img.getAttribute('src') === p.gambar) {
+              b.classList.add('benar');
+            } else if (p.sub && sub && sub.textContent === p.sub) {
+              b.classList.add('benar');
+            }
+          } else if (p.isi && b.textContent.trim() === p.isi) {
             b.classList.add('benar');
           }
         }
