@@ -142,7 +142,7 @@ const app = {
     // Tidak ada form input lagi; tombol kelas & siswa pakai onclick di HTML
   },
 
-  /* Pilih kelas (SMP / SMA / LANJUTAN) */
+  /* Pilih kelas (SMALB / LANJUTAN / VOKASIONAL) */
   pilihKelas(kelas) {
     this.kelasDipilih = kelas;
     document.getElementById('kelasTampil').textContent = `Kelas: ${kelas}`;

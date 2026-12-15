@@ -3,7 +3,7 @@
    Service Worker untuk PWA (offline support)
    ========================================================= */
 
-const CACHE_NAME = 'slb-kuis-v14';
+const CACHE_NAME = 'slb-kuis-v15';
 
 // File shell yang harus di-cache selalu
 const SHELL_FILES = [
