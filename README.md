@@ -27,7 +27,7 @@ Aplikasi berbasis **HTML / CSS / JavaScript statis** (tanpa framework berjalan d
 | **Cetak Rapor** | Cetak rapor lengkap dengan info siswa, tabel nilai, dan tanda tangan |
 | **Service Worker** | Cache file statis untuk akses offline lebih cepat |
 | **Responsive Design** | Tampilan optimal di mobile (480px), tablet (768px), dan desktop |
-| **Foto Siswa** | Kartu "Silakan pilih siswa" menampilkan foto sesuai nama (Akbar, Marsya, Bilal, Haidar masih memakai ikon) |
+| **Foto Siswa** | Kartu "Silakan pilih siswa" menampilkan foto sesuai nama, ditambah kartu **Tulis Nama Sendiri** untuk siswa tamu |
 
 ---
 
@@ -104,7 +104,7 @@ npx http-server -p 5500
 | 1 | `js/app.js` | Rata-rata rapor menggunakan `riwayat.length` (semua siswa) alih-alih `riwayatCetak.length` (terfilter) | Digunakan `riwayatCetak.length` untuk perhitungan rata-rata dan total |
 | 2 | `js/kuis.js` | Tombol Lanjut/Coba Lagi membuat siswa bisa melewati soal yang belum benar dan nilai tidak mencerminkan percobaan | Soal wajib benar, lanjut otomatis setelah 2 detik, poin per percobaan 100/95/90/…/70 |
 | 3 | `js/app.js` | Redundansi pengisian `rNama`/`rKelas` di `cetakRapor()` | Dihapus variabel duplikat, tersisa satu sumber kebenaran |
-| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v15`) |
+| 4 | `service-worker.js` | `CACHE_NAME` masih `v1`, PWA tidak update file statis | Di-bump setiap aset berubah (saat ini `v16`) |
 | 5 | `js/app.js` | `gantiSiswa()` didefinisikan dua kali; versi terakhir mengakses elemen form yang sudah dihapus | Duplikat dihapus, tombol kembali ke pilihan kelas dan membersihkan `localStorage` |
 | 6 | `js/app.js` | Filter "Semua Siswa" tidak berfungsi karena string kosong dianggap falsy | Filter dibaca dengan pengecekan `!== null` |
 | 7 | `js/app.js` | Data impor GAS memakai nama mapel lengkap sehingga tidak muncul di grafik | Saat impor dan render grafik, nama mapel dipetakan ke id `MAPEL_DATA` |
@@ -138,7 +138,7 @@ Mata pelajaran **Pendidikan Agama Islam** kini punya 15 soal nonverbal berbasis 
 - Gambar disimpan di `assets/pai/hijaiyah/` dan `assets/pai/salat/` format **WebP** ukuran 400×400 px.
 - Kop surat rapor cetak memakai `assets/rumela_kop.jpg` (1544×308 px) di bagian atas halaman cetak.
 - Halaman rapor memakai ukuran kertas **F4/Folio (210 × 330 mm)** lewat `@page` di `index.html`; kertas Legal (216 × 356 mm) juga muat dengan isi tetap satu halaman.
-- Ukuran total aset ~80 KB; dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v15`) untuk akses offline.
+- Ukuran total aset ~80 KB; dicache oleh Service Worker (`CACHE_NAME: slb-kuis-v16`) untuk akses offline.
 - Sumber gambar: Wikimedia Commons (Public domain & CC BY-SA 3.0), lihat `assets/pai/KREDIT.md`.
 - Engine kuis (`js/kuis.js`) mendeteksi field `gambar` pada pilihan dan merender `<img>`.
 - Soal adab lama dihapus agar total tetap 15 soal.
@@ -149,8 +149,8 @@ Halaman "Silakan pilih siswa" menampilkan foto bulat untuk siswa yang sudah puny
 
 - Berkas disimpan di `assets/siswa/` dengan nama huruf kecil sesuai nama siswa: `fauzan.webp`, `gibran.webp`, `ibad.webp`, `rama.webp`, `syafiq.webp`, `syahna.webp`.
 - Foto dipotong melingkar lewat CSS `.foto-siswa` (`object-fit: cover`), jadi rasio gambar asli tidak perlu diubah.
-- Siswa yang belum punya foto (**Akbar, Marsya, Bilal, Haidar**) memakai lingkaran abu-abu berisi ikon lewat class `.foto-siswa.foto-kosong`.
-- Menambah foto cukup: taruh file di `assets/siswa/`, ganti `<span class="foto-siswa foto-kosong">` menjadi `<img src="assets/siswa/<nama>.webp" ...>`, lalu tambahkan path-nya ke `ASSET_FILES` di `service-worker.js` dan bump `CACHE_NAME`.
+- Kartu **Tulis Nama Sendiri** (`app.pilihSiswaSendiri()`) memakai lingkaran abu-abu berisi ✏️ lewat class `.foto-siswa.foto-kosong`; nama diketik lewat `prompt()` lalu disimpan seperti siswa biasa.
+- Menambah siswa tetap cukup: salin satu blok `<button onclick="app.pilihSiswa('Nama')">` lalu ganti nama; bila ada fotonya, taruh file di `assets/siswa/`, ganti `<span class="foto-siswa foto-kosong">` menjadi `<img src="assets/siswa/<nama>.webp" ...>`, lalu tambahkan path-nya ke `ASSET_FILES` di `service-worker.js` dan bump `CACHE_NAME`.
 
 ---
 

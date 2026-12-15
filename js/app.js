@@ -170,6 +170,28 @@ const app = {
     this.tampilkanMapel();
   },
 
+  /* Pilih siswa dengan nama yang ditulis sendiri
+     (dipakai siswa lain / tamu yang ingin mencoba aplikasi) */
+  pilihSiswaSendiri() {
+    let nama = '';
+    try {
+      nama = window.prompt('Tulis nama kamu:', '') || '';
+    } catch (err) {
+      nama = '';
+    }
+
+    // Rapikan spasi & batasi karakter agar aman dipakai di dropdown, tabel, dan rapor
+    nama = nama
+      .replace(/[^\p{L}\p{N} .'-]/gu, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 24)
+      .trim();
+
+    if (!nama) return; // dibatalkan atau kosong
+    this.pilihSiswa(nama);
+  },
+
   /* Menampilkan daftar mata pelajaran di grid */
   renderMapel() {
     const grid = document.getElementById('mapelGrid');
