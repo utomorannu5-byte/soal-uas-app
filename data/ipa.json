@@ -1,6 +1,6 @@
 {
   "mataPelajaran": "IPA",
-  "deskripsi": "Tumbuhan & Waktu / Hujan",
+  "deskripsi": "Bagian Tumbuhan & Waktu Sehari-hari",
   "warna": "#1565c0",
   "soalVerbal": [
     {
@@ -126,49 +126,9 @@
   ],
   "soalNonverbal": [
     {
-      "tema": "tumbuhan",
-      "prompt": "Pilih gambar tumbuhan yang berkembang biak dengan biji.",
-      "baris": [ { "emoji": "🌱" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🌰", "sub": "Biji", "benar": true },
-        { "isi": "🌿", "sub": "Daun", "benar": false },
-        { "isi": "🌸", "sub": "Bunga", "benar": false }
-      ]
-    },
-    {
-      "tema": "tumbuhan",
-      "prompt": "Pilih gambar umbi (bawang merah).",
-      "baris": [ { "emoji": "🧅" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🌰", "sub": "Biji", "benar": false },
-        { "isi": "🧅", "sub": "Umbi", "benar": true },
-        { "isi": "🍃", "sub": "Daun", "benar": false }
-      ]
-    },
-    {
-      "tema": "tumbuhan",
-      "prompt": "Pilih gambar batang (singkong).",
-      "baris": [ { "emoji": "🌿" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🪵", "sub": "Batang", "benar": true },
-        { "isi": "🌰", "sub": "Biji", "benar": false },
-        { "isi": "🌸", "sub": "Bunga", "benar": false }
-      ]
-    },
-    {
-      "tema": "tumbuhan",
-      "prompt": "Pilih gambar tunas (pisang).",
-      "baris": [ { "emoji": "🍌" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🌱", "sub": "Tunas", "benar": true },
-        { "isi": "🌰", "sub": "Biji", "benar": false },
-        { "isi": "🍃", "sub": "Daun", "benar": false }
-      ]
-    },
-    {
       "tema": "waktu",
-      "prompt": "Pilih gambar pagi hari (matahari terbit).",
-      "baris": [ { "emoji": "🌅" }, { "tanya": true } ],
+      "prompt": "Matahari terbit dan ayam berkokok. Ini waktu apa?",
+      "baris": [ { "gambar": "assets/pagi.webp" }, { "tanya": true } ],
       "pilihan": [
         { "isi": "🌅", "sub": "Pagi", "benar": true },
         { "isi": "🌞", "sub": "Siang", "benar": false },
@@ -177,8 +137,8 @@
     },
     {
       "tema": "waktu",
-      "prompt": "Pilih gambar siang hari (matahari tinggi).",
-      "baris": [ { "emoji": "☀️" }, { "tanya": true } ],
+      "prompt": "Matahari tinggi dan udara panas. Anak-anak bermain di halaman. Ini waktu apa?",
+      "baris": [ { "gambar": "assets/siang.webp" }, { "tanya": true } ],
       "pilihan": [
         { "isi": "🌅", "sub": "Pagi", "benar": false },
         { "isi": "🌞", "sub": "Siang", "benar": true },
@@ -187,8 +147,8 @@
     },
     {
       "tema": "waktu",
-      "prompt": "Pilih gambar sore hari (matahari terbenam).",
-      "baris": [ { "emoji": "🌇" }, { "tanya": true } ],
+      "prompt": "Matahari mulai turun. Anak-anak bermain layang-layang. Ini waktu apa?",
+      "baris": [ { "gambar": "assets/sore.webp" }, { "tanya": true } ],
       "pilihan": [
         { "isi": "🌞", "sub": "Siang", "benar": false },
         { "isi": "🌇", "sub": "Sore", "benar": true },
@@ -197,32 +157,122 @@
     },
     {
       "tema": "waktu",
-      "prompt": "Pilih gambar malam hari (bulan dan bintang).",
-      "baris": [ { "emoji": "🌙" }, { "tanya": true } ],
+      "prompt": "Langit gelap, bulan dan bintang terlihat. Lampu jalan menyala. Ini waktu apa?",
+      "baris": [ { "gambar": "assets/malam.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "🌅", "sub": "Pagi", "benar": false },
+        { "isi": "🌇", "sub": "Sore", "benar": false },
+        { "isi": "🌙", "sub": "Malam", "benar": true },
+        { "isi": "🌅", "sub": "Pagi", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "prompt": "Anak ini berangkat sekolah. Kegiatan ini dilakukan pada waktu apa?",
+      "baris": [ { "gambar": "assets/berangkat.webp" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🌅", "sub": "Pagi", "benar": true },
+        { "isi": "🌇", "sub": "Sore", "benar": false },
+        { "isi": "🌙", "sub": "Malam", "benar": false }
+      ]
+    },
+    {
+      "tema": "waktu",
+      "prompt": "Anak ini tidur di kamar. Kegiatan ini dilakukan pada waktu apa?",
+      "baris": [ { "gambar": "assets/tidur-malam.webp" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "🌞", "sub": "Siang", "benar": false },
         { "isi": "🌇", "sub": "Sore", "benar": false },
         { "isi": "🌙", "sub": "Malam", "benar": true }
       ]
     },
     {
       "tema": "waktu",
-      "prompt": "Pilih gambar saat hujan turun.",
-      "baris": [ { "emoji": "🌧️" }, { "tanya": true } ],
+      "prompt": "Pilih foto waktu sore.",
+      "baris": [ { "tanya": true } ],
       "pilihan": [
-        { "isi": "☀️", "sub": "Panas", "benar": false },
-        { "isi": "🌧️", "sub": "Hujan", "benar": true },
-        { "isi": "🌈", "sub": "Pelangi", "benar": false }
+        { "gambar": "assets/sore.webp", "sub": "Sore", "benar": true },
+        { "gambar": "assets/pagi.webp", "sub": "Pagi", "benar": false },
+        { "gambar": "assets/malam.webp", "sub": "Malam", "benar": false }
       ]
     },
     {
-      "tema": "waktu",
-      "prompt": "Pilih gambar benda yang dipakai saat hujan.",
-      "baris": [ { "emoji": "🌧️" }, { "tanya": true } ],
+      "tema": "tumbuhan",
+      "prompt": "Bagian tumbuhan ini disebut apa?",
+      "baris": [ { "gambar": "assets/daun.webp" }, { "tanya": true } ],
       "pilihan": [
-        { "isi": "☂️", "sub": "Payung", "benar": true },
-        { "isi": "🕶️", "sub": "Kacamata", "benar": false },
-        { "isi": "🧢", "sub": "Topi", "benar": false }
+        { "isi": "Daun", "benar": true },
+        { "isi": "Batang", "benar": false },
+        { "isi": "Akar", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "prompt": "Bagian tumbuhan ini disebut apa?",
+      "baris": [ { "gambar": "assets/batang.webp" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "Daun", "benar": false },
+        { "isi": "Batang", "benar": true },
+        { "isi": "Bunga", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "prompt": "Bagian tumbuhan ini disebut apa?",
+      "baris": [ { "gambar": "assets/akar.webp" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "Akar", "benar": true },
+        { "isi": "Batang", "benar": false },
+        { "isi": "Daun", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "prompt": "Bagian tumbuhan ini disebut apa?",
+      "baris": [ { "gambar": "assets/bunga.webp" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "Bunga", "benar": true },
+        { "isi": "Buah", "benar": false },
+        { "isi": "Daun", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "prompt": "Bagian tumbuhan ini disebut apa?",
+      "baris": [ { "gambar": "assets/buah.webp" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "Buah", "benar": true },
+        { "isi": "Biji", "benar": false },
+        { "isi": "Bunga", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "prompt": "Bagian tumbuhan ini disebut apa?",
+      "baris": [ { "gambar": "assets/biji.webp" }, { "tanya": true } ],
+      "pilihan": [
+        { "isi": "Biji", "benar": true },
+        { "isi": "Buah", "benar": false },
+        { "isi": "Akar", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "prompt": "Bagian tumbuhan yang menyerap air dari dalam tanah adalah …",
+      "baris": [ { "tanya": true } ],
+      "pilihan": [
+        { "gambar": "assets/akar.webp", "sub": "Akar", "benar": true },
+        { "gambar": "assets/daun.webp", "sub": "Daun", "benar": false },
+        { "gambar": "assets/batang.webp", "sub": "Batang", "benar": false }
+      ]
+    },
+    {
+      "tema": "tumbuhan",
+      "prompt": "Bagian tumbuhan yang biasanya berwarna hijau dan tempat memasak makanan adalah …",
+      "baris": [ { "tanya": true } ],
+      "pilihan": [
+        { "gambar": "assets/daun.webp", "sub": "Daun", "benar": true },
+        { "gambar": "assets/bunga.webp", "sub": "Bunga", "benar": false },
+        { "gambar": "assets/buah.webp", "sub": "Buah", "benar": false }
       ]
     }
   ]

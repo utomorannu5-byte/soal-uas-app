@@ -1459,6 +1459,25 @@ body {
   max-height: 130px;
 }
 
+/* Foto ilustrasi IPA (potret 9:16): perbesar agar bagian tumbuhan jelas */
+.gambar-soal.foto.ipa {
+  padding: 8px;
+}
+
+.gambar-soal.foto.ipa img {
+  max-width: 150px;
+  max-height: 260px;
+}
+
+/* Pilihan IPA: nama bagian tumbuhan ditulis sebagai kata, bukan emoji */
+.pilihan-gambar.pilihan-kata-ipa button {
+  font-size: 30px;
+  font-weight: bold;
+  color: #1b5e20;
+  min-width: 120px;
+  padding: 14px 16px;
+}
+
 
 .pilihan-gambar {
   display: flex;
@@ -1721,5 +1740,31 @@ body {
   .pilihan-gambar.pilihan-uang button img {
     width: 100%;
     height: 54px;
+  }
+}
+
+/* ---------- Foto & pilihan IPA (responsif) ---------- */
+@media (max-width: 768px) {
+  .gambar-soal.foto.ipa img {
+    max-width: 120px;
+    max-height: 210px;
+  }
+
+  .pilihan-gambar.pilihan-kata-ipa button {
+    font-size: 24px;
+    min-width: 104px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gambar-soal.foto.ipa img {
+    max-width: 100px;
+    max-height: 175px;
+  }
+
+  .pilihan-gambar.pilihan-kata-ipa button {
+    font-size: 20px;
+    min-width: 92px;
+    padding: 10px 12px;
   }
 }

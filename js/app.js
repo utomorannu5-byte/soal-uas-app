@@ -31,7 +31,7 @@ const MAPEL_DATA = [
   {
     id: 'ipa',
     nama: 'IPA',
-    deskripsi: 'Tumbuhan & Waktu / Hujan',
+    deskripsi: 'Bagian Tumbuhan & Waktu',
     warna: '#1565c0',
     ikon: '🔬',
     file: 'data/ipa.json'
