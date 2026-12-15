@@ -593,6 +593,7 @@ body {
 
   .app-header,
   .app-footer,
+  .sembunyi-cetak,
   .siswa-section,
   .mapel-section,
   .dashboard-section,
@@ -603,6 +604,12 @@ body {
 
   #raporCetak {
     display: block !important;
+  }
+
+  /* Margin halaman sudah diatur @page, jadi padding container dihapus */
+  #raporCetak > div {
+    padding: 0 !important;
+    max-width: 100% !important;
   }
 
   .rapor-cetak {
@@ -986,6 +993,7 @@ body {
 
   .app-header,
   .app-footer,
+  .sembunyi-cetak,
   .siswa-section,
   .mapel-section,
   .dashboard-section,
