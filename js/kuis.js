@@ -22,6 +22,8 @@ const kuis = {
   barisRumpang: [],  // baris tombol huruf untuk tiap kotak
   rumpangIsi: [],    // huruf yang sudah dipilih siswa per kotak
   rumpangTerbuka: false, // true setelah jawaban benar ditampilkan (salah kedua)
+  kolase: null,      // status papan kolase soal aktif
+  audioCtx: null,    // AudioContext untuk bunyi menempel
 
   // Ganti URL ini dengan URL Web App Google Apps Script yang sudah di-deploy
   GAS_URL: 'https://script.google.com/macros/s/AKfycbzx6EDgKk0Qy_SqXOT59jFUNlUWxVS8obL6pQa0VGvbZNlgaJwXjGF03P_PVZWkewVa/exec',
@@ -141,6 +143,7 @@ const kuis = {
     this.barisRumpang = [];
     this.rumpangIsi = [];
     this.rumpangTerbuka = false;
+    this.bersihkanKolase();
     this.sudahJawab = false;
     this.transisi = false;
     this.percobaan = 1;
@@ -151,8 +154,9 @@ const kuis = {
     // Header mode & progres
     document.getElementById('tagMode').textContent =
       this.mode === 'verbal' ? '📖 Mode Verbal' : '👁️ Mode Nonverbal';
+    const satuan = (this.mode === 'nonverbal' && data.tipe === 'kolase') ? 'Karya' : 'Soal';
     document.getElementById('progressText').textContent =
-      'Soal ' + (this.indeks + 1) + ' dari ' + this.soal.length;
+      satuan + ' ' + (this.indeks + 1) + ' dari ' + this.soal.length;
     document.getElementById('progressBar').style.width =
       (this.indeks / this.soal.length * 100) + '%';
 
@@ -178,13 +182,16 @@ const kuis = {
       lipat: '📄 Tema: Melipat',
       profesi: '💼 Tema: Profesi',
       warung: '🛒 Tema: Warung',
-      salat: '🕌 Tema: Gerakan Salat'
+      salat: '🕌 Tema: Gerakan Salat',
+      kolase: '🎨 Tema: Kolase Kertas'
     };
     badge.textContent = labelTema[data.tema] || 'Tema: ' + data.tema;
     area.appendChild(badge);
 
     if (this.mode === 'verbal') {
       this.renderVerbal(data, area);
+    } else if (data.tipe === 'kolase') {
+      this.renderKolase(data, area);
     } else {
       this.renderNonverbal(data, area);
     }
@@ -383,6 +390,521 @@ const kuis = {
       pilih.appendChild(btn);
     });
     area.appendChild(pilih);
+  },
+
+  /* ---------- Nonverbal: kolase vektor (susun potongan) ---------- */
+  /* Papan memakai ukuran logis 800x600; koordinat target berskala 0..1 */
+  KANVAS_KOLASE: { lebar: 800, tinggi: 600 },
+
+  /* Bentuk vektor satuan (pusat 0,0, ukuran 100) untuk papan & laci */
+  buatBentuk(bentuk) {
+    const NS = 'http://www.w3.org/2000/svg';
+    let el;
+    if (bentuk === 'circle') {
+      el = document.createElementNS(NS, 'circle');
+      el.setAttribute('r', '50');
+    } else if (bentuk === 'oval') {
+      el = document.createElementNS(NS, 'ellipse');
+      el.setAttribute('rx', '50');
+      el.setAttribute('ry', '31');
+    } else if (bentuk === 'square') {
+      el = document.createElementNS(NS, 'rect');
+      el.setAttribute('x', '-50');
+      el.setAttribute('y', '-50');
+      el.setAttribute('width', '100');
+      el.setAttribute('height', '100');
+      el.setAttribute('rx', '10');
+    } else if (bentuk === 'rect') {
+      // Batang memanjang, sama seperti potongan mockup
+      el = document.createElementNS(NS, 'rect');
+      el.setAttribute('x', '-21');
+      el.setAttribute('y', '-50');
+      el.setAttribute('width', '42');
+      el.setAttribute('height', '100');
+      el.setAttribute('rx', '8');
+    } else if (bentuk === 'triangle') {
+      el = document.createElementNS(NS, 'path');
+      el.setAttribute('d', 'M 0 -50 L 50 42.5 L -50 42.5 Z');
+    } else if (bentuk === 'leaf') {
+      el = document.createElementNS(NS, 'path');
+      el.setAttribute('d', 'M -50 0 Q 0 -48 50 0 Q 0 48 -50 0 Z');
+    } else if (bentuk === 'hexagon') {
+      const titik = [];
+      for (let i = 0; i < 6; i++) {
+        const sudut = (Math.PI / 3) * i - Math.PI / 2;
+        titik.push((50 * Math.cos(sudut)).toFixed(1) + ' ' + (50 * Math.sin(sudut)).toFixed(1));
+      }
+      el = document.createElementNS(NS, 'path');
+      el.setAttribute('d', 'M ' + titik.join(' L ') + ' Z');
+    } else {
+      el = document.createElementNS(NS, 'circle');
+      el.setAttribute('r', '50');
+    }
+    return el;
+  },
+
+  /* Posisi, rotasi, dan ukuran target pada papan 800x600 */
+  transformasiTarget(target) {
+    const x = (target.x || 0) * this.KANVAS_KOLASE.lebar;
+    const y = (target.y || 0) * this.KANVAS_KOLASE.tinggi;
+    return 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')' +
+      ' rotate(' + (target.rotasi || 0) + ')' +
+      ' scale(' + ((target.ukuran || 100) / 100) + ')';
+  },
+
+  /* Bersihkan sisa seretan/timer saat pindah karya */
+  bersihkanKolase() {
+    const st = this.kolase;
+    if (st) {
+      clearTimeout(st.timerSalah);
+      clearTimeout(st.timerPesan);
+      if (st.seret) {
+        document.removeEventListener('pointermove', st.seret.gerakFn);
+        document.removeEventListener('pointerup', st.seret.lepasFn);
+        document.removeEventListener('pointercancel', st.seret.lepasFn);
+        if (st.seret.hantu) st.seret.hantu.remove();
+      }
+    }
+    document.querySelectorAll('.kolase-hantu').forEach(function(el) { el.remove(); });
+    this.kolase = null;
+  },
+
+  /* Render satu karya kolase: papan berisi bayangan target + laci potongan */
+  renderKolase(data, area) {
+    const self = this;
+    const NS = 'http://www.w3.org/2000/svg';
+
+    const prompt = document.createElement('div');
+    prompt.className = 'kolase-prompt';
+    prompt.textContent = '👨‍🏫 ' + (data.prompt || 'Susun karya kolase.');
+    area.appendChild(prompt);
+
+    const info = document.createElement('div');
+    info.className = 'kolase-info';
+    const judul = document.createElement('span');
+    judul.className = 'kolase-judul';
+    judul.textContent = data.judul || 'Karya Kolase';
+    const pas = document.createElement('span');
+    pas.className = 'kolase-pas';
+    pas.textContent = 'Terpasang 0/' + data.target.length;
+    info.appendChild(judul);
+    info.appendChild(pas);
+    area.appendChild(info);
+
+    const papan = document.createElement('div');
+    papan.className = 'kolase-papan';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + this.KANVAS_KOLASE.lebar + ' ' + this.KANVAS_KOLASE.tinggi);
+    svg.setAttribute('class', 'kolase-svg');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Papan kolase ' + (data.judul || ''));
+
+    // Potongan yang sudah terpasang di bawah, bayangan target di atasnya
+    // agar garis bayangan tidak tertutup potongan yang sudah menempel.
+    const lapisanTerpasang = document.createElementNS(NS, 'g');
+    lapisanTerpasang.setAttribute('class', 'lapisan-terpasang');
+    const lapisanTarget = document.createElementNS(NS, 'g');
+    lapisanTarget.setAttribute('class', 'lapisan-target');
+    svg.appendChild(lapisanTerpasang);
+    svg.appendChild(lapisanTarget);
+    papan.appendChild(svg);
+    area.appendChild(papan);
+
+    data.target.forEach(function(t, i) {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'kolase-target');
+      g.setAttribute('data-id', t.id);
+      g.setAttribute('data-z', String(t.z || i + 1));
+      g.setAttribute('transform', self.transformasiTarget(t));
+      g.style.setProperty('--warna', t.warna || '#bdbdbd');
+      const bentuk = self.buatBentuk(t.bentuk);
+      bentuk.setAttribute('class', 'kolase-bayangan');
+      g.appendChild(bentuk);
+      g.addEventListener('click', function() { self.ketukTarget(t.id); });
+      lapisanTarget.appendChild(g);
+    });
+
+    // Laci potongan; urutan diacak agar tidak sekadar mengikuti urutan target
+    const laci = document.createElement('div');
+    laci.className = 'kolase-laci';
+    // Karya dengan lebih dari 4 bagian memakai 3 kolom agar baris terakhir seimbang
+    if (data.potongan.length > 4) laci.classList.add('kolase-laci-banyak');
+    this.acakPilihan(data.potongan).forEach(function(p) {
+      const t = data.target.find(function(x) { return x.id === p.target; });
+      if (!t) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'kolase-potongan';
+      btn.setAttribute('data-id', p.id);
+      btn.setAttribute('aria-label', 'Potongan ' + t.nama);
+
+      const mini = document.createElementNS(NS, 'svg');
+      mini.setAttribute('viewBox', '-70 -70 140 140');
+      mini.setAttribute('class', 'kolase-mini');
+      const bentuk = self.buatBentuk(t.bentuk);
+      bentuk.setAttribute('class', 'kolase-bentuk');
+      bentuk.setAttribute('fill', t.warna || '#bdbdbd');
+      if (t.rotasi) bentuk.setAttribute('transform', 'rotate(' + t.rotasi + ')');
+      mini.appendChild(bentuk);
+      btn.appendChild(mini);
+
+      const label = document.createElement('span');
+      label.className = 'kolase-label';
+      label.textContent = t.nama;
+      btn.appendChild(label);
+
+      // Seret (pointer) atau ketuk untuk memilih
+      btn.addEventListener('pointerdown', function(e) { self.mulaiSeret(e, p.id, btn); });
+      btn.addEventListener('click', function() {
+        const st = self.kolase;
+        if (!st) return;
+        if (st.abaikanKlikSampai && performance.now() < st.abaikanKlikSampai) return;
+        self.pilihPotongan(p.id);
+      });
+      laci.appendChild(btn);
+    });
+    area.appendChild(laci);
+
+    this.kolase = {
+      data: data,
+      papan: papan,
+      lapisanTerpasang: lapisanTerpasang,
+      lapisanTarget: lapisanTarget,
+      laci: laci,
+      pas: pas,
+      terisi: [],
+      pilih: null,
+      seret: null,
+      timerSalah: null,
+      timerPesan: null,
+      abaikanKlikSampai: 0
+    };
+  },
+
+  /* Sisipkan potongan ke papan sesuai urutan lapisan (z) */
+  pasangDiPapan(target) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const st = this.kolase;
+    const g = document.createElementNS(NS, 'g');
+    const urutan = st.data.target.indexOf(target) + 1;
+    const z = Number(target.z) || urutan;
+    g.setAttribute('class', 'kolase-terpasang');
+    g.setAttribute('data-id', target.id);
+    g.setAttribute('data-z', String(z));
+    g.setAttribute('transform', this.transformasiTarget(target));
+    const bentuk = this.buatBentuk(target.bentuk);
+    bentuk.setAttribute('class', 'kolase-bentuk');
+    bentuk.setAttribute('fill', target.warna || '#bdbdbd');
+    g.appendChild(bentuk);
+
+    const setelah = Array.from(st.lapisanTerpasang.children).find(function(a) {
+      return Number(a.getAttribute('data-z')) > z;
+    });
+    st.lapisanTerpasang.insertBefore(g, setelah || null);
+  },
+
+  /* Perbarui hitungan "Terpasang x/y" */
+  perbaruiTerpasang() {
+    if (!this.kolase) return;
+    this.kolase.pas.textContent =
+      'Terpasang ' + this.kolase.terisi.length + '/' + this.kolase.data.target.length;
+  },
+
+  /* Sorot kartu potongan yang sedang dipilih */
+  perbaruiPilihan() {
+    const st = this.kolase;
+    if (!st) return;
+    st.laci.querySelectorAll('.kolase-potongan').forEach(function(b) {
+      b.classList.toggle('terpilih', b.getAttribute('data-id') === st.pilih);
+    });
+  },
+
+  /* Ketuk kartu potongan: pilih / batalkan pilihan */
+  pilihPotongan(id) {
+    const st = this.kolase;
+    if (!st || this.sudahJawab || this.transisi) return;
+    if (st.terisi.indexOf(id) !== -1) return;
+    st.pilih = st.pilih === id ? null : id;
+    this.perbaruiPilihan();
+    this.pesanSementara(st.pilih
+      ? 'Sekarang ketuk bayangan tempat potongan itu.'
+      : '');
+  },
+
+  /* Ketuk bayangan target: tempatkan potongan yang sedang dipilih */
+  ketukTarget(id) {
+    const st = this.kolase;
+    if (!st || this.sudahJawab || this.transisi) return;
+    if (st.terisi.indexOf(id) !== -1) return;
+    if (!st.pilih) {
+      this.pesanSementara('Ketuk dulu potongannya, lalu ketuk bayangannya.');
+      return;
+    }
+    this.cobaTempatkan(st.pilih, id);
+  },
+
+  /* ---------- Seret potongan (mouse & sentuh) ---------- */
+  mulaiSeret(e, id, tombol) {
+    const st = this.kolase;
+    if (!st || this.sudahJawab || this.transisi) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (st.seret) return;
+    if (st.terisi.indexOf(id) !== -1) return;
+    if (e.cancelable) e.preventDefault();
+
+    const self = this;
+    st.seret = {
+      id: id,
+      tombol: tombol,
+      x0: e.clientX,
+      y0: e.clientY,
+      gerak: false,
+      hantu: null,
+      gerakFn: function(ev) { self.gerakSeret(ev); },
+      lepasFn: function(ev) { self.lepasSeret(ev); }
+    };
+    document.addEventListener('pointermove', st.seret.gerakFn);
+    document.addEventListener('pointerup', st.seret.lepasFn);
+    document.addEventListener('pointercancel', st.seret.lepasFn);
+  },
+
+  gerakSeret(e) {
+    const st = this.kolase;
+    const s = st && st.seret;
+    if (!s) return;
+    const dx = e.clientX - s.x0;
+    const dy = e.clientY - s.y0;
+    if (!s.gerak && Math.sqrt(dx * dx + dy * dy) < 8) return;
+    if (!s.gerak) {
+      s.gerak = true;
+      this.buatHantu(s);
+    }
+    s.hantu.style.left = e.clientX + 'px';
+    s.hantu.style.top = e.clientY + 'px';
+    this.sorotSasaran(e.clientX, e.clientY);
+    if (e.cancelable) e.preventDefault();
+  },
+
+  /* Salinan potongan yang mengikuti jari/pointer saat diseret */
+  buatHantu(s) {
+    const hantu = document.createElement('div');
+    hantu.className = 'kolase-hantu';
+    const mini = s.tombol.querySelector('.kolase-mini');
+    if (mini) hantu.appendChild(mini.cloneNode(true));
+    hantu.style.left = s.x0 + 'px';
+    hantu.style.top = s.y0 + 'px';
+    document.body.appendChild(hantu);
+    s.hantu = hantu;
+  },
+
+  sorotSasaran(x, y) {
+    const st = this.kolase;
+    if (!st) return;
+    const dekat = this.sasaranTerdekat(x, y);
+    st.lapisanTarget.querySelectorAll('.kolase-target').forEach(function(g) {
+      g.classList.toggle('sasaran', dekat === g.getAttribute('data-id'));
+    });
+  },
+
+  hapusSorotan() {
+    if (!this.kolase) return;
+    this.kolase.lapisanTarget.querySelectorAll('.kolase-target.sasaran').forEach(function(g) {
+      g.classList.remove('sasaran');
+    });
+  },
+
+  /* Target terdekat dari titik lepas, dalam radius snap layar */
+  sasaranTerdekat(x, y) {
+    const st = this.kolase;
+    if (!st) return null;
+    const kotak = st.papan.getBoundingClientRect();
+    if (!kotak.width || !kotak.height) return null;
+    const radius = Math.max(52, kotak.width * 0.16);
+    let dekat = null;
+    let jarakMin = Infinity;
+    st.data.target.forEach(function(t) {
+      if (st.terisi.indexOf(t.id) !== -1) return;
+      const cx = kotak.left + (t.x || 0) * kotak.width;
+      const cy = kotak.top + (t.y || 0) * kotak.height;
+      const jarak = Math.sqrt(Math.pow(x - cx, 2) + Math.pow(y - cy, 2));
+      if (jarak <= radius && jarak < jarakMin) {
+        jarakMin = jarak;
+        dekat = t.id;
+      }
+    });
+    return dekat;
+  },
+
+  lepasSeret(e) {
+    const st = this.kolase;
+    const s = st && st.seret;
+    if (!s) return;
+    document.removeEventListener('pointermove', s.gerakFn);
+    document.removeEventListener('pointerup', s.lepasFn);
+    document.removeEventListener('pointercancel', s.lepasFn);
+    if (s.hantu) s.hantu.remove();
+    this.hapusSorotan();
+    st.seret = null;
+    st.abaikanKlikSampai = performance.now() + 400;
+
+    // Tanpa gerakan berarti ketukan: pilih / batalkan pilihan
+    if (!s.gerak) {
+      this.pilihPotongan(s.id);
+      return;
+    }
+
+    const sasaran = this.sasaranTerdekat(e.clientX, e.clientY);
+    if (sasaran) {
+      this.cobaTempatkan(s.id, sasaran);
+    } else {
+      this.pesanSementara('Geser potongan lebih dekat ke bayangannya.');
+    }
+  },
+
+  /* ---------- Penilaian karya ---------- */
+  cobaTempatkan(potonganId, targetId) {
+    const st = this.kolase;
+    if (!st || this.sudahJawab || this.transisi) return;
+    if (st.terisi.indexOf(targetId) !== -1) return;
+    const p = st.data.potongan.find(function(x) { return x.id === potonganId; });
+    const t = st.data.target.find(function(x) { return x.id === targetId; });
+    if (!p || !t) return;
+    if (p.target === targetId) {
+      this.pasangPotongan(p, t);
+    } else {
+      this.salahTempat(t);
+    }
+  },
+
+  pasangPotongan(potongan, target) {
+    const st = this.kolase;
+    if (!st) return;
+    st.terisi.push(target.id);
+    st.pilih = null;
+    this.pasangDiPapan(target);
+
+    const bayangan = st.lapisanTarget.querySelector('[data-id="' + target.id + '"]');
+    if (bayangan) bayangan.classList.add('terisi');
+
+    const btn = st.laci.querySelector('[data-id="' + potongan.id + '"]');
+    if (btn) {
+      btn.classList.add('terpasang');
+      btn.classList.remove('terpilih');
+      btn.disabled = true;
+    }
+    this.perbaruiPilihan();
+    this.perbaruiTerpasang();
+    this.bunyi('snap');
+
+    if (st.terisi.length === st.data.target.length) {
+      this.pesanSementara('Karya selesai!');
+      this.selesaikanKolase();
+      return;
+    }
+    this.pesanSementara('Bagus! Lanjutkan bagian berikutnya.');
+  },
+
+  salahTempat(target) {
+    const st = this.kolase;
+    if (!st) return;
+    const fb = document.getElementById('feedback');
+    const infoPercobaan = document.getElementById('infoPercobaan');
+    const infoLanjut = document.getElementById('infoLanjut');
+    const self = this;
+
+    this.percobaan++;
+    this.poinSoal = this.hitungPoin(this.percobaan);
+    infoPercobaan.textContent =
+      'Percobaan ' + this.percobaan + ' · nilai maksimal ' + this.poinSoal;
+
+    fb.textContent = '✘';
+    fb.className = 'feedback-kuis salah';
+    this.bunyi('salah');
+    this.suara('Salah');
+
+    const bayangan = st.lapisanTarget.querySelector('[data-id="' + target.id + '"]');
+    if (bayangan) {
+      bayangan.classList.add('salah');
+      clearTimeout(st.timerSalah);
+      st.timerSalah = setTimeout(function() { bayangan.classList.remove('salah'); }, 700);
+    }
+
+    // Setelah salah kedua, tunjukkan warna tempat yang benar (bantuan otomatis)
+    if (this.percobaan >= 3) {
+      this.tampilkanPetunjuk();
+      infoLanjut.textContent = 'Petunjuk: bayangan berwarna menunjukkan tempat yang benar.';
+    } else {
+      infoLanjut.textContent = 'Belum tepat. Coba bayangan yang lain.';
+    }
+
+    clearTimeout(st.timerPesan);
+    st.timerPesan = setTimeout(function() {
+      if (!self.kolase || self.kolase !== st) return;
+      if (fb.textContent === '✘') {
+        fb.textContent = '';
+        fb.className = 'feedback-kuis';
+      }
+    }, 1200);
+  },
+
+  tampilkanPetunjuk() {
+    if (!this.kolase) return;
+    this.kolase.lapisanTarget.querySelectorAll('.kolase-target').forEach(function(g) {
+      if (g.classList.contains('terisi')) return;
+      g.classList.add('petunjuk');
+    });
+  },
+
+  pesanSementara(teks) {
+    const info = document.getElementById('infoLanjut');
+    if (info) info.textContent = teks;
+  },
+
+  /* Semua bagian terpasang: pakai jalur benar yang sama dengan soal pilihan */
+  selesaikanKolase() {
+    const st = this.kolase;
+    if (!st) return;
+    const nama = st.data.target.map(function(t) { return t.nama; }).join(' · ');
+    const teks = 'Semua bagian terpasang: ' + nama;
+    this.pilihJawaban(st.papan, true, {
+      jawabanSiswa: teks,
+      jawabanBenar: teks
+    });
+  },
+
+  /* Bunyi pendek menempel / salah (disintesis, tanpa berkas audio) */
+  bunyi(jenis) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!this.audioCtx) this.audioCtx = new AC();
+      const ctx = this.audioCtx;
+      if (ctx.state === 'suspended') ctx.resume();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      const sekarang = ctx.currentTime;
+      if (jenis === 'salah') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(180, sekarang);
+        osc.frequency.exponentialRampToValueAtTime(110, sekarang + 0.18);
+        gain.gain.setValueAtTime(0.05, sekarang);
+        gain.gain.exponentialRampToValueAtTime(0.0001, sekarang + 0.2);
+        osc.start(sekarang);
+        osc.stop(sekarang + 0.2);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, sekarang);
+        osc.frequency.exponentialRampToValueAtTime(990, sekarang + 0.09);
+        gain.gain.setValueAtTime(0.06, sekarang);
+        gain.gain.exponentialRampToValueAtTime(0.0001, sekarang + 0.16);
+        osc.start(sekarang);
+        osc.stop(sekarang + 0.16);
+      }
+    } catch (err) {
+      // Bunyi hanya pelengkap; abaikan bila browser memblokir audio
+    }
   },
 
   /* ---------- Nonverbal: kata rumpang (cari huruf yang hilang) ---------- */
@@ -715,10 +1237,14 @@ const kuis = {
       });
 
       let htmlRincian = 'Mode: <b>' + (this.mode === 'verbal' ? 'Verbal' : 'Nonverbal') + '</b><br>';
-      htmlRincian += 'Jumlah soal: <b>' + total + '</b><br>';
+      // SBK nonverbal berupa karya kolase, bukan soal pilihan
+      const istilah = (this.mode === 'nonverbal' &&
+        this.soal.every(function(s) { return s.tipe === 'kolase'; })) ? 'karya' : 'soal';
+      htmlRincian += 'Jumlah ' + istilah + ': <b>' + total + '</b><br>';
       htmlRincian += 'Benar percobaan pertama: <b>' + this.benar + ' / ' + total + '</b><br>';
       for (const tema in rincian) {
-        htmlRincian += tema + ': <b>' + rincian[tema].benarPertama + ' / ' + rincian[tema].total + '</b> benar percobaan pertama<br>';
+        const label = tema.charAt(0).toUpperCase() + tema.slice(1);
+        htmlRincian += label + ': <b>' + rincian[tema].benarPertama + ' / ' + rincian[tema].total + '</b> benar percobaan pertama<br>';
       }
       htmlRincian += 'Total poin: <b>' + this.totalPoin + ' / ' + (total * 100) + '</b><br>';
       htmlRincian += 'Nilai akhir: <b>' + skor + '</b>';
@@ -729,11 +1255,13 @@ const kuis = {
       this.jawabanSiswa.forEach(function(j, i) {
         htmlDetail += '\n      <div class="border-b border-gray-200 pb-2 mb-2 last:border-0 last:mb-0">';
         htmlDetail += '\n        <div class="flex justify-between items-start text-sm mb-1">';
-        htmlDetail += '\n          <span class="font-semibold text-blue-600">Soal ' + (i + 1) + '</span>';
+        htmlDetail += '\n          <span class="font-semibold text-blue-600">' +
+          (istilah === 'karya' ? 'Karya ' : 'Soal ') + (i + 1) + '</span>';
         htmlDetail += '\n          <span class="text-green-600 font-bold">✔ Benar</span>';
         htmlDetail += '\n        </div>';
         htmlDetail += '\n        <div class="text-xs text-gray-500 mb-1">Percobaan ke-<b>' + j.percobaan + '</b> · Poin: <b>' + j.poin + '</b></div>';
-        htmlDetail += '\n        <div class="text-gray-700 text-sm mb-1"><b>Pertanyaan:</b> ' + j.pertanyaan + '</div>';
+        htmlDetail += '\n        <div class="text-gray-700 text-sm mb-1"><b>' +
+          (istilah === 'karya' ? 'Tugas' : 'Pertanyaan') + ':</b> ' + j.pertanyaan + '</div>';
         htmlDetail += '\n        <div class="flex gap-4 text-sm">';
         htmlDetail += '\n          <div><b class="text-gray-500">Jawaban Siswa:</b><br><span class="text-gray-900">' + j.jawabanSiswa + '</span></div>';
         htmlDetail += '\n          <div><b class="text-gray-500">Jawaban Benar:</b><br><span class="text-gray-900">' + j.jawabanBenar + '</span></div>';

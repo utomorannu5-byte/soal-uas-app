@@ -156,153 +156,79 @@
   ],
   "soalNonverbal": [
     {
-      "tema": "warna",
-      "prompt": "Pilih warna merah.",
-      "baris": [ { "emoji": "🍎" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🔴", "sub": "Merah", "benar": true },
-        { "isi": "🔵", "sub": "Biru", "benar": false },
-        { "isi": "🟢", "sub": "Hijau", "benar": false }
+      "tipe": "kolase",
+      "tema": "kolase",
+      "judul": "Apel Merah",
+      "prompt": "Susun apel merah. Geser atau ketuk potongan ke bayangannya.",
+      "target": [
+        { "id": "badan", "nama": "Badan Apel", "bentuk": "circle", "warna": "#EF4444", "x": 0.5, "y": 0.6, "ukuran": 270, "rotasi": 0, "z": 1 },
+        { "id": "tangkai", "nama": "Tangkai", "bentuk": "rect", "warna": "#92400E", "x": 0.5, "y": 0.31, "ukuran": 90, "rotasi": 0, "z": 2 },
+        { "id": "daun", "nama": "Daun", "bentuk": "leaf", "warna": "#22C55E", "x": 0.59, "y": 0.3, "ukuran": 110, "rotasi": 30, "z": 3 },
+        { "id": "kilau", "nama": "Kilau", "bentuk": "oval", "warna": "#FCA5A5", "x": 0.415, "y": 0.53, "ukuran": 80, "rotasi": -35, "z": 4 }
+      ],
+      "potongan": [
+        { "id": "p-badan", "target": "badan" },
+        { "id": "p-tangkai", "target": "tangkai" },
+        { "id": "p-daun", "target": "daun" },
+        { "id": "p-kilau", "target": "kilau" }
       ]
     },
     {
-      "tema": "warna",
-      "prompt": "Merah + kuning = warna apa?",
-      "baris": [ { "emoji": "🔴" }, { "op": "+" }, { "emoji": "🟡" }, { "op": "=" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🟠", "sub": "Oranye", "benar": true },
-        { "isi": "🟢", "sub": "Hijau", "benar": false },
-        { "isi": "🟣", "sub": "Ungu", "benar": false }
+      "tipe": "kolase",
+      "tema": "kolase",
+      "judul": "Rumah Sederhana",
+      "prompt": "Susun rumah sederhana. Geser atau ketuk potongan ke bayangannya.",
+      "target": [
+        { "id": "atap", "nama": "Atap", "bentuk": "triangle", "warna": "#EF4444", "x": 0.5, "y": 0.3, "ukuran": 260, "rotasi": 0, "z": 1 },
+        { "id": "dinding", "nama": "Dinding", "bentuk": "square", "warna": "#FDE68A", "x": 0.5, "y": 0.62, "ukuran": 210, "rotasi": 0, "z": 2 },
+        { "id": "pintu", "nama": "Pintu", "bentuk": "rect", "warna": "#92400E", "x": 0.5, "y": 0.68, "ukuran": 100, "rotasi": 0, "z": 3 },
+        { "id": "matahari", "nama": "Matahari", "bentuk": "circle", "warna": "#FACC15", "x": 0.79, "y": 0.17, "ukuran": 85, "rotasi": 0, "z": 4 }
+      ],
+      "potongan": [
+        { "id": "p-atap", "target": "atap" },
+        { "id": "p-dinding", "target": "dinding" },
+        { "id": "p-pintu", "target": "pintu" },
+        { "id": "p-matahari", "target": "matahari" }
       ]
     },
     {
-      "tema": "warna",
-      "prompt": "Biru + kuning = warna apa?",
-      "baris": [ { "emoji": "🔵" }, { "op": "+" }, { "emoji": "🟡" }, { "op": "=" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🟢", "sub": "Hijau", "benar": true },
-        { "isi": "🔴", "sub": "Merah", "benar": false },
-        { "isi": "🟠", "sub": "Oranye", "benar": false }
+      "tipe": "kolase",
+      "tema": "kolase",
+      "judul": "Ikan Hias",
+      "prompt": "Susun ikan hias. Geser atau ketuk potongan ke bayangannya.",
+      "target": [
+        { "id": "ekor", "nama": "Ekor", "bentuk": "triangle", "warna": "#F97316", "x": 0.7, "y": 0.52, "ukuran": 130, "rotasi": -90, "z": 1 },
+        { "id": "badan", "nama": "Badan Ikan", "bentuk": "oval", "warna": "#0EA5E9", "x": 0.47, "y": 0.52, "ukuran": 240, "rotasi": 0, "z": 2 },
+        { "id": "sirip", "nama": "Sirip", "bentuk": "triangle", "warna": "#FACC15", "x": 0.46, "y": 0.33, "ukuran": 100, "rotasi": 15, "z": 3 },
+        { "id": "gelembung", "nama": "Gelembung", "bentuk": "circle", "warna": "#93C5FD", "x": 0.275, "y": 0.33, "ukuran": 55, "rotasi": 0, "z": 4 }
+      ],
+      "potongan": [
+        { "id": "p-ekor", "target": "ekor" },
+        { "id": "p-badan", "target": "badan" },
+        { "id": "p-sirip", "target": "sirip" },
+        { "id": "p-gelembung", "target": "gelembung" }
       ]
     },
     {
-      "tema": "warna",
-      "prompt": "Pilih warna untuk mewarnai daun.",
-      "baris": [ { "emoji": "🍃" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🟢", "sub": "Hijau", "benar": true },
-        { "isi": "🔴", "sub": "Merah", "benar": false },
-        { "isi": "⚫", "sub": "Hitam", "benar": false }
-      ]
-    },
-    {
-      "tema": "warna",
-      "prompt": "Pilih warna untuk mewarnai matahari.",
-      "baris": [ { "emoji": "☀️" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🟡", "sub": "Kuning", "benar": true },
-        { "isi": "🔵", "sub": "Biru", "benar": false },
-        { "isi": "⚫", "sub": "Hitam", "benar": false }
-      ]
-    },
-    {
-      "tema": "alat",
-      "prompt": "Pilih alat untuk mewarnai.",
-      "baris": [ { "emoji": "🎨" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🖍️", "sub": "Krayon", "benar": true },
-        { "isi": "✂️", "sub": "Gunting", "benar": false },
-        { "isi": "📏", "sub": "Penggaris", "benar": false }
-      ]
-    },
-    {
-      "tema": "alat",
-      "prompt": "Pilih alat untuk memotong kertas.",
-      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "✂️", "sub": "Gunting", "benar": true },
-        { "isi": "🖍️", "sub": "Krayon", "benar": false },
-        { "isi": "🧴", "sub": "Lem", "benar": false }
-      ]
-    },
-    {
-      "tema": "alat",
-      "prompt": "Pilih alat untuk menempel gambar.",
-      "baris": [ { "emoji": "🖼️" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🧴", "sub": "Lem", "benar": true },
-        { "isi": "✂️", "sub": "Gunting", "benar": false },
-        { "isi": "🖌️", "sub": "Kuas", "benar": false }
-      ]
-    },
-    {
-      "tema": "alat",
-      "prompt": "Pilih alat untuk melukis dengan cat air.",
-      "baris": [ { "emoji": "🎨" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🖌️", "sub": "Kuas", "benar": true },
-        { "isi": "✂️", "sub": "Gunting", "benar": false },
-        { "isi": "📏", "sub": "Penggaris", "benar": false }
-      ]
-    },
-    {
-      "tema": "alat",
-      "prompt": "Pilih alat untuk menggaris.",
-      "baris": [ { "emoji": "📐" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "📏", "sub": "Penggaris", "benar": true },
-        { "isi": "🖍️", "sub": "Krayon", "benar": false },
-        { "isi": "🧴", "sub": "Lem", "benar": false }
-      ]
-    },
-    {
-      "tema": "lipat",
-      "prompt": "Pilih bahan untuk melipat.",
-      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "📄", "sub": "Kertas", "benar": true },
-        { "isi": "🪵", "sub": "Kayu", "benar": false },
-        { "isi": "🪨", "sub": "Batu", "benar": false }
-      ]
-    },
-    {
-      "tema": "lipat",
-      "prompt": "Pilih lipatan dua (kertas dibagi dua sama).",
-      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "📄", "sub": "Lipatan dua", "benar": true },
-        { "isi": "🔺", "sub": "Lipatan tiga", "benar": false },
-        { "isi": "⭐", "sub": "Lipatan bintang", "benar": false }
-      ]
-    },
-    {
-      "tema": "lipat",
-      "prompt": "Apa yang dilakukan setelah melipat agar rapi?",
-      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "✋", "sub": "Menekan lipatan", "benar": true },
-        { "isi": "✂️", "sub": "Menggunting", "benar": false },
-        { "isi": "🖍️", "sub": "Mewarnai", "benar": false }
-      ]
-    },
-    {
-      "tema": "lipat",
-      "prompt": "Kertas persegi dilipat miring. Bentuk apa hasilnya?",
-      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "🔺", "sub": "Segitiga", "benar": true },
-        { "isi": "⚪", "sub": "Lingkaran", "benar": false },
-        { "isi": "⬛", "sub": "Persegi", "benar": false }
-      ]
-    },
-    {
-      "tema": "lipat",
-      "prompt": "Pilih hasil lipatan berbentuk perahu.",
-      "baris": [ { "emoji": "📄" }, { "tanya": true } ],
-      "pilihan": [
-        { "isi": "⛵", "sub": "Perahu", "benar": true },
-        { "isi": "⚽", "sub": "Bola", "benar": false },
-        { "isi": "📕", "sub": "Buku", "benar": false }
+      "tipe": "kolase",
+      "tema": "kolase",
+      "judul": "Bunga Matahari",
+      "prompt": "Susun bunga matahari. Geser atau ketuk potongan ke bayangannya.",
+      "target": [
+        { "id": "batang", "nama": "Batang", "bentuk": "rect", "warna": "#15803D", "x": 0.5, "y": 0.64, "ukuran": 210, "rotasi": 0, "z": 1 },
+        { "id": "daun", "nama": "Daun", "bentuk": "leaf", "warna": "#4ADE80", "x": 0.61, "y": 0.7, "ukuran": 110, "rotasi": 40, "z": 2 },
+        { "id": "kelopak-atas", "nama": "Kelopak Atas", "bentuk": "oval", "warna": "#FACC15", "x": 0.5, "y": 0.23, "ukuran": 100, "rotasi": 90, "z": 3 },
+        { "id": "kelopak-kanan", "nama": "Kelopak Kanan", "bentuk": "oval", "warna": "#FACC15", "x": 0.615, "y": 0.38, "ukuran": 100, "rotasi": 0, "z": 4 },
+        { "id": "kelopak-kiri", "nama": "Kelopak Kiri", "bentuk": "oval", "warna": "#FACC15", "x": 0.385, "y": 0.38, "ukuran": 100, "rotasi": 0, "z": 5 },
+        { "id": "putik", "nama": "Putik", "bentuk": "circle", "warna": "#92400E", "x": 0.5, "y": 0.38, "ukuran": 120, "rotasi": 0, "z": 6 }
+      ],
+      "potongan": [
+        { "id": "p-batang", "target": "batang" },
+        { "id": "p-daun", "target": "daun" },
+        { "id": "p-kelopak-atas", "target": "kelopak-atas" },
+        { "id": "p-kelopak-kanan", "target": "kelopak-kanan" },
+        { "id": "p-kelopak-kiri", "target": "kelopak-kiri" },
+        { "id": "p-putik", "target": "putik" }
       ]
     }
   ]

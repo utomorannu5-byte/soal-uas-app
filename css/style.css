@@ -1848,3 +1848,259 @@ body {
     max-height: 140px;
   }
 }
+
+/* =========================================================
+   SBK nonverbal — kolase vektor (papan + laci potongan)
+   ========================================================= */
+.kolase-prompt {
+  font-size: 13px;
+  color: #888;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.kolase-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto 10px;
+}
+
+.kolase-judul {
+  font-weight: bold;
+  color: #6a1b9a;
+  font-size: 1rem;
+}
+
+.kolase-pas {
+  background: #f3e5f5;
+  color: #6a1b9a;
+  border: 2px solid #ce93d8;
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.kolase-papan {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 14px;
+  aspect-ratio: 4 / 3;
+  background: #fffdf7;
+  border: 3px dashed #e1bee7;
+  border-radius: 18px;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.kolase-papan.benar {
+  border-color: #43a047;
+  border-style: solid;
+  background: #f1f8e9;
+  animation: pop 0.4s;
+}
+
+.kolase-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bayangan target: garis putus-putus sebagai petunjuk tempat */
+.kolase-bayangan {
+  fill: #94a3b8;
+  fill-opacity: 0.1;
+  stroke: #b0bec5;
+  stroke-width: 4;
+  stroke-dasharray: 10 8;
+  vector-effect: non-scaling-stroke;
+  pointer-events: all;
+}
+
+.kolase-target {
+  cursor: pointer;
+}
+
+.kolase-target.terisi {
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Target yang sedang disorot saat potongan diseret */
+.kolase-target.sasaran .kolase-bayangan {
+  fill: #ddd6fe;
+  fill-opacity: 0.75;
+  stroke: #7c3aed;
+  stroke-dasharray: none;
+}
+
+/* Tempat yang salah dituju */
+.kolase-target.salah .kolase-bayangan {
+  fill: #ffcdd2;
+  fill-opacity: 0.85;
+  stroke: #e53935;
+  stroke-dasharray: none;
+  animation: shake 0.4s;
+}
+
+/* Bantuan otomatis setelah salah kedua: warna asli tempat muncul */
+.kolase-target.petunjuk .kolase-bayangan {
+  fill: var(--warna);
+  fill-opacity: 0.35;
+  stroke: var(--warna);
+  stroke-dasharray: none;
+  animation: kolase-denyut 1.3s ease-in-out infinite;
+}
+
+.kolase-terpasang {
+  animation: kolase-muncul 0.3s ease-out;
+}
+
+.kolase-terpasang .kolase-bentuk {
+  stroke: rgba(0, 0, 0, 0.14);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes kolase-muncul {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kolase-denyut {
+  0%, 100% { stroke-opacity: 0.55; fill-opacity: 0.22; }
+  50% { stroke-opacity: 1; fill-opacity: 0.45; }
+}
+
+/* Laci potongan */
+.kolase-laci {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Karya 5-6 bagian: 3 kolom supaya baris terakhir tidak menggantung */
+.kolase-laci.kolase-laci-banyak {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kolase-potongan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  background: #ffffff;
+  border: 3px solid #e1bee7;
+  border-radius: 16px;
+  padding: 8px 4px 6px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.kolase-potongan:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #ba68c8;
+}
+
+.kolase-potongan:focus-visible {
+  outline: 3px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+.kolase-potongan.terpilih {
+  border-color: #7b1fa2;
+  background: #f3e5f5;
+  box-shadow: 0 0 0 4px #e9d5ff;
+  transform: translateY(-2px);
+}
+
+.kolase-potongan.terpasang {
+  background: #f1f8e9;
+  border-color: #a5d6a7;
+  cursor: default;
+}
+
+.kolase-potongan.terpasang .kolase-mini {
+  opacity: 0.25;
+  filter: grayscale(1);
+}
+
+.kolase-potongan.terpasang .kolase-label {
+  color: #7cb342;
+}
+
+.kolase-potongan.terpasang::after {
+  content: '✓';
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #43a047;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 24px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+.kolase-mini {
+  display: block;
+  width: 60px;
+  height: 60px;
+  pointer-events: none;
+}
+
+.kolase-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #555;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Salinan potongan yang mengikuti pointer saat diseret */
+.kolase-hantu {
+  position: fixed;
+  width: 76px;
+  height: 76px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.25));
+}
+
+.kolase-hantu .kolase-mini {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 520px) {
+  .kolase-laci,
+  .kolase-laci.kolase-laci-banyak {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kolase-mini {
+    width: 52px;
+    height: 52px;
+  }
+
+  .kolase-label {
+    font-size: 0.68rem;
+  }
+}

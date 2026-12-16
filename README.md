@@ -8,7 +8,7 @@ Aplikasi web kuis UAS untuk SLB (Sekolah Luaran Biasa) Rumah Melati yang menyedi
 
 Aplikasi berbasis **HTML / CSS / JavaScript statis** (tanpa framework berjalan di server) yang dirancang khusus untuk konteks SLB dengan:
 - **Mode Verbal**: Kuis dengan cerita teks + pilihan jawaban A-D
-- **Mode Nonverbal**: Kuis dengan emoji/gambar + pilihan jawaban
+- **Mode Nonverbal**: Kuis dengan emoji/gambar + pilihan jawaban, ditambah karya kolase vektor pada mapel SBK
 - **Sintesis Suara**: Feedback "Benar/Salah" melalui SpeechSynthesis API
 - **Penyimpanan Local**: Riwayat kuis disimpan di `localStorage` browser
 - **PWA / Offline**: Service Worker cache untuk halaman inti + aset gambar; aset CDN (Tailwind & Chart.js) masih membutuhkan internet
@@ -23,6 +23,7 @@ Aplikasi berbasis **HTML / CSS / JavaScript statis** (tanpa framework berjalan d
 | **Engine Kuis** | Soal wajib dijawab benar; setelah benar otomatis lanjut ke soal berikutnya (tanpa tombol Lanjut) |
 | **Penilaian Bertahap** | Poin per soal menurun tiap percobaan (100, 95, 90, ... minimum 70) dan ditampilkan setelah menjawab |
 | **Rincian per-Soal** | Setiap soal menampilkan pertanyaan, jawaban siswa, jawaban benar, percobaan ke-berapa, dan poin yang didapat |
+| **Kolase SBK** | Mode nonverbal SBK berupa 4 karya kolase vektor: siswa menyeret/mengetuk potongan ke bayangan target, dengan bantuan warna otomatis setelah salah kedua |
 | **Dashboard Nilai** | Lihat riwayat kuis, grafik donat nilai terbaru, dan rata-rata nilai per mata pelajaran |
 | **Cetak Rapor** | Cetak rapor lengkap dengan info siswa, tabel nilai, dan tanda tangan |
 | **Service Worker** | Cache file statis untuk akses offline lebih cepat |
@@ -58,7 +59,7 @@ soal-uas-app/
 │   ├── matematika.json # Soal Matematika (verbal + nonverbal)
 │   ├── ipa.json        # Soal IPA (verbal + nonverbal)
 │   ├── ipu.json        # Soal IPU (verbal + nonverbal)
-│   └── sbk.json        # Soal SBK (verbal + nonverbal)
+│   └── sbk.json        # Soal SBK (verbal + 4 karya kolase nonverbal)
 ├── gas/
 │   └── Code.gs         # Backend Google Apps Script (Google Spreadsheet)
 ├── AGENTS.md           # Panduan untuk agent/developer
@@ -246,17 +247,26 @@ Mapel **Berbahasa** berisi 15 soal verbal + 15 soal nonverbal yang menguji huruf
 - Riwayat, rapor, dan data GAS mencatat **kata lengkap** (mis. `SERIBU`), bukan potongan huruf.
 - Urutan soal tetap: sekolah → uang → transaksi.
 
----|---|---:|---|
-| Verbal | Huruf hilang | 8 | `B▢KU` → pilih **U** |
-| Verbal | Susun kalimat (3 kata) | 7 | `susu · minum · Adik` → **Adik minum susu.** |
-| Nonverbal | Huruf awal gambar | 10 | 🍌 → pilih **P** (Pisang) |
-| Nonverbal | Urutan gambar | 5 | 🌱 → 🌿 → 🌳 |
+---
 
-- Setiap jenis dibagi topik **umum** dan **mata uang** (uang, beli, bayar, roti, dompet, belanja, toko, koin, menabung).
-- Soal verbal memakai kata/kalimat sederhana 3 kata; tampilan kata dilengkapi kotak `▢` atau kata acak yang dicetak besar.
-- Mode nonverbal hanya memakai emoji, tanpa aset gambar baru.
-- Pilihan huruf tampil sebagai huruf besar saja; pilihan urutan memakai deretan emoji + panah dengan label A/B/C.
-- Urutan soal tetap: huruf → kalimat (verbal), huruf awal → urutan (nonverbal).
+## 🎨 Soal SBK Nonverbal: Kolase Vektor
+
+Mapel **SBK** berisi 15 soal verbal + 4 **karya kolase** nonverbal. Siswa menyusun gambar dari potongan bentuk vektor (SVG), tanpa foto atau aset gambar baru.
+
+| Karya | Bagian |
+|---|---:|
+| Apel Merah | 4 |
+| Rumah Sederhana | 4 |
+| Ikan Hias | 4 |
+| Bunga Matahari | 6 |
+
+- Setiap karya punya papan 4:3 dan deretan kartu potongan. Semua bayangan target tampil sebagai siluet netral sejak awal.
+- Dua cara menempatkan: **seret** potongan ke bayangannya, atau **ketuk** potongan lalu ketuk bayangannya (untuk siswa yang sulit menyeret).
+- Lepas di luar target = potongan kembali ke laci, tanpa penalti. Snap selalu aktif.
+- Salah menempatkan menaikkan percobaan (poin 100 → 95 → 90 → … minimal 70). Setelah salah kedua, semua bayangan yang belum terisi diberi warna aslinya sebagai petunjuk.
+- Satu karya dinilai sebagai **satu soal**. Halaman hasil memakai istilah **"Jumlah karya"** dan **"Karya 1..4"**.
+- Bunyi menempel/salah disintesis dengan Web Audio, tidak memakai berkas audio.
+- Urutan karya tetap: apel → rumah → ikan → bunga matahari.
 
 ---
 
